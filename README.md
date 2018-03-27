@@ -8,12 +8,12 @@
 
 #### Exercícios em andamento do SPOJ
 
-[ONP](http://www.spoj.com/problems/ONP/)
-[ADAQUEUE](http://www.spoj.com/problems/ADAQUEUE)
-[TREEORD](http://www.spoj.com/problems/TREEORD)
-[NICEBTREE](http://www.spoj.com/problems/NICEBTRE)
-[BST](http://www.spoj.com/problems/BST/)
-[Linked list](http://www.spoj.com/problems/SBE201P2)
-[OMWG](http://www.spoj.com/problems/OMWG/)
+[ONP](http://www.spoj.com/problems/ONP/)</br>
+[ADAQUEUE](http://www.spoj.com/problems/ADAQUEUE)</br>
+[TREEORD](http://www.spoj.com/problems/TREEORD)</br>
+[NICEBTREE](http://www.spoj.com/problems/NICEBTRE)</br>
+[BST](http://www.spoj.com/problems/BST/)</br>
+[Linked list](http://www.spoj.com/problems/SBE201P2)</br>
+[OMWG](http://www.spoj.com/problems/OMWG/)</br>
 [Hash It](http://www.spoj.com/problems/HASHIT)
 
