@@ -1,15 +1,15 @@
-# Estrutura de Dados
+﻿# Estrutura de Dados
 
 ## Professor: Tiago Maritan
 
 #### Exercícios resolvidos do SPOJ
 
-3. [Sanidade](http://br.spoj.com/problems/SANIDADE/)
+3. [Sanidade](http://br.spoj.com/problems/SANIDADE/)</br>
+4. [ONP](http://www.spoj.com/problems/ONP/)</br>
+5. [ADAQUEUE](http://www.spoj.com/problems/ADAQUEUE)
 
 #### Exercícios em andamento do SPOJ
 
-[ONP](http://www.spoj.com/problems/ONP/)</br>
-[ADAQUEUE](http://www.spoj.com/problems/ADAQUEUE)</br>
 [TREEORD](http://www.spoj.com/problems/TREEORD)</br>
 [NICEBTREE](http://www.spoj.com/problems/NICEBTRE)</br>
 [BST](http://www.spoj.com/problems/BST/)</br>
