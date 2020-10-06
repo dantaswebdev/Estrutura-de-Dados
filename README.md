@@ -1,19 +1,18 @@
 ﻿# Estrutura de Dados
 
-## Professor: Tiago Maritan
+Repositório para abrigar as atividades desenvolvidas na disciplina de Estrutura de Dados ministrada pelo Professor Tiago Maritan Ugulino de Araújo (Lattes)[http://lattes.cnpq.br/6347743344931103]
 
-#### Exercícios resolvidos do SPOJ
+## Exercícios resolvidos (SPOJ)
 
-3. [Sanidade](http://br.spoj.com/problems/SANIDADE/)</br>
-4. [ONP](http://www.spoj.com/problems/ONP/)</br>
-5. [ADAQUEUE](http://www.spoj.com/problems/ADAQUEUE)
+- [x] [Sanidade](http://br.spoj.com/problems/SANIDADE/)
+- [x] [ONP](http://www.spoj.com/problems/ONP/)
+- [x] [ADAQUEUE](http://www.spoj.com/problems/ADAQUEUE)
 
-#### Exercícios em andamento do SPOJ
+## Provas
 
-[TREEORD](http://www.spoj.com/problems/TREEORD)</br>
-[NICEBTREE](http://www.spoj.com/problems/NICEBTRE)</br>
-[BST](http://www.spoj.com/problems/BST/)</br>
-[Linked list](http://www.spoj.com/problems/SBE201P2)</br>
-[OMWG](http://www.spoj.com/problems/OMWG/)</br>
-[Hash It](http://www.spoj.com/problems/HASHIT)
+## Trabalhos
+
+## Site da disciplina
+
+https://sites.google.com/a/lavid.ufpb.br/maritan/disciplinas/estrutura-de-dados
 
