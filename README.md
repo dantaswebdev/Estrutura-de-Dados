@@ -1,6 +1,6 @@
 ﻿# Estrutura de Dados
 
-Repositório para abrigar as atividades desenvolvidas na disciplina de Estrutura de Dados ministrada pelo Professor Tiago Maritan Ugulino de Araújo (Lattes)[http://lattes.cnpq.br/6347743344931103]
+Repositório para abrigar as atividades desenvolvidas na disciplina de Estrutura de Dados ministrada pelo Professor Tiago Maritan Ugulino de Araújo ([Lattes](http://lattes.cnpq.br/6347743344931103)).
 
 ## Exercícios resolvidos (SPOJ)
 
