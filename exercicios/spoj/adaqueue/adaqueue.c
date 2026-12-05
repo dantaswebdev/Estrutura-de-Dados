@@ -1,12 +1,12 @@
 /*
-*   Centro de Inform�tica - UFPB
+*   Centro de Informática - UFPB
 *   Disciplina: Estrutura de Dados
 *   Professor: Tiago Maritan
 *   Exercicio: ADAQUEUE -> SPOJ (http://www.spoj.com/problems/ADAQUEUE)
 *   _______________________________________________________________
 *
 *   Aluno: Matheus Henrique Raposo Dantas
-*   Matr�cula: 11414179
+*   Matrícula: 11414179
 *   Data: 10/04/2018
 */
 
@@ -63,6 +63,7 @@ void printBack(tRow *r){
         printf("%d\n", last->value);
         tPosition *erase = last;
         last = last->before;
+        last->after = NULL;
         free(erase);
         r->qnt--;
     }
@@ -83,6 +84,7 @@ void printFront(tRow *r){
         printf("%d\n", r->start->value);
         tPosition *erase = r->start;
         r->start = r->start->after;
+        r->start->before = NULL;
         free(erase);
         r->qnt--;
     }
@@ -100,11 +102,10 @@ void pushBack(tRow *r, int value){
     if(r->qnt == 0){
         r->start = newLast;
         last = newLast;
-    }else if (r->qnt == 1){
-        r->start->after = newLast;
-        last = newLast;
     }else{
-        last->before->after = last;
+        /* Correção (2026): antes o antigo último não era ligado ao novo nó
+           quando a fila tinha 2+ elementos, causando segmentation fault. */
+        last->after = newLast;
         last = newLast;
     }
     r->qnt++;
@@ -119,7 +120,6 @@ int main()
     createRow(&myRow);
 
     scanf("%d", &qnt);
-    fflush(stdin);
     while(qnt--){
         scanf("%s", str);
         switch(str[0]){
@@ -138,14 +138,12 @@ int main()
             case 'p':
                 scanf("%d", &value);
                 isReverse == 0 ? pushBack(&myRow, value) : toFront(&myRow, value);
-                fflush(stdin);
-                break;
+                            break;
 
             case 't':
                 scanf("%d", &value);
                 isReverse == 0 ? toFront(&myRow, value) : pushBack(&myRow, value) ;
-                fflush(stdin);
-                break;
+                            break;
 
         }
     }

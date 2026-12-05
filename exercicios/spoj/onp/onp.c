@@ -1,12 +1,12 @@
 /*
-*   Centro de Informática - UFPB
+*   Centro de InformÃ¡tica - UFPB
 *   Disciplina: Estrutura de Dados
 *   Professor: Tiago Maritan
 *   Exercicio: ONP -> SPOJ (http://www.spoj.com/problems/ONP/)
 *   _______________________________________________________________
 *
 *   Aluno: Matheus Henrique Raposo Dantas
-*   Matrícula: 11414179
+*   MatrÃ­cula: 11414179
 *   Data: 10/04/2018
 */
 
@@ -27,7 +27,7 @@ void criaPilha(struct pilha *pilha){
      pilha->topo = NULL;
 }
 
-void pop(tPilha *p, int onAndOff){ // A varíavel, onAndOff, é uma flag/um interruptor.
+void pop(tPilha *p, int onAndOff){ // A varÃ­avel, onAndOff, Ã© uma flag/um interruptor.
     if(p->topo != NULL && onAndOff == 1){
         printf("%c", p->topo->caractere);
         tDivisor *apaga = p->topo;
@@ -62,13 +62,11 @@ int Operador(char c){
 int main(){
     char str[401];
     int qnt, tam, i;
-    tPilha par, op;
+    tPilha op;
 
-    criaPilha(&par);
     criaPilha(&op);
 
     scanf("%d", &qnt);
-    fflush(stdin);
 
     while(qnt--){
         scanf("%s", str);
@@ -76,7 +74,7 @@ int main(){
 
         for(i = 0; i < tam; i++){
             if(str[i] == '('){
-                push(&par, '(');
+                continue; /* parÃªnteses de abertura nÃ£o precisam ser empilhados */
             }else if(str[i] == ')'){
                 pop(&op, 1);
             }else if(Operador(str[i])){
