@@ -3,7 +3,7 @@
  * JavaScript puro, sem dependências: abre direto pelo arquivo ou pelo Pages. */
 'use strict';
 
-const REPO = 'https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/';
+const REPO = 'https://github.com/dantaswebdev/Estrutura-de-Dados/blob/master/';
 const UNITS = [];
 function registerUnit(u) { UNITS.push(u); }
 
@@ -349,7 +349,7 @@ function complexityTable(rows) {
  * escolhida vai no #, como #busca-em-largura-bfs. As funções *HTML() são
  * puras: o gerador (tools/gerar.mjs) usa as mesmas para escrever o HTML
  * estático que o Google lê, e o navegador as usa de novo ao carregar. */
-const SITE = 'https://dantaswebdev.github.io/Estrutura-de-Dados/';
+const SITE = 'https://estruturas.matheusdantas.com/';
 const slug = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const repoHref = p => (p.startsWith('http') ? p : REPO + p);
 const ext = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tabela hash: encadeamento e endereçamento aberto</title>
   <meta name="description" content="Função hash pelo método da divisão, colisões por encadeamento ou endereçamento aberto, lápides e rehash. Animações passo a passo de Encadeamento separado,…">
-  <link rel="canonical" href="https://dantaswebdev.github.io/Estrutura-de-Dados/hash/">
+  <link rel="canonical" href="https://estruturas.matheusdantas.com/hash/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#18221f">
   <meta property="og:type" content="website">
@@ -13,8 +13,8 @@
   <meta property="og:site_name" content="Visualizador de Estruturas de Dados">
   <meta property="og:title" content="Tabela hash: encadeamento e endereçamento aberto">
   <meta property="og:description" content="Função hash pelo método da divisão, colisões por encadeamento ou endereçamento aberto, lápides e rehash. Animações passo a passo de Encadeamento separado,…">
-  <meta property="og:url" content="https://dantaswebdev.github.io/Estrutura-de-Dados/hash/">
-  <meta property="og:image" content="https://dantaswebdev.github.io/Estrutura-de-Dados/og.png">
+  <meta property="og:url" content="https://estruturas.matheusdantas.com/hash/">
+  <meta property="og:image" content="https://estruturas.matheusdantas.com/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Árvore binária de busca desenhada passo a passo ao lado do código em C">
@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Kalam:wght@400;700&display=swap">
   <link rel="stylesheet" href="../css/style.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Tabelas Hash (Unidade VI)","description":"Função hash pelo método da divisão, colisões por encadeamento ou endereçamento aberto, lápides e rehash. Animações passo a passo de Encadeamento separado,…","url":"https://dantaswebdev.github.io/Estrutura-de-Dados/hash/","inLanguage":"pt-BR","learningResourceType":"Simulação interativa","educationalLevel":"Ensino superior","isAccessibleForFree":true,"teaches":["Encadeamento separado","Endereçamento aberto"],"isPartOf":{"@id":"https://dantaswebdev.github.io/Estrutura-de-Dados/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://dantaswebdev.github.io/Estrutura-de-Dados/"},{"@type":"ListItem","position":2,"name":"Tabelas Hash","item":"https://dantaswebdev.github.io/Estrutura-de-Dados/hash/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Tabelas Hash (Unidade VI)","description":"Função hash pelo método da divisão, colisões por encadeamento ou endereçamento aberto, lápides e rehash. Animações passo a passo de Encadeamento separado,…","url":"https://estruturas.matheusdantas.com/hash/","inLanguage":"pt-BR","learningResourceType":"Simulação interativa","educationalLevel":"Ensino superior","isAccessibleForFree":true,"teaches":["Encadeamento separado","Endereçamento aberto"],"isPartOf":{"@id":"https://estruturas.matheusdantas.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://estruturas.matheusdantas.com/"},{"@type":"ListItem","position":2,"name":"Tabelas Hash","item":"https://estruturas.matheusdantas.com/hash/"}]}]}</script>
 </head>
 <body data-page="hash" data-root="../">
   <header class="top">
@@ -59,7 +59,7 @@
         <section><h2>Complexidade <span class="h-sub">Encadeamento separado</span></h2><div class="scroll"><table class="cx"><thead><tr><th>Operação</th><th>Melhor</th><th>Médio</th><th>Pior</th></tr></thead><tbody><tr><td>inserir / buscar / remover</td><td><code>O(1)</code></td><td><code>O(1 + α)</code></td><td><code>O(n)</code></td></tr><tr><td>rehash</td><td><code>O(n)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr></tbody></table></div>
           <p class="note">α = n/m é o tamanho médio das listas. O pior caso O(n) é quando todas as chaves caem na mesma posição. O rehash custa O(n), mas é raro: O(1) amortizado por inserção.</p></section>
         <section><h2>Crescimento</h2><div class="unit-bigo"></div></section>
-        <section><h2>Código e teoria no repositório</h2><ul class="links"><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/06-tabelas-hash/README.md" target="_blank" rel="noopener">Teoria da unidade (README)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/06-tabelas-hash/hash.c" target="_blank" rel="noopener">hash.c: encadeamento, endereçamento aberto e rehash</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/06-tabelas-hash/hash.h" target="_blank" rel="noopener">hash.h</a></li></ul></section>
+        <section><h2>Código e teoria no repositório</h2><ul class="links"><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/master/estruturas/06-tabelas-hash/README.md" target="_blank" rel="noopener">Teoria da unidade (README)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/master/estruturas/06-tabelas-hash/hash.c" target="_blank" rel="noopener">hash.c: encadeamento, endereçamento aberto e rehash</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/master/estruturas/06-tabelas-hash/hash.h" target="_blank" rel="noopener">hash.h</a></li></ul></section>
       </aside>
     </div>
     <nav class="pager" aria-label="Outras unidades">

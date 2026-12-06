@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pilhas e filas em C: vetor, encadeada e fila circular</title>
   <meta name="description" content="LIFO e FIFO em vetor e em nós encadeados, fila circular e duas aplicações clássicas de pilha. Animações passo a passo de Pilha (LIFO), Pilha encadeada,…">
-  <link rel="canonical" href="https://dantaswebdev.github.io/Estrutura-de-Dados/pilhas-filas/">
+  <link rel="canonical" href="https://estruturas.matheusdantas.com/pilhas-filas/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#18221f">
   <meta property="og:type" content="website">
@@ -13,8 +13,8 @@
   <meta property="og:site_name" content="Visualizador de Estruturas de Dados">
   <meta property="og:title" content="Pilhas e filas em C: vetor, encadeada e fila circular">
   <meta property="og:description" content="LIFO e FIFO em vetor e em nós encadeados, fila circular e duas aplicações clássicas de pilha. Animações passo a passo de Pilha (LIFO), Pilha encadeada,…">
-  <meta property="og:url" content="https://dantaswebdev.github.io/Estrutura-de-Dados/pilhas-filas/">
-  <meta property="og:image" content="https://dantaswebdev.github.io/Estrutura-de-Dados/og.png">
+  <meta property="og:url" content="https://estruturas.matheusdantas.com/pilhas-filas/">
+  <meta property="og:image" content="https://estruturas.matheusdantas.com/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Árvore binária de busca desenhada passo a passo ao lado do código em C">
@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Kalam:wght@400;700&display=swap">
   <link rel="stylesheet" href="../css/style.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Pilhas e Filas (Unidade III)","description":"LIFO e FIFO em vetor e em nós encadeados, fila circular e duas aplicações clássicas de pilha. Animações passo a passo de Pilha (LIFO), Pilha encadeada,…","url":"https://dantaswebdev.github.io/Estrutura-de-Dados/pilhas-filas/","inLanguage":"pt-BR","learningResourceType":"Simulação interativa","educationalLevel":"Ensino superior","isAccessibleForFree":true,"teaches":["Pilha (LIFO)","Pilha encadeada","Fila circular (FIFO)","Fila encadeada","Parênteses balanceados","Notação pós-fixa"],"isPartOf":{"@id":"https://dantaswebdev.github.io/Estrutura-de-Dados/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://dantaswebdev.github.io/Estrutura-de-Dados/"},{"@type":"ListItem","position":2,"name":"Pilhas e Filas","item":"https://dantaswebdev.github.io/Estrutura-de-Dados/pilhas-filas/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Pilhas e Filas (Unidade III)","description":"LIFO e FIFO em vetor e em nós encadeados, fila circular e duas aplicações clássicas de pilha. Animações passo a passo de Pilha (LIFO), Pilha encadeada,…","url":"https://estruturas.matheusdantas.com/pilhas-filas/","inLanguage":"pt-BR","learningResourceType":"Simulação interativa","educationalLevel":"Ensino superior","isAccessibleForFree":true,"teaches":["Pilha (LIFO)","Pilha encadeada","Fila circular (FIFO)","Fila encadeada","Parênteses balanceados","Notação pós-fixa"],"isPartOf":{"@id":"https://estruturas.matheusdantas.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://estruturas.matheusdantas.com/"},{"@type":"ListItem","position":2,"name":"Pilhas e Filas","item":"https://estruturas.matheusdantas.com/pilhas-filas/"}]}]}</script>
 </head>
 <body data-page="pilhas-filas" data-root="../">
   <header class="top">
@@ -61,7 +61,7 @@ inicio = (inicio + 1) % MAX;</pre></div></div>
         <section><h2>Complexidade <span class="h-sub">Pilha (LIFO)</span></h2><div class="scroll"><table class="cx"><thead><tr><th>Operação</th><th>Melhor</th><th>Médio</th><th>Pior</th></tr></thead><tbody><tr><td>empilhar (push)</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr><tr><td>desempilhar (pop)</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr><tr><td>consultar topo</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr></tbody></table></div>
           <p class="note">Compare com a pilha encadeada, no próximo modo: lá o topo é a cabeça da lista e não existe pilha cheia.</p></section>
         <section><h2>Crescimento</h2><div class="unit-bigo"></div></section>
-        <section><h2>Código e teoria no repositório</h2><ul class="links"><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/03-pilhas-e-filas/README.md" target="_blank" rel="noopener">Teoria da unidade (README)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/03-pilhas-e-filas/pilha.c" target="_blank" rel="noopener">pilha.c (com parênteses, pós-fixa e shunting-yard)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/03-pilhas-e-filas/fila.c" target="_blank" rel="noopener">fila.c (fila circular, encadeada e deque)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/exercicios/spoj/onp/onp.c" target="_blank" rel="noopener">SPOJ ONP resolvido</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/material-do-professor/java/pilhas" target="_blank" rel="noopener">Código do professor (Java)</a></li></ul></section>
+        <section><h2>Código e teoria no repositório</h2><ul class="links"><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/master/estruturas/03-pilhas-e-filas/README.md" target="_blank" rel="noopener">Teoria da unidade (README)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/master/estruturas/03-pilhas-e-filas/pilha.c" target="_blank" rel="noopener">pilha.c (com parênteses, pós-fixa e shunting-yard)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/master/estruturas/03-pilhas-e-filas/fila.c" target="_blank" rel="noopener">fila.c (fila circular, encadeada e deque)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/master/exercicios/spoj/onp/onp.c" target="_blank" rel="noopener">SPOJ ONP resolvido</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/master/material-do-professor/java/pilhas" target="_blank" rel="noopener">Código do professor (Java)</a></li></ul></section>
       </aside>
     </div>
     <nav class="pager" aria-label="Outras unidades">

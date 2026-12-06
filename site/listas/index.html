@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Listas encadeadas em C: simples, dupla e circular</title>
   <meta name="description" content="Lista sequencial com vetor e listas encadeadas com alocação dinâmica: simples, dupla e circular. Animações passo a passo de Sequencial (vetor),…">
-  <link rel="canonical" href="https://dantaswebdev.github.io/Estrutura-de-Dados/listas/">
+  <link rel="canonical" href="https://estruturas.matheusdantas.com/listas/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#18221f">
   <meta property="og:type" content="website">
@@ -13,8 +13,8 @@
   <meta property="og:site_name" content="Visualizador de Estruturas de Dados">
   <meta property="og:title" content="Listas encadeadas em C: simples, dupla e circular">
   <meta property="og:description" content="Lista sequencial com vetor e listas encadeadas com alocação dinâmica: simples, dupla e circular. Animações passo a passo de Sequencial (vetor),…">
-  <meta property="og:url" content="https://dantaswebdev.github.io/Estrutura-de-Dados/listas/">
-  <meta property="og:image" content="https://dantaswebdev.github.io/Estrutura-de-Dados/og.png">
+  <meta property="og:url" content="https://estruturas.matheusdantas.com/listas/">
+  <meta property="og:image" content="https://estruturas.matheusdantas.com/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Árvore binária de busca desenhada passo a passo ao lado do código em C">
@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Kalam:wght@400;700&display=swap">
   <link rel="stylesheet" href="../css/style.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Listas (Unidade II)","description":"Lista sequencial com vetor e listas encadeadas com alocação dinâmica: simples, dupla e circular. Animações passo a passo de Sequencial (vetor),…","url":"https://dantaswebdev.github.io/Estrutura-de-Dados/listas/","inLanguage":"pt-BR","learningResourceType":"Simulação interativa","educationalLevel":"Ensino superior","isAccessibleForFree":true,"teaches":["Sequencial (vetor)","Simplesmente encadeada","Duplamente encadeada","Circular (Josephus)"],"isPartOf":{"@id":"https://dantaswebdev.github.io/Estrutura-de-Dados/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://dantaswebdev.github.io/Estrutura-de-Dados/"},{"@type":"ListItem","position":2,"name":"Listas","item":"https://dantaswebdev.github.io/Estrutura-de-Dados/listas/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Listas (Unidade II)","description":"Lista sequencial com vetor e listas encadeadas com alocação dinâmica: simples, dupla e circular. Animações passo a passo de Sequencial (vetor),…","url":"https://estruturas.matheusdantas.com/listas/","inLanguage":"pt-BR","learningResourceType":"Simulação interativa","educationalLevel":"Ensino superior","isAccessibleForFree":true,"teaches":["Sequencial (vetor)","Simplesmente encadeada","Duplamente encadeada","Circular (Josephus)"],"isPartOf":{"@id":"https://estruturas.matheusdantas.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://estruturas.matheusdantas.com/"},{"@type":"ListItem","position":2,"name":"Listas","item":"https://estruturas.matheusdantas.com/listas/"}]}]}</script>
 </head>
 <body data-page="listas" data-root="../">
   <header class="top">
@@ -65,7 +65,7 @@
         <section><h2>Complexidade <span class="h-sub">Sequencial (vetor)</span></h2><div class="scroll"><table class="cx"><thead><tr><th>Operação</th><th>Melhor</th><th>Médio</th><th>Pior</th></tr></thead><tbody><tr><td>acessar posição k</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr><tr><td>inserir/remover no fim</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr><tr><td>inserir/remover no início</td><td><code>O(n)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr><tr><td>buscar valor</td><td><code>O(1)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr></tbody></table></div>
           <p class="note">Memória: exatamente MAX posições, mesmo com a lista vazia.</p></section>
         <section><h2>Crescimento</h2><div class="unit-bigo"></div></section>
-        <section><h2>Código e teoria no repositório</h2><ul class="links"><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/02-listas/README.md" target="_blank" rel="noopener">Teoria da unidade (README)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/02-listas/lista_sequencial.c" target="_blank" rel="noopener">lista_sequencial.c</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/02-listas/lista_encadeada.c" target="_blank" rel="noopener">lista_encadeada.c</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/02-listas/lista_dupla.c" target="_blank" rel="noopener">lista_dupla.c</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/02-listas/lista_circular.c" target="_blank" rel="noopener">lista_circular.c (Josephus)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/material-do-professor/c" target="_blank" rel="noopener">Código do professor (C)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/material-do-professor/java/listas" target="_blank" rel="noopener">Código do professor (Java)</a></li></ul></section>
+        <section><h2>Código e teoria no repositório</h2><ul class="links"><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/master/estruturas/02-listas/README.md" target="_blank" rel="noopener">Teoria da unidade (README)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/master/estruturas/02-listas/lista_sequencial.c" target="_blank" rel="noopener">lista_sequencial.c</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/master/estruturas/02-listas/lista_encadeada.c" target="_blank" rel="noopener">lista_encadeada.c</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/master/estruturas/02-listas/lista_dupla.c" target="_blank" rel="noopener">lista_dupla.c</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/master/estruturas/02-listas/lista_circular.c" target="_blank" rel="noopener">lista_circular.c (Josephus)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/master/material-do-professor/c" target="_blank" rel="noopener">Código do professor (C)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/master/material-do-professor/java/listas" target="_blank" rel="noopener">Código do professor (Java)</a></li></ul></section>
       </aside>
     </div>
     <nav class="pager" aria-label="Outras unidades">
