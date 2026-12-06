@@ -143,7 +143,7 @@ const CURVE_ORDER = Object.keys(CURVES);
 function bigOChart(container, highlight = [], startN = 16) {
   container.innerHTML = '';
   container.classList.add('bigo');
-  const W = 520, H = 260, P = { l: 46, r: 12, t: 12, b: 30 };
+  const W = Math.round(Math.max(340, Math.min(520, container.clientWidth || 520))), H = Math.round(W / 2), P = { l: 40, r: 10, t: 12, b: 30 };
   const svg = document.createElementNS(SVGNS, 'svg');
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.setAttribute('role', 'img');
@@ -201,33 +201,35 @@ function bigOChart(container, highlight = [], startN = 16) {
  *          render(frame) -> {svg, w, h}, side(frame) -> html opcional, presets:[{label, run(state)}] } */
 function mountMode(root, mode) {
   root.innerHTML = `
-    <p class="mode-intro">${mode.intro || ''}</p>
-    <div class="ops"></div>
-    <div class="stage-wrap">
-      <div class="stage"><svg class="viz" viewBox="0 0 600 260" preserveAspectRatio="xMidYMid meet">
-      </svg></div>
-      <div class="code">
-        <div class="code-head"><span class="code-title"></span><a class="code-file" target="_blank" rel="noopener"></a></div>
-        <pre></pre>
+    <div class="ws">
+      <div class="ws-main">
+        <div class="ops" role="toolbar" aria-label="Operações"></div>
+        <div class="stage"><svg class="viz" viewBox="0 0 600 260" preserveAspectRatio="xMidYMid meet"></svg></div>
+        <div class="msg" aria-live="polite"></div>
+        <div class="player">
+          <button data-a="first" title="Primeiro passo" aria-label="Primeiro passo">⏮</button>
+          <button data-a="prev" title="Passo anterior (←)" aria-label="Passo anterior">◀</button>
+          <button data-a="play" class="play" title="Tocar ou pausar (espaço)" aria-label="Tocar ou pausar">▶</button>
+          <button data-a="next" title="Próximo passo (→)" aria-label="Próximo passo">▶︎|</button>
+          <button data-a="last" title="Último passo" aria-label="Último passo">⏭</button>
+          <span class="count"></span>
+          <label class="speed">Velocidade <input type="range" min="1" max="5" value="3"></label>
+        </div>
       </div>
-    </div>
-    <div class="msg" aria-live="polite"></div>
-    <div class="side"></div>
-    <div class="player">
-      <button data-a="first" title="Início">⏮</button>
-      <button data-a="prev" title="Passo anterior (←)">◀</button>
-      <button data-a="play" class="play" title="Tocar / pausar (espaço)">▶</button>
-      <button data-a="next" title="Próximo passo (→)">▶︎|</button>
-      <button data-a="last" title="Fim">⏭</button>
-      <span class="count"></span>
-      <label class="speed">Velocidade <input type="range" min="1" max="5" value="3"></label>
+      <aside class="ws-side">
+        <div class="code">
+          <div class="code-head"><span class="code-title"></span><a class="code-file" target="_blank" rel="noopener"></a></div>
+          <pre></pre>
+        </div>
+        <div class="vars"><h3>Variáveis</h3><div class="side"></div></div>
+      </aside>
     </div>`;
   const svg = $('svg.viz', root), pre = $('.code pre', root), msg = $('.msg', root), side = $('.side', root);
   const opsDiv = $('.ops', root), count = $('.count', root), playBtn = $('[data-a=play]', root);
   const speed = $('.speed input', root);
   svg.innerHTML = '';
   let state = mode.init();
-  let frames = [{ state: clone(state), code: null, line: -1, msg: mode.start || 'Escolha uma operação acima.', hl: {} }];
+  let frames = [{ state: clone(state), code: null, line: -1, msg: mode.start || 'Escolha uma operação acima do quadro.', hl: {} }];
   let idx = 0, timer = null, busy = false;
   const defs = `<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ahead"/></marker></defs>`;
 
@@ -283,7 +285,9 @@ function mountMode(root, mode) {
       if (sp.type !== 'text') inp.setAttribute('step', '1');
       if (sp.def !== undefined) inp.value = typeof sp.def === 'function' ? sp.def() : sp.def;
       inp._sp = sp;
-      g.append(inp);
+      const fld = h('label', { class: 'fld' });
+      fld.append(h('span', {}, esc(sp.ph || 'valor')), inp);
+      g.append(fld);
       return inp;
     });
     const b = h('button', { class: 'btn' + (op.primary ? ' primary' : '') }, esc(op.label));
@@ -374,28 +378,34 @@ function renderUnit(main, u, modeIdx) {
   const m = Math.max(0, Math.min(u.modes.length - 1, modeIdx || 0));
   const i = UNITS.indexOf(u);
   const prev = UNITS[i - 1], next = UNITS[i + 1];
+  const md = u.modes[m];
   main.innerHTML = `
     <header class="unit-head">
       <span class="unit-num" aria-label="Unidade ${u.num}">${u.num}</span>
-      <div><h1>${u.title}</h1>
-      <p class="lead">${u.summary}</p></div>
+      <div><h1>${u.title}</h1><p class="lead">${u.summary}</p></div>
     </header>
-    <section class="theory">${u.theory}</section>
-    <section class="panel viz-panel">
-      <div class="tabs" role="tablist">${u.modes.map((md, j) => `<a role="tab" href="#/${u.id}/${j}" class="tab${j === m ? ' on' : ''}" aria-selected="${j === m}">${esc(md.name)}</a>`).join('')}</div>
+    <section class="bench" aria-label="Visualização">
+      <nav class="tabs" aria-label="O que visualizar">${u.modes.map((x, j) => `<a href="#/${u.id}/${j}" class="tab${j === m ? ' on' : ''}"${j === m ? ' aria-current="page"' : ''}>${esc(x.name)}</a>`).join('')}</nav>
+      <p class="mode-intro">${md.intro || ''}</p>
       <div class="mode"></div>
     </section>
-    <div class="grid2">
-      <section class="panel"><h2>Complexidade</h2>${complexityTable(u.modes[m].complexity || u.complexity || [])}
-        ${u.modes[m].note ? `<p class="note">${u.modes[m].note}</p>` : ''}</section>
-      <section class="panel"><h2>Crescimento</h2><div class="unit-bigo"></div></section>
+    <div class="below">
+      <div class="read">
+        <h2>Como funciona</h2>
+        <div class="theory">${u.theory}</div>
+        ${u.exercises ? `<h2>Para treinar</h2><ol class="ex">${u.exercises.map(e => `<li>${e}</li>`).join('')}</ol>` : ''}
+      </div>
+      <aside class="ref">
+        <section><h2>Complexidade <span class="h-sub">${esc(md.name)}</span></h2>${complexityTable(md.complexity || u.complexity || [])}
+          ${md.note ? `<p class="note">${md.note}</p>` : ''}</section>
+        <section><h2>Crescimento</h2><div class="unit-bigo"></div></section>
+        <section><h2>Materiais</h2><ul class="links">${u.links.map(([t, href]) =>
+          `<li><a href="${href.startsWith('http') ? href : REPO + href}" target="_blank" rel="noopener">${t}</a></li>`).join('')}</ul></section>
+      </aside>
     </div>
-    ${u.exercises ? `<section class="panel"><h2>Para treinar</h2><ul class="ex">${u.exercises.map(e => `<li>${e}</li>`).join('')}</ul></section>` : ''}
-    <section class="panel"><h2>Materiais</h2><ul class="links">${u.links.map(([t, href]) =>
-      `<li><a href="${href.startsWith('http') ? href : REPO + href}" target="_blank" rel="noopener">${t}</a></li>`).join('')}</ul></section>
-    <nav class="pager">
-      ${prev ? `<a href="#/${prev.id}">← ${prev.num} · ${prev.title}</a>` : '<span></span>'}
-      ${next ? `<a href="#/${next.id}">${next.num} · ${next.title} →</a>` : '<span></span>'}
+    <nav class="pager" aria-label="Outras unidades">
+      ${prev ? `<a href="#/${prev.id}"><small>Unidade anterior</small>${prev.title}</a>` : '<span></span>'}
+      ${next ? `<a class="nx" href="#/${next.id}"><small>Próxima unidade</small>${next.title}</a>` : '<span></span>'}
     </nav>`;
   mountMode($('.mode', main), u.modes[m]);
   bigOChart($('.unit-bigo', main), u.modes[m].curves || u.curves || [], u.modes[m].chartN || 16);

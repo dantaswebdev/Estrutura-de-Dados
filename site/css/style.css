@@ -4,26 +4,17 @@
  * No tema escuro o mesmo caderno vira lousa, com giz.
  * O único elemento chamativo é o marca-texto; o resto fica quieto. */
 :root {
-  --paper: #fbfcfa; --sheet: #ffffff; --grid: #dfe8f1; --grid-strong: #c9d8e7;
-  --ink: #23272d; --muted: #5c6672; --rule: #d7dee6;
-  --pen: #1d3fa8; --pen-soft: #e6ecfa; --red: #c92a2a; --red-soft: #fbe5e4;
-  --green: #217a4b; --green-soft: #dff1e6; --marker: #f6e33d; --marker-soft: rgba(246, 227, 61, .55);
-  --node: #ffffff; --code-bg: #ffffff; --code-ink: #23272d; --code-num: #a3acb7;
-  --c0: #8a94a0; --c1: #217a4b; --c2: #1d3fa8; --c3: #7a4fb0; --c4: #c26a12; --c5: #c92a2a;
+  /* lousa: o fundo fica sempre escuro */
+  --paper: #18221f; --sheet: #1e2a26; --well: #15201c; --grid: #24332e; --grid-strong: #30423b;
+  --ink: #ecebe2; --muted: #a3b0a9; --rule: #32433d;
+  --pen: #9cc0ff; --pen-soft: #263a4c; --red: #ff8f85; --red-soft: #4a2e2c;
+  --green: #8fdcab; --green-soft: #22402f; --marker: #f3dc4a; --marker-soft: rgba(243, 220, 74, .28);
+  --node: #1e2a26; --code-bg: #131c19; --code-ink: #e4e6dd; --code-num: #61736c;
+  --c0: #9aa6a0; --c1: #8fdcab; --c2: #9cc0ff; --c3: #c9a8f2; --c4: #f5b26b; --c5: #ff8f85;
   --sans: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
   --hand: "Kalam", "Comic Neue", cursive;
-  color-scheme: light dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #1d2925; --sheet: #22302b; --grid: #2a3934; --grid-strong: #33443e;
-    --ink: #ecebe2; --muted: #a9b5ae; --rule: #3a4a44;
-    --pen: #9cc0ff; --pen-soft: #2c3f52; --red: #ff8a80; --red-soft: #4a2f2d;
-    --green: #8fdcab; --green-soft: #284335; --marker: #f3dc4a; --marker-soft: rgba(243, 220, 74, .3);
-    --node: #22302b; --code-bg: #1a2420; --code-ink: #e4e6dd; --code-num: #6f807a;
-    --c0: #9aa6a0; --c1: #8fdcab; --c2: #9cc0ff; --c3: #c9a8f2; --c4: #f5b26b; --c5: #ff8a80;
-  }
+  color-scheme: dark;
 }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; }
@@ -52,9 +43,8 @@ main { max-width: 1220px; margin: 0 auto; padding: 1.5rem max(4vw, 16px) 3.5rem;
 .hero h1 { font-size: clamp(2.1rem, 4.2vw, 3.25rem); line-height: 1.05; margin: 0 0 1rem; letter-spacing: -.01em; }
 .hero p { color: var(--muted); font-size: 1.08rem; max-width: 46ch; margin: 0 0 .8rem; }
 .hero .hero-hint { font-family: var(--hand); color: var(--pen); font-size: 1.15rem; }
-.hero-demo { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: .9rem; box-shadow: 0 1px 0 var(--rule), 0 18px 40px -28px rgba(29, 63, 168, .35); }
-.hero-demo.compact .ops, .hero-demo.compact .mode-intro, .hero-demo.compact .side { display: none; }
-.hero-demo.compact .stage-wrap { grid-template-columns: 1fr; }
+.hero-demo { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: .9rem; box-shadow: 0 24px 60px -36px #000; }
+.hero-demo.compact .ops, .hero-demo.compact .vars { display: none; }
 .hero-demo.compact .stage, .hero-demo.compact .code { min-height: 0; }
 .hero-demo.compact .stage svg { max-height: 330px; }
 .hero-demo.compact .code pre { max-height: 132px; }
@@ -92,7 +82,6 @@ main { max-width: 1220px; margin: 0 auto; padding: 1.5rem max(4vw, 16px) 3.5rem;
 .tab { padding: .5rem 0; text-decoration: none; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1px; font-weight: 700; }
 .tab:hover { color: var(--ink); }
 .tab.on { color: var(--pen); border-color: var(--pen); }
-.mode-intro { margin: 0 0 .8rem; color: var(--muted); max-width: 80ch; }
 .mode:focus { outline: none; }
 
 /* controles */
@@ -101,8 +90,6 @@ main { max-width: 1220px; margin: 0 auto; padding: 1.5rem max(4vw, 16px) 3.5rem;
 .op input { width: 5.4rem; height: 44px; padding: 0 .6rem; border: 1.5px solid var(--rule); border-right: 0; border-radius: 8px 0 0 8px; background: var(--sheet); color: var(--ink); font: 16px var(--mono); }
 .op input[type=text] { width: 10rem; }
 .op input.err { border-color: var(--red); animation: shake .3s; }
-.op input + .btn { border-radius: 0 8px 8px 0; }
-.op input + input { border-radius: 0; }
 .btn { height: 44px; padding: 0 1rem; border: 1.5px solid var(--rule); border-radius: 8px; background: var(--sheet); color: var(--ink); font: 700 .95rem var(--sans); cursor: pointer; }
 .btn:hover { border-color: var(--pen); color: var(--pen); }
 .btn.primary { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
@@ -111,7 +98,6 @@ main { max-width: 1220px; margin: 0 auto; padding: 1.5rem max(4vw, 16px) 3.5rem;
 @keyframes shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
 
 /* palco quadriculado + listagem com marca-texto */
-.stage-wrap { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: .9rem; }
 .stage { border: 1px solid var(--rule); border-radius: 8px; min-height: 280px; display: flex; align-items: center;
   background-color: var(--sheet);
   background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
@@ -159,7 +145,7 @@ svg.viz .empty rect { fill: transparent; stroke-dasharray: 4 3; stroke: var(--gr
 svg.viz .idx rect { fill: var(--pen-soft); stroke: var(--grid-strong); }
 svg.viz .idx .lbl { font-size: 12px; fill: var(--muted); font-weight: 400; }
 svg.viz .hl rect, svg.viz .hl circle { fill: var(--marker); stroke: var(--ink); }
-svg.viz .hl .lbl { fill: #1f2328; }
+svg.viz .hl .lbl { fill: #1b1f1d; }
 svg.viz .ok rect, svg.viz .ok circle { fill: var(--green-soft); stroke: var(--green); stroke-width: 2.4; }
 svg.viz .bad rect, svg.viz .bad circle { fill: var(--red-soft); stroke: var(--red); stroke-width: 2.4; }
 svg.viz .bad .lbl { fill: var(--red); text-decoration: line-through; }
@@ -227,8 +213,7 @@ th { color: var(--muted); font-weight: 700; font-size: .88rem; }
   .toc-sum, .toc-modes { padding-left: 3.5rem; }
 }
 @media (max-width: 860px) {
-  .stage-wrap, .grid2, .hero-demo.compact .stage-wrap { grid-template-columns: 1fr; }
-  .code pre { max-height: 260px; }
+  .stage-wrap, .grid2,   .code pre { max-height: 260px; }
   .speed { margin-left: 0; width: 100%; }
   #home-bigo { grid-template-columns: 1fr; }
   #home-bigo .bigo-table { grid-column: 1; grid-row: auto; }
@@ -245,3 +230,70 @@ th { color: var(--muted); font-weight: 700; font-size: .88rem; }
 
 /* sem ligaduras no código: "->" tem que aparecer como o aluno digita */
 code, .code pre, .ln, .theory pre, svg.viz text, .op input, .mini, .bigo text { font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }
+
+/* ===== bancada: desenho no centro, controles colados nele, código e variáveis ao lado ===== */
+.bench { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: .2rem 1.2rem 1.2rem; margin: 0 0 2.5rem; }
+.bench .tabs { margin: 0 0 .6rem; }
+.mode-intro { margin: 0 0 1rem; color: var(--muted); max-width: 78ch; }
+.ws { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 1rem; align-items: start; }
+.ws-main { display: grid; grid-template-rows: auto auto auto auto; gap: 0; }
+.ws-main .ops { margin: 0 0 .7rem; }
+.ws-main .stage { border-radius: 10px 10px 0 0; border-bottom: 0; background-color: var(--well); }
+.ws-main .msg { margin: 0; padding: .55rem 1rem; border: 1px solid var(--rule); border-top: 1px dashed var(--grid-strong); border-left: 3px solid var(--pen); background: var(--well); min-height: 3rem; }
+.ws-main .msg.ok { border-left-color: var(--green); }
+.ws-main .msg.bad { border-left-color: var(--red); }
+.ws-main .player { margin: 0; padding: .55rem .7rem; border: 1px solid var(--rule); border-top: 0; border-radius: 0 0 10px 10px; background: var(--well); }
+.ws-side { display: grid; gap: .8rem; position: sticky; top: 4.2rem; }
+.ws-side .code { min-height: 0; }
+.ws-side .code pre { max-height: 330px; }
+.vars { border: 1px solid var(--rule); border-radius: 8px; background: var(--code-bg); padding: .55rem .9rem .7rem; }
+.vars h3, .code-title { font: 600 .82rem var(--mono); color: var(--muted); margin: 0 0 .3rem; }
+.vars:has(.side:empty) { display: none; }
+.vars .side { margin: 0; font-size: .9rem; }
+.vars .kv { display: flex; justify-content: space-between; gap: 1rem; margin: 0; padding: .28rem 0; border-bottom: 1px dashed var(--grid-strong); }
+.vars .kv:last-child { border-bottom: 0; }
+.vars .kv b { text-align: right; overflow-wrap: anywhere; }
+.vars .mini { margin-top: .5rem; }
+.vars .scroll, .vars .mini { max-width: 100%; overflow-x: auto; display: block; }
+
+/* abaixo da bancada: leitura à esquerda, referência rápida à direita */
+.below { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: 2.5rem; align-items: start; }
+.read h2, .ref h2 { font-size: 1.2rem; margin: 0 0 .8rem; }
+.read > h2 + .theory { margin-bottom: 2rem; }
+.read .theory { display: grid; grid-template-columns: 1fr; gap: 0; border-top: 0; padding-top: 0; }
+.read .theory > div { padding: .9rem 0 .9rem 1.1rem; border-left: 2px solid var(--grid-strong); margin-bottom: .6rem; }
+.read .theory h3 { font-size: 1.08rem; }
+.read .theory p, .read .theory ul { max-width: 68ch; }
+.ex { padding-left: 1.4rem; max-width: 68ch; }
+.ex li { margin: .5rem 0; padding-left: .3rem; }
+.ex li::marker { color: var(--pen); font-weight: 700; }
+.ref { display: grid; gap: 1rem; }
+.ref section { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 1rem 1.1rem; }
+.ref .h-sub { display: block; font-size: .88rem; font-weight: 400; color: var(--muted); margin-top: .15rem; }
+.ref .links { columns: 1; padding-left: 1.1rem; margin: 0; }
+.ref .bigo-table { display: none; }
+.pager a { display: flex; flex-direction: column; gap: .1rem; }
+.pager a small { font-weight: 400; color: var(--muted); font-size: .82rem; }
+.pager a.nx { text-align: right; }
+
+@media (max-width: 1060px) {
+  .ws, .below { grid-template-columns: 1fr; }
+  .ws-side { position: static; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .ref { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+}
+@media (max-width: 700px) {
+  .ws-side { grid-template-columns: 1fr; }
+  .bench { padding: .2rem .8rem .9rem; border-radius: 10px; }
+}
+.hero-demo.compact .ws { grid-template-columns: 1fr; gap: .7rem; }
+.hero-demo.compact .ws-side { position: static; }
+
+/* campos com rótulo visível: o aluno sempre sabe o que é cada número */
+.ops { align-items: flex-end; }
+.op { align-items: flex-end; }
+.fld { display: flex; flex-direction: column; }
+.fld span { font-size: .78rem; color: var(--muted); padding: 0 0 .15rem .15rem; }
+.op .fld + .fld input { border-radius: 0; }
+.op .fld:first-child input { border-radius: 8px 0 0 8px; }
+.op .fld + .btn { border-radius: 0 8px 8px 0; }
+.ws-main .stage svg { max-height: 380px; }
