@@ -16,9 +16,9 @@
       walk(n.r, d + 1);
     };
     walk(t.root, 0);
-    const span = 60 + Math.max(i - 1, 0) * GAP, W = Math.max(span, 560), off = (W - span) / 2;
+    const span = 60 + Math.max(i - 1, 0) * GAP, W = Math.max(span, 400), off = (W - span) / 2;
     for (const id in pos) pos[id][0] += off;
-    return { pos, w: W, h: 36 + maxD * DY + 50 };
+    return { pos, w: W, h: 36 + (maxD + 1) * DY + 26 };
   }
   function drawTree(t, hl = {}, sub = null) {
     const { pos, w, h: ht } = layout(t);
@@ -36,14 +36,14 @@
       nodes += S.circle('n' + id, x, y, NR, n.k, cls, sub ? sub(id) : '');
     }
     let extra = '';
-    if (t.root == null) return { svg: S.layer('edges', '') + S.layer('nodes', '') + S.text('vazia', 300, 100, 'árvore vazia (raiz = NULL)', 'small') + (hl.ghost ? S.circle('ghost', 300, 40, NR, hl.ghost[2], 'hl') : ''), w: 600, h: 240, pos };
+    if (t.root == null) return { svg: S.layer('edges', '') + S.layer('nodes', '') + S.text('vazia', 200, 100, 'árvore vazia (raiz = NULL)', 'small') + (hl.ghost ? S.circle('ghost', 200, 40, NR, hl.ghost[2], 'hl') : ''), w: 400, h: 240, pos };
     if (hl.ghost) { const [gx, gy, gk] = hl.ghost; extra += S.circle('ghost', gx, gy, NR, gk, 'hl'); }
     return { svg: S.layer('edges', edges) + S.layer('nodes', nodes) + extra, w, h: Math.max(ht + (sub ? 12 : 0), 240), pos };
   }
   // posição "fantasma" para mostrar onde a chave nova vai entrar
   function ghostAt(t, parent, side, k) {
     const { pos } = layout(t);
-    if (parent == null) return [280, 36, k];
+    if (parent == null) return [200, 36, k];
     const [x, y] = pos[parent];
     return [x + (side === 'l' ? -GAP / 2 : GAP / 2), y + DY, k];
   }

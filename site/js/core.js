@@ -220,7 +220,7 @@ function mountMode(root, mode) {
       <button data-a="next" title="Próximo passo (→)">▶︎|</button>
       <button data-a="last" title="Fim">⏭</button>
       <span class="count"></span>
-      <label class="speed">velocidade <input type="range" min="1" max="5" value="3"></label>
+      <label class="speed">Velocidade <input type="range" min="1" max="5" value="3"></label>
     </div>`;
   const svg = $('svg.viz', root), pre = $('.code pre', root), msg = $('.msg', root), side = $('.side', root);
   const opsDiv = $('.ops', root), count = $('.count', root), playBtn = $('[data-a=play]', root);
@@ -248,11 +248,11 @@ function mountMode(root, mode) {
       pre.innerHTML = '<span class="ln muted">// o código da operação aparece aqui,</span><span class="ln muted">// com a linha em execução destacada</span>';
     }
     const fileA = $('.code-file', root);
-    if (mode.file) { fileA.href = REPO + mode.file; fileA.textContent = mode.file.split('/').pop() + ' ↗'; }
+    if (mode.file) { fileA.href = REPO + mode.file; fileA.textContent = 'abrir ' + mode.file.split('/').pop(); }
     msg.innerHTML = f.msg || '';
     msg.className = 'msg' + (f.hl.result === 'ok' ? ' ok' : f.hl.result === 'bad' ? ' bad' : '');
     side.innerHTML = mode.side ? mode.side(f) : '';
-    count.textContent = frames.length > 1 ? `passo ${idx + 1} de ${frames.length}` : '';
+    count.textContent = frames.length > 1 ? `Passo ${idx + 1} de ${frames.length}` : '';
     if (idx === frames.length - 1) stop();
   }
   function stop() { clearTimeout(timer); timer = null; playBtn.textContent = '▶'; }
@@ -322,6 +322,10 @@ function mountMode(root, mode) {
     else if (e.key === ' ') { timer ? stop() : play(); e.preventDefault(); }
   });
   show(0, false);
+  return {
+    run(label, arg) { const op = mode.ops.find(o => o.label === label); if (op) runOp(op, arg); },
+    end() { stop(); show(frames.length - 1, false); },
+  };
 }
 
 /* ---------- Páginas ---------- */
@@ -333,25 +337,37 @@ function complexityTable(rows) {
 function renderHome(main) {
   main.innerHTML = `
     <section class="hero">
-      <h1>Estruturas de Dados, <em>passo a passo</em></h1>
-      <p>Um visualizador para a disciplina de Estrutura de Dados (CI/UFPB). Cada unidade tem a teoria resumida,
-      uma animação que você controla e o código C com a linha em execução destacada. Use ◀ ▶ ou as setas do teclado para andar pelos passos.</p>
+      <div class="hero-text">
+        <h1>O teste de mesa de cada estrutura de dados</h1>
+        <p>Escolha uma operação e acompanhe a estrutura mudando passo a passo, com a linha do código C que está rodando marcada. Dá para voltar, pausar e repetir quantas vezes quiser.</p>
+        <p class="hero-hint">No exemplo, o 45 entra numa árvore binária de busca.</p>
+      </div>
+      <div class="hero-demo"></div>
     </section>
-    <div class="cards">${UNITS.map(u => `
-      <a class="card" href="#/${u.id}">
-        <span class="card-num">${u.num}</span>
-        <span class="card-ico">${u.icon}</span>
-        <h3>${u.title}</h3>
-        <p>${u.summary}</p>
-        <span class="card-modes">${u.modes.map(m => esc(m.name)).join(' · ')}</span>
-      </a>`).join('')}
-    </div>
-    <section class="panel">
+    <section class="index">
+      <h2>Unidades da disciplina</h2>
+      <ol class="toc">${UNITS.map(u => `
+        <li>
+          <a class="toc-main" href="#/${u.id}"><span class="toc-num">${u.num}</span><span class="toc-title">${u.title}</span></a>
+          <p class="toc-sum">${u.summary}</p>
+          <p class="toc-modes">${u.modes.map((m, j) => `<a href="#/${u.id}/${j}">${esc(m.name)}</a>`).join('')}</p>
+        </li>`).join('')}
+      </ol>
+    </section>
+    <section class="panel growth">
       <h2>Por que a complexidade importa</h2>
-      <p>Arraste o controle e veja como cada ordem de crescimento se comporta quando a entrada cresce. A escala vertical vai até n², então O(2ⁿ) explode para fora do gráfico já com n pequeno.</p>
+      <p>Arraste o controle e compare quantos passos cada ordem de crescimento faz quando a entrada aumenta. A escala vai até n², então O(2ⁿ) sai do gráfico logo no começo.</p>
       <div id="home-bigo"></div>
     </section>`;
   bigOChart($('#home-bigo', main), []);
+  const abb = UNITS.find(u => u.id === 'arvores');
+  if (abb) {
+    const demo = $('.hero-demo', main);
+    demo.classList.add('compact');
+    const ctl = mountMode(demo, abb.modes[0]);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(() => { ctl.run('Inserir', 45); if (reduce) ctl.end(); }, 500);
+  }
 }
 
 function renderUnit(main, u, modeIdx) {
@@ -360,9 +376,9 @@ function renderUnit(main, u, modeIdx) {
   const prev = UNITS[i - 1], next = UNITS[i + 1];
   main.innerHTML = `
     <header class="unit-head">
-      <span class="unit-num">Unidade ${u.num}</span>
-      <h1>${u.icon} ${u.title}</h1>
-      <p class="lead">${u.summary}</p>
+      <span class="unit-num" aria-label="Unidade ${u.num}">${u.num}</span>
+      <div><h1>${u.title}</h1>
+      <p class="lead">${u.summary}</p></div>
     </header>
     <section class="theory">${u.theory}</section>
     <section class="panel viz-panel">
@@ -376,7 +392,7 @@ function renderUnit(main, u, modeIdx) {
     </div>
     ${u.exercises ? `<section class="panel"><h2>Para treinar</h2><ul class="ex">${u.exercises.map(e => `<li>${e}</li>`).join('')}</ul></section>` : ''}
     <section class="panel"><h2>Materiais</h2><ul class="links">${u.links.map(([t, href]) =>
-      `<li><a href="${href.startsWith('http') ? href : REPO + href}" target="_blank" rel="noopener">${t} ↗</a></li>`).join('')}</ul></section>
+      `<li><a href="${href.startsWith('http') ? href : REPO + href}" target="_blank" rel="noopener">${t}</a></li>`).join('')}</ul></section>
     <nav class="pager">
       ${prev ? `<a href="#/${prev.id}">← ${prev.num} · ${prev.title}</a>` : '<span></span>'}
       ${next ? `<a href="#/${next.id}">${next.num} · ${next.title} →</a>` : '<span></span>'}
@@ -397,7 +413,7 @@ function route() {
 
 function boot() {
   const nav = $('.nav');
-  nav.innerHTML = `<a href="#/" data-id="">Início</a>` + UNITS.map(u => `<a href="#/${u.id}" data-id="${u.id}"><span>${u.num}</span> ${u.short || u.title}</a>`).join('');
+  nav.innerHTML = `<a href="#/" data-id="">Início</a>` + UNITS.map(u => `<a href="#/${u.id}" data-id="${u.id}">${u.short || u.title}</a>`).join('');
   window.addEventListener('hashchange', route);
   route();
 }
