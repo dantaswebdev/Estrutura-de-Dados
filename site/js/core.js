@@ -1,0 +1,407 @@
+/* Núcleo do visualizador: registro de unidades, gravação de passos,
+ * player, painel de código, desenho em SVG com transições e gráfico Big-O.
+ * JavaScript puro, sem dependências: abre direto pelo arquivo ou pelo Pages. */
+'use strict';
+
+const REPO = 'https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/';
+const UNITS = [];
+function registerUnit(u) { UNITS.push(u); }
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const clone = o => (typeof structuredClone === 'function' ? structuredClone(o) : JSON.parse(JSON.stringify(o)));
+const $ = (sel, root = document) => root.querySelector(sel);
+const h = (tag, attrs = {}, html = '') => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (html) e.innerHTML = html;
+  return e;
+};
+
+/* ---------- Gravação de passos ----------
+ * Cada operação roda de verdade sobre o estado e, a cada linha relevante,
+ * tira uma "foto" do estado + linha do código + mensagem + destaques. */
+class Rec {
+  constructor(state, code) { this.s = state; this.code = code; this.frames = []; }
+  step(line, msg, hl = {}) {
+    this.frames.push({ state: clone(this.s), code: this.code, line, msg, hl: clone(hl) });
+    return this;
+  }
+}
+
+/* ---------- Desenho SVG com transição ----------
+ * render() devolve uma string SVG. Elementos com data-k são "os mesmos" entre
+ * passos: seus atributos numéricos são interpolados, então nós deslizam. */
+const SVGNS = 'http://www.w3.org/2000/svg';
+const TWEEN = ['x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'width', 'height', 'transform', 'd', 'points', 'viewBox'];
+const NUM = /-?\d*\.?\d+(?:e[-+]?\d+)?/gi;
+
+function tweenAttr(el, name, from, to, t) {
+  const a = from.match(NUM), b = to.match(NUM);
+  if (!a || !b || a.length !== b.length || from.replace(NUM, '#') !== to.replace(NUM, '#')) { el.setAttribute(name, to); return false; }
+  let i = 0;
+  el.setAttribute(name, to.replace(NUM, () => { const v = +a[i] + (+b[i] - +a[i]) * t; i++; return v.toFixed(2); }));
+  return true;
+}
+
+function patchSVG(svg, markup, dur) {
+  const tmp = document.createElementNS(SVGNS, 'svg');
+  tmp.innerHTML = markup;
+  const anims = [];
+  patchChildren(svg, tmp, anims);
+  const vb = tmp.getAttribute('viewBox');
+  if (anims.length && dur > 0) {
+    const t0 = performance.now();
+    const ease = x => 1 - Math.pow(1 - x, 3);
+    if (svg._raf) cancelAnimationFrame(svg._raf);
+    const tick = now => {
+      const t = Math.min(1, (now - t0) / dur), e = ease(t);
+      for (const [el, name, from, to] of anims) tweenAttr(el, name, from, to, e);
+      if (t < 1) svg._raf = requestAnimationFrame(tick);
+    };
+    svg._raf = requestAnimationFrame(tick);
+  } else for (const [el, name, , to] of anims) el.setAttribute(name, to);
+  return vb;
+}
+
+function patchChildren(cur, next, anims) {
+  const old = new Map();
+  for (const c of [...cur.children]) if (c.dataset && c.dataset.k) old.set(c.dataset.k, c); else c.remove();
+  const keep = new Set();
+  for (const n of [...next.children]) {
+    const k = n.dataset && n.dataset.k;
+    const o = k && old.get(k);
+    if (o && o.tagName === n.tagName) {
+      keep.add(k);
+      for (const a of [...o.attributes]) if (!n.hasAttribute(a.name)) o.removeAttribute(a.name);
+      for (const a of [...n.attributes]) {
+        const prev = o.getAttribute(a.name);
+        if (prev === a.value) continue;
+        if (TWEEN.includes(a.name) && prev !== null) anims.push([o, a.name, prev, a.value]);
+        else o.setAttribute(a.name, a.value);
+      }
+      if (n.hasAttribute('data-layer')) patchChildren(o, n, anims);
+      else if (o.innerHTML !== n.innerHTML) o.innerHTML = n.innerHTML;
+    } else {
+      if (n.classList) n.classList.add('enter');
+      cur.appendChild(n);
+    }
+  }
+  for (const [k, o] of old) if (!keep.has(k)) {
+    o.removeAttribute('data-k');
+    o.classList.add('exit');
+    setTimeout(() => o.remove(), 260);
+  }
+}
+
+/* Primitivas de desenho */
+const S = {
+  box(k, x, y, w, ht, label, cls = '', sub = '') {
+    return `<g data-k="${k}" class="box ${cls}" transform="translate(${x},${y})">` +
+      `<rect width="${w}" height="${ht}" rx="7"></rect>` +
+      `<text x="${w / 2}" y="${ht / 2 + 1}" class="lbl">${esc(label)}</text>` +
+      (sub !== '' ? `<text x="${w / 2}" y="${ht + 15}" class="sub">${esc(sub)}</text>` : '') + `</g>`;
+  },
+  circle(k, x, y, r, label, cls = '', sub = '') {
+    return `<g data-k="${k}" class="circ ${cls}" transform="translate(${x},${y})">` +
+      `<circle r="${r}"></circle><text y="1" class="lbl">${esc(label)}</text>` +
+      (sub !== '' ? `<text y="${r + 15}" class="sub">${esc(sub)}</text>` : '') + `</g>`;
+  },
+  arrow(k, x1, y1, x2, y2, cls = '') {
+    return `<line data-k="${k}" class="arrow ${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#ah)"></line>`;
+  },
+  line(k, x1, y1, x2, y2, cls = '') {
+    return `<line data-k="${k}" class="edge ${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"></line>`;
+  },
+  path(k, d, cls = '', marker = true) {
+    return `<path data-k="${k}" class="arrow ${cls}" d="${d}" ${marker ? 'marker-end="url(#ah)"' : ''}></path>`;
+  },
+  text(k, x, y, t, cls = '') {
+    return `<text data-k="${k}" class="${cls}" x="${x}" y="${y}">${esc(t)}</text>`;
+  },
+  tag(k, x, y, t, cls = 'ptr') { // rótulo de ponteiro (ex.: "topo", "início")
+    return `<g data-k="${k}" class="${cls}" transform="translate(${x},${y})"><text y="0">${esc(t)}</text></g>`;
+  },
+  layer(k, inner) { return `<g data-k="${k}" data-layer="1">${inner}</g>`; },
+};
+// encurta um segmento para não entrar nos círculos
+function shorten(x1, y1, x2, y2, r1, r2) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
+  return [x1 + dx / L * r1, y1 + dy / L * r1, x2 - dx / L * r2, y2 - dy / L * r2];
+}
+
+/* ---------- Gráfico Big-O ---------- */
+const CURVES = {
+  '1': { f: () => 1, label: 'O(1)' },
+  'log n': { f: n => Math.log2(Math.max(n, 1)), label: 'O(log n)' },
+  'n': { f: n => n, label: 'O(n)' },
+  'n log n': { f: n => n * Math.log2(Math.max(n, 1)), label: 'O(n log n)' },
+  'n²': { f: n => n * n, label: 'O(n²)' },
+  '2ⁿ': { f: n => Math.pow(2, n), label: 'O(2ⁿ)' },
+};
+const CURVE_ORDER = Object.keys(CURVES);
+
+function bigOChart(container, highlight = [], startN = 16) {
+  container.innerHTML = '';
+  container.classList.add('bigo');
+  const W = 520, H = 260, P = { l: 46, r: 12, t: 12, b: 30 };
+  const svg = document.createElementNS(SVGNS, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'Crescimento das funções de complexidade');
+  const ctrl = h('div', { class: 'bigo-ctrl' });
+  ctrl.innerHTML = `<label>n = <b>${startN}</b> <input type="range" min="4" max="64" value="${startN}"></label>`;
+  const table = h('div', { class: 'bigo-table' });
+  container.append(svg, ctrl, table);
+  const input = $('input', ctrl), out = $('b', ctrl);
+  const draw = () => {
+    const N = +input.value; out.textContent = N;
+    const ymax = N * N; // escala fixa em n² para a comparação ficar honesta
+    const X = n => P.l + (n - 1) / (N - 1) * (W - P.l - P.r);
+    const Y = v => H - P.b - Math.min(v, ymax) / ymax * (H - P.t - P.b);
+    let s = `<line class="axis" x1="${P.l}" y1="${H - P.b}" x2="${W - P.r}" y2="${H - P.b}"/>` +
+      `<line class="axis" x1="${P.l}" y1="${P.t}" x2="${P.l}" y2="${H - P.b}"/>` +
+      `<text class="axis-l" x="${W - P.r}" y="${H - 8}" text-anchor="end">n (tamanho da entrada)</text>` +
+      `<text class="axis-l" x="${P.l - 6}" y="${P.t + 8}" text-anchor="end">${ymax}</text>` +
+      `<text class="axis-l" x="${P.l - 6}" y="${H - P.b}" text-anchor="end">0</text>`;
+    const labels = [];
+    CURVE_ORDER.forEach((key, i) => {
+      const c = CURVES[key];
+      let d = '', lastX = 0, lastY = 0;
+      for (let n = 1; n <= N; n += 0.25) {
+        const v = c.f(n);
+        lastX = X(n); lastY = Y(v);
+        d += (d ? 'L' : 'M') + lastX.toFixed(1) + ',' + lastY.toFixed(1);
+        if (v > ymax) break;
+      }
+      const on = !highlight.length || highlight.includes(key);
+      s += `<path class="curve c${i} ${on ? 'on' : 'off'}" d="${d}"/>`;
+      labels.push({ i, on, x: Math.min(lastX + 4, W - 74), y: Math.max(lastY - 4, P.t + 10), t: c.label });
+    });
+    // afasta rótulos que ficariam sobrepostos (as curvas lentas se amontoam embaixo)
+    labels.sort((a, b) => b.y - a.y);
+    for (let j = 1; j < labels.length; j++) {
+      const a = labels[j - 1], b = labels[j];
+      if (Math.abs(a.x - b.x) < 60 && a.y - b.y < 13) b.y = a.y - 13;
+    }
+    for (const l of labels) s += `<text class="curve-l c${l.i} ${l.on ? 'on' : 'off'}" x="${l.x}" y="${l.y}">${l.t}</text>`;
+    svg.innerHTML = s;
+    table.innerHTML = '<table><tr><th>Ordem</th><th>passos com n = ' + N + '</th></tr>' +
+      CURVE_ORDER.map((k, i) => {
+        const v = CURVES[k].f(N);
+        const on = !highlight.length || highlight.includes(k);
+        return `<tr class="${on ? '' : 'dim'}"><td><span class="dot c${i}"></span>${CURVES[k].label}</td><td>${v > 1e9 ? v.toExponential(1) : Math.round(v).toLocaleString('pt-BR')}</td></tr>`;
+      }).join('') + '</table>';
+  };
+  input.addEventListener('input', draw);
+  draw();
+}
+
+/* ---------- Componente de visualização (um "modo" de uma unidade) ----------
+ * mode = { name, intro, code:{op:[linhas]}, file, init(), ops:[{label, arg, run(state, v, rec)}],
+ *          render(frame) -> {svg, w, h}, side(frame) -> html opcional, presets:[{label, run(state)}] } */
+function mountMode(root, mode) {
+  root.innerHTML = `
+    <p class="mode-intro">${mode.intro || ''}</p>
+    <div class="ops"></div>
+    <div class="stage-wrap">
+      <div class="stage"><svg class="viz" viewBox="0 0 600 260" preserveAspectRatio="xMidYMid meet">
+      </svg></div>
+      <div class="code">
+        <div class="code-head"><span class="code-title"></span><a class="code-file" target="_blank" rel="noopener"></a></div>
+        <pre></pre>
+      </div>
+    </div>
+    <div class="msg" aria-live="polite"></div>
+    <div class="side"></div>
+    <div class="player">
+      <button data-a="first" title="Início">⏮</button>
+      <button data-a="prev" title="Passo anterior (←)">◀</button>
+      <button data-a="play" class="play" title="Tocar / pausar (espaço)">▶</button>
+      <button data-a="next" title="Próximo passo (→)">▶︎|</button>
+      <button data-a="last" title="Fim">⏭</button>
+      <span class="count"></span>
+      <label class="speed">velocidade <input type="range" min="1" max="5" value="3"></label>
+    </div>`;
+  const svg = $('svg.viz', root), pre = $('.code pre', root), msg = $('.msg', root), side = $('.side', root);
+  const opsDiv = $('.ops', root), count = $('.count', root), playBtn = $('[data-a=play]', root);
+  const speed = $('.speed input', root);
+  svg.innerHTML = '';
+  let state = mode.init();
+  let frames = [{ state: clone(state), code: null, line: -1, msg: mode.start || 'Escolha uma operação acima.', hl: {} }];
+  let idx = 0, timer = null, busy = false;
+  const defs = `<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ahead"/></marker></defs>`;
+
+  const delay = () => [1400, 1000, 700, 420, 220][speed.value - 1];
+  function show(i, animate = true) {
+    idx = Math.max(0, Math.min(frames.length - 1, i));
+    const f = frames[idx];
+    const r = mode.render(f);
+    const vb = patchSVG(svg, S.layer('defs', defs) + r.svg, animate ? Math.min(380, delay() * 0.7) : 0);
+    svg.setAttribute('viewBox', `0 0 ${r.w || 600} ${r.h || 260}`);
+    if (f.code && mode.code[f.code]) {
+      $('.code-title', root).textContent = f.code;
+      pre.innerHTML = mode.code[f.code].map((l, n) => `<span class="ln${n === f.line ? ' on' : ''}">${esc(l) || ' '}</span>`).join('');
+      const on = $('.ln.on', pre);
+      if (on) on.scrollIntoView({ block: 'nearest' });
+    } else if (!f.code) {
+      $('.code-title', root).textContent = 'código C';
+      pre.innerHTML = '<span class="ln muted">// o código da operação aparece aqui,</span><span class="ln muted">// com a linha em execução destacada</span>';
+    }
+    const fileA = $('.code-file', root);
+    if (mode.file) { fileA.href = REPO + mode.file; fileA.textContent = mode.file.split('/').pop() + ' ↗'; }
+    msg.innerHTML = f.msg || '';
+    msg.className = 'msg' + (f.hl.result === 'ok' ? ' ok' : f.hl.result === 'bad' ? ' bad' : '');
+    side.innerHTML = mode.side ? mode.side(f) : '';
+    count.textContent = frames.length > 1 ? `passo ${idx + 1} de ${frames.length}` : '';
+    if (idx === frames.length - 1) stop();
+  }
+  function stop() { clearTimeout(timer); timer = null; playBtn.textContent = '▶'; }
+  function play() {
+    if (idx >= frames.length - 1) show(0);
+    playBtn.textContent = '⏸';
+    const tick = () => { if (idx < frames.length - 1) { show(idx + 1); timer = setTimeout(tick, delay()); } else stop(); };
+    timer = setTimeout(tick, delay() * 0.5);
+  }
+  function runOp(op, arg) {
+    stop();
+    // o estado de partida é o último passo exibido da operação anterior
+    state = clone(frames[frames.length - 1].state);
+    const rec = new Rec(state, op.code || op.label);
+    const ok = op.run(state, arg, rec);
+    if (!rec.frames.length) rec.step(-1, ok === false ? 'Nada a fazer.' : 'Pronto.');
+    frames = rec.frames;
+    show(0);
+    play();
+  }
+
+  // botões de operação
+  for (const op of mode.ops) {
+    const g = h('div', { class: 'op' });
+    const specs = op.args || (op.arg ? [{ type: op.arg, ph: op.ph, def: op.def, auto: op.auto, next: op.next }] : []);
+    const inputs = specs.map(sp => {
+      const inp = h('input', { type: sp.type === 'text' ? 'text' : 'number', placeholder: sp.ph || 'valor', 'aria-label': op.label + ' (' + (sp.ph || 'valor') + ')', title: sp.ph || 'valor' });
+      if (sp.type !== 'text') inp.setAttribute('step', '1');
+      if (sp.def !== undefined) inp.value = typeof sp.def === 'function' ? sp.def() : sp.def;
+      inp._sp = sp;
+      g.append(inp);
+      return inp;
+    });
+    const b = h('button', { class: 'btn' + (op.primary ? ' primary' : '') }, esc(op.label));
+    b.addEventListener('click', () => {
+      const vals = [];
+      for (const inp of inputs) {
+        const sp = inp._sp;
+        let v = sp.type === 'text' ? inp.value : (inp.value === '' ? null : parseInt(inp.value, 10));
+        if ((v === null || Number.isNaN(v)) && sp.auto) { v = sp.auto(frames[frames.length - 1].state); inp.value = v; }
+        if (v === null || (sp.type !== 'text' && Number.isNaN(v))) { inp.focus(); inp.classList.add('err'); setTimeout(() => inp.classList.remove('err'), 600); return; }
+        vals.push(v);
+      }
+      runOp(op, specs.length > 1 ? vals : vals[0]);
+      for (const inp of inputs) if (inp._sp.next) inp.value = inp._sp.next(+inp.value);
+    });
+    for (const inp of inputs) inp.addEventListener('keydown', e => { if (e.key === 'Enter') b.click(); });
+    g.append(b);
+    opsDiv.append(g);
+  }
+  const reset = h('button', { class: 'btn ghost' }, mode.resetLabel || 'Reiniciar');
+  reset.addEventListener('click', () => { stop(); state = mode.init(); frames = [{ state: clone(state), code: null, line: -1, msg: 'Estrutura reiniciada.', hl: {} }]; show(0, false); });
+  opsDiv.append(reset);
+
+  root.querySelector('.player').addEventListener('click', e => {
+    const a = e.target.closest('button'); if (!a) return;
+    const act = a.dataset.a;
+    if (act === 'play') return timer ? stop() : play();
+    stop();
+    if (act === 'first') show(0); else if (act === 'prev') show(idx - 1); else if (act === 'next') show(idx + 1); else if (act === 'last') show(frames.length - 1);
+  });
+  root.tabIndex = -1;
+  root.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.key === 'ArrowRight') { stop(); show(idx + 1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { stop(); show(idx - 1); e.preventDefault(); }
+    else if (e.key === ' ') { timer ? stop() : play(); e.preventDefault(); }
+  });
+  show(0, false);
+}
+
+/* ---------- Páginas ---------- */
+function complexityTable(rows) {
+  return `<table class="cx"><thead><tr><th>Operação</th><th>Melhor</th><th>Médio</th><th>Pior</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(c => `<td><code>${esc(c)}</code></td>`).join('')}</tr>`).join('') + '</tbody></table>';
+}
+
+function renderHome(main) {
+  main.innerHTML = `
+    <section class="hero">
+      <h1>Estruturas de Dados, <em>passo a passo</em></h1>
+      <p>Um visualizador para a disciplina de Estrutura de Dados (CI/UFPB). Cada unidade tem a teoria resumida,
+      uma animação que você controla e o código C com a linha em execução destacada. Use ◀ ▶ ou as setas do teclado para andar pelos passos.</p>
+    </section>
+    <div class="cards">${UNITS.map(u => `
+      <a class="card" href="#/${u.id}">
+        <span class="card-num">${u.num}</span>
+        <span class="card-ico">${u.icon}</span>
+        <h3>${u.title}</h3>
+        <p>${u.summary}</p>
+        <span class="card-modes">${u.modes.map(m => esc(m.name)).join(' · ')}</span>
+      </a>`).join('')}
+    </div>
+    <section class="panel">
+      <h2>Por que a complexidade importa</h2>
+      <p>Arraste o controle e veja como cada ordem de crescimento se comporta quando a entrada cresce. A escala vertical vai até n², então O(2ⁿ) explode para fora do gráfico já com n pequeno.</p>
+      <div id="home-bigo"></div>
+    </section>`;
+  bigOChart($('#home-bigo', main), []);
+}
+
+function renderUnit(main, u, modeIdx) {
+  const m = Math.max(0, Math.min(u.modes.length - 1, modeIdx || 0));
+  const i = UNITS.indexOf(u);
+  const prev = UNITS[i - 1], next = UNITS[i + 1];
+  main.innerHTML = `
+    <header class="unit-head">
+      <span class="unit-num">Unidade ${u.num}</span>
+      <h1>${u.icon} ${u.title}</h1>
+      <p class="lead">${u.summary}</p>
+    </header>
+    <section class="theory">${u.theory}</section>
+    <section class="panel viz-panel">
+      <div class="tabs" role="tablist">${u.modes.map((md, j) => `<a role="tab" href="#/${u.id}/${j}" class="tab${j === m ? ' on' : ''}" aria-selected="${j === m}">${esc(md.name)}</a>`).join('')}</div>
+      <div class="mode"></div>
+    </section>
+    <div class="grid2">
+      <section class="panel"><h2>Complexidade</h2>${complexityTable(u.modes[m].complexity || u.complexity || [])}
+        ${u.modes[m].note ? `<p class="note">${u.modes[m].note}</p>` : ''}</section>
+      <section class="panel"><h2>Crescimento</h2><div class="unit-bigo"></div></section>
+    </div>
+    ${u.exercises ? `<section class="panel"><h2>Para treinar</h2><ul class="ex">${u.exercises.map(e => `<li>${e}</li>`).join('')}</ul></section>` : ''}
+    <section class="panel"><h2>Materiais</h2><ul class="links">${u.links.map(([t, href]) =>
+      `<li><a href="${href.startsWith('http') ? href : REPO + href}" target="_blank" rel="noopener">${t} ↗</a></li>`).join('')}</ul></section>
+    <nav class="pager">
+      ${prev ? `<a href="#/${prev.id}">← ${prev.num} · ${prev.title}</a>` : '<span></span>'}
+      ${next ? `<a href="#/${next.id}">${next.num} · ${next.title} →</a>` : '<span></span>'}
+    </nav>`;
+  mountMode($('.mode', main), u.modes[m]);
+  bigOChart($('.unit-bigo', main), u.modes[m].curves || u.curves || [], u.modes[m].chartN || 16);
+}
+
+function route() {
+  const main = $('#main');
+  const [, id, mode] = (location.hash.replace(/^#\/?/, '/')).split('/');
+  const u = UNITS.find(x => x.id === id);
+  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.id === (u ? u.id : '')));
+  if (u) { renderUnit(main, u, parseInt(mode, 10) || 0); document.title = `${u.title} · Visualizador de ED`; }
+  else { renderHome(main); document.title = 'Visualizador de Estruturas de Dados'; }
+  if (!mode) window.scrollTo(0, 0);
+}
+
+function boot() {
+  const nav = $('.nav');
+  nav.innerHTML = `<a href="#/" data-id="">Início</a>` + UNITS.map(u => `<a href="#/${u.id}" data-id="${u.id}"><span>${u.num}</span> ${u.short || u.title}</a>`).join('');
+  window.addEventListener('hashchange', route);
+  route();
+}
+document.addEventListener('DOMContentLoaded', boot);
+
+/* utilitários compartilhados pelas unidades */
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));

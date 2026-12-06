@@ -13,7 +13,7 @@ Prof. **Tiago Maritan Ugulino de Araújo** ([Lattes](http://lattes.cnpq.br/63477
 ![UFPB](https://img.shields.io/badge/UFPB-Centro_de_Inform%C3%A1tica-1f4e79)
 ![SPOJ](https://img.shields.io/badge/SPOJ-3_accepted-brightgreen)
 
-[Conteúdo](#-conteúdo) · [Como usar](#-como-usar) · [Estrutura](#-organização-do-repositório) · [Exercícios](#-exercícios) · [Referências](#-referências)
+[Conteúdo](#-conteúdo) · [Visualizador](#-visualizador-online) · [Como usar](#-como-usar) · [Estrutura](#-organização-do-repositório) · [Exercícios](#-exercícios) · [Referências](#-referências)
 
 </div>
 
@@ -42,6 +42,21 @@ flowchart LR
 | #️⃣ | [**VI · Tabelas Hash**](estruturas/06-tabelas-hash) | encadeamento separado, endereçamento aberto, lápides, rehash | — |
 
 > 💡 Revisando para a prova? Veja o [**guia rápido de complexidade**](docs/guia-de-complexidade.md), com todas as estruturas numa página.
+
+## 🎬 Visualizador online
+
+**[dantaswebdev.github.io/Estrutura-de-Dados](https://dantaswebdev.github.io/Estrutura-de-Dados/)**: cada unidade com teoria resumida, animações passo a passo que você controla (▶, ◀, setas do teclado), o código C com a linha em execução destacada e um gráfico de Big-O.
+
+| Unidade | Animações |
+|---|---|
+| I · Análise | busca linear, busca binária, insertion sort |
+| II · Listas | sequencial, simplesmente encadeada (com inversão), duplamente encadeada |
+| III · Pilhas e Filas | pilha, fila circular, parênteses balanceados, notação pós-fixa |
+| IV · Árvores | ABB (inserção, busca, remoção, 4 caminhamentos), AVL com rotações, heap |
+| V · Grafos | BFS, DFS, Dijkstra |
+| VI · Tabelas Hash | encadeamento separado, endereçamento aberto com lápides, rehash |
+
+É HTML + JavaScript puro, sem build: dá para abrir `site/index.html` direto no navegador. O deploy é automático pelo workflow [`pages.yml`](.github/workflows/pages.yml) a cada push na `master` que mexa em `site/`.
 
 ## 🚀 Como usar
 
@@ -101,11 +116,14 @@ int main(void) {
 ├── material-do-professor/
 │   ├── c/                      # listas, pilhas, filas, árvore binária, ABP
 │   └── java/                   # listas (inclui genéricas e LDE), pilhas, filas, árvores
+├── site/                       # visualizador online (GitHub Pages)
 ├── docs/
 │   ├── programa-da-disciplina.md   # ementa, unidades, avaliação, slides, bibliografia
 │   └── guia-de-complexidade.md     # tabela-resumo de Big-O
 ├── Makefile
-└── .github/workflows/ci.yml    # roda tudo a cada push
+└── .github/workflows/
+    ├── ci.yml                  # roda tudo a cada push
+    └── pages.yml               # publica site/ no GitHub Pages
 ```
 
 **Convenções do código**
