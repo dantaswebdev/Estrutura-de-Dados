@@ -29,7 +29,7 @@
 <body data-page="hash" data-root="../">
   <header class="top">
     <a class="brand" href="../"><svg class="logo" viewBox="0 0 40 24" aria-hidden="true"><rect x="1" y="5" width="14" height="14" rx="2"/><rect x="25" y="5" width="14" height="14" rx="2"/><path d="M15 12h8m-3-3 3 3-3 3"/></svg>Estruturas de Dados</a>
-    <nav class="nav" aria-label="Unidades"><a href="../">Início</a><a href="../analise/">Análise</a><a href="../listas/">Listas</a><a href="../pilhas-filas/">Pilhas e filas</a><a href="../arvores/">Árvores</a><a href="../grafos/">Grafos</a><a href="../hash/" class="on" aria-current="page">Hash</a><a href="../referencias/">Referências</a></nav>
+    <nav class="nav" aria-label="Unidades"><a href="../">Início</a><a href="../analise/">Análise</a><a href="../listas/">Listas</a><a href="../pilhas-filas/">Pilhas e filas</a><a href="../arvores/">Árvores</a><a href="../grafos/">Grafos</a><a href="../hash/" class="on" aria-current="page">Hash</a><a href="../questionarios/">Questionários</a><a href="../referencias/">Referências</a></nav>
   </header>
   <main id="main">
     <nav class="crumbs" aria-label="Você está em"><a href="../">Início</a> <span aria-hidden="true">/</span> Unidade VI</nav>
@@ -52,6 +52,8 @@
         <h2>O que dá para visualizar</h2>
         <dl class="modes-list"><dt><a href="#encadeamento-separado">Encadeamento separado</a></dt><dd>Cada posição do vetor guarda uma lista. Chaves que colidem (mesmo h(k)) vão para a mesma lista. Aqui h(k) = k mod m e a nova chave entra no início da lista.</dd><dt><a href="#enderecamento-aberto">Endereçamento aberto</a></dt><dd>Tudo fica no próprio vetor. Se h(k) está ocupada, tenta a próxima (sondagem linear). Ao remover, a posição vira uma lápide (†), senão a busca de outras chaves pararia no buraco.</dd></dl>
         <h2>Para treinar</h2><ol class="ex"><li>No endereçamento aberto, remova 12 e depois busque 23. Por que a busca não para na posição 2?</li><li>Insira chaves até forçar um rehash em cada modo. Qual o m novo?</li><li>Por que m = 10 seria uma má escolha para chaves que terminam quase sempre em 0?</li></ol>
+        <h2>Teste seus conhecimentos</h2><p class="quiz-cta">8 questões de única escolha, múltipla escolha e certo ou errado, com pontuação e explicação de cada resposta.</p>
+          <p><a class="btn primary as-link" href="../questionarios/#hash">Fazer o questionário de Tabelas Hash</a></p>
         <h2>Para estudar mais</h2><ul class="refs"><li><span class="ref-who">CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C.</span> <b>Algoritmos: Teoria e Prática</b>. 3. ed. Rio de Janeiro: Elsevier, 2012 (há 4. ed. pela GEN LTC, 2024). <span class="ref-note">Cap. 11 (tabelas hash, encadeamento e endereçamento aberto).</span></li><li><span class="ref-who">ZIVIANI, N.</span> <b>Projeto de Algoritmos com Implementações em Pascal e C</b>. 3. ed. São Paulo: Cengage Learning, 2010. <span class="ref-note">Seção de transformação de chave (hashing).</span></li><li><span class="ref-who">SEDGEWICK, R.; WAYNE, K.</span> <a href="https://algs4.cs.princeton.edu/" target="_blank" rel="noopener">Algorithms</a>. 4. ed. Boston: Addison-Wesley, 2011. <span class="ref-note">Seção 3.4 (hash tables).</span></li><li><span class="ref-who">GALLES, D.</span> <a href="https://www.cs.usfca.edu/~galles/visualization/Algorithms.html" target="_blank" rel="noopener">Data Structure Visualizations</a>. University of San Francisco. <span class="ref-note">Animações de hashing com encadeamento e sondagem linear.</span></li></ul>
           <p class="note"><a href="../referencias/">Bibliografia completa da disciplina</a></p>
       </div>
@@ -73,6 +75,7 @@
   </footer>
   <script src="../js/core.js"></script>
   <script src="../js/referencias.js"></script>
+  <script src="../js/questoes.js"></script>
   <script src="../js/u1-analise.js"></script>
   <script src="../js/u2-listas.js"></script>
   <script src="../js/u3-pilhas-filas.js"></script>

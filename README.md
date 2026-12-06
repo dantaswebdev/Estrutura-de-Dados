@@ -56,7 +56,7 @@ flowchart LR
 | V · Grafos | BFS, DFS, Dijkstra |
 | VI · Tabelas Hash | encadeamento separado, endereçamento aberto com lápides, rehash |
 
-É HTML + JavaScript puro, sem dependências: dá para abrir `site/index.html` direto no navegador. Cada unidade tem uma página própria (`site/listas/`, `site/grafos/`...) para ser indexada pelo Google. Essas páginas, o `404.html` e o `sitemap.xml` são gerados por `node site/tools/gerar.mjs`: rode de novo sempre que mudar o conteúdo de `site/js/`, senão o CI acusa. O deploy é automático pelo workflow [`pages.yml`](.github/workflows/pages.yml) a cada push na `master` que mexa em `site/`.
+É HTML + JavaScript puro, sem dependências: dá para abrir `site/index.html` direto no navegador. Há também [questionários](https://estruturas.matheusdantas.com/questionarios/) por unidade e um simulado geral, com correção, pontuação e explicação de cada resposta. As questões ficam em `site/js/questoes.js`. Cada unidade tem uma página própria (`site/listas/`, `site/grafos/`...) para ser indexada pelo Google. Essas páginas, o `404.html` e o `sitemap.xml` são gerados por `node site/tools/gerar.mjs`: rode de novo sempre que mudar o conteúdo de `site/js/`, senão o CI acusa. O deploy é automático pelo workflow [`pages.yml`](.github/workflows/pages.yml) a cada push na `master` que mexa em `site/`.
 
 ## 🚀 Como usar
 

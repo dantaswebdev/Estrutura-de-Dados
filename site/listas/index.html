@@ -29,7 +29,7 @@
 <body data-page="listas" data-root="../">
   <header class="top">
     <a class="brand" href="../"><svg class="logo" viewBox="0 0 40 24" aria-hidden="true"><rect x="1" y="5" width="14" height="14" rx="2"/><rect x="25" y="5" width="14" height="14" rx="2"/><path d="M15 12h8m-3-3 3 3-3 3"/></svg>Estruturas de Dados</a>
-    <nav class="nav" aria-label="Unidades"><a href="../">Início</a><a href="../analise/">Análise</a><a href="../listas/" class="on" aria-current="page">Listas</a><a href="../pilhas-filas/">Pilhas e filas</a><a href="../arvores/">Árvores</a><a href="../grafos/">Grafos</a><a href="../hash/">Hash</a><a href="../referencias/">Referências</a></nav>
+    <nav class="nav" aria-label="Unidades"><a href="../">Início</a><a href="../analise/">Análise</a><a href="../listas/" class="on" aria-current="page">Listas</a><a href="../pilhas-filas/">Pilhas e filas</a><a href="../arvores/">Árvores</a><a href="../grafos/">Grafos</a><a href="../hash/">Hash</a><a href="../questionarios/">Questionários</a><a href="../referencias/">Referências</a></nav>
   </header>
   <main id="main">
     <nav class="crumbs" aria-label="Você está em"><a href="../">Início</a> <span aria-hidden="true">/</span> Unidade II</nav>
@@ -58,6 +58,8 @@
         <h2>O que dá para visualizar</h2>
         <dl class="modes-list"><dt><a href="#sequencial-vetor">Sequencial (vetor)</a></dt><dd>Elementos contíguos num vetor de tamanho fixo. Acesso à posição k é imediato, mas inserir ou remover no meio obriga a deslocar todo mundo. Posições começam em 1, como nos slides.</dd><dt><a href="#simplesmente-encadeada">Simplesmente encadeada</a></dt><dd>Cada nó guarda o valor e um ponteiro para o próximo. Inserir no início é O(1); chegar à posição k exige andar k − 1 nós a partir da cabeça.</dd><dt><a href="#duplamente-encadeada">Duplamente encadeada</a></dt><dd>Cada nó tem ponteiro para o anterior e para o próximo. Guardando início e fim, inserir ou remover nas pontas é O(1), e dá para percorrer nos dois sentidos.</dd><dt><a href="#circular-josephus">Circular (Josephus)</a></dt><dd>O último nó aponta de volta para o primeiro, então dá para andar em círculo para sempre. Guardando só o ponteiro para o último, início e fim ficam a um passo. Aqui, o clássico de Josephus: n pessoas em roda, a cada k passos uma sai.</dd></dl>
         <h2>Para treinar</h2><ol class="ex"><li>Insira na posição 1 da lista sequencial e conte os deslocamentos. Compare com a encadeada.</li><li>Na encadeada, troque mentalmente a ordem das linhas 11 e 12 do <code>le_insere</code>. O que acontece com a lista?</li><li>Escreva <code>le_inverte</code> recursivo. Qual o custo de memória?</li></ol>
+        <h2>Teste seus conhecimentos</h2><p class="quiz-cta">8 questões de única escolha, múltipla escolha e certo ou errado, com pontuação e explicação de cada resposta.</p>
+          <p><a class="btn primary as-link" href="../questionarios/#listas">Fazer o questionário de Listas</a></p>
         <h2>Para estudar mais</h2><ul class="refs"><li><span class="ref-who">CELES, W.; CERQUEIRA, R.; RANGEL, J. L.</span> <b>Introdução a Estruturas de Dados: com técnicas de programação em C</b>. 2. ed. Rio de Janeiro: Elsevier, 2016. <span class="ref-note">Capítulos de listas encadeadas e outras listas (circular, dupla).</span></li><li><span class="ref-who">TENENBAUM, A. M.; LANGSAM, Y.; AUGENSTEIN, M. J.</span> <b>Estruturas de Dados Usando C</b>. São Paulo: Makron Books, 1995. <span class="ref-note">Capítulo de listas, com listas circulares e duplamente ligadas.</span></li><li><span class="ref-who">CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C.</span> <b>Algoritmos: Teoria e Prática</b>. 3. ed. Rio de Janeiro: Elsevier, 2012 (há 4. ed. pela GEN LTC, 2024). <span class="ref-note">Seção 10.2 (listas ligadas e sentinelas).</span></li><li><span class="ref-who">SZWARCFITER, J. L.; MARKENZON, L.</span> <b>Estruturas de Dados e Seus Algoritmos</b>. 2. ed. Rio de Janeiro: LTC, 1994. <span class="ref-note">Capítulo de listas lineares, incluindo listas generalizadas.</span></li><li><span class="ref-who">FEOFILOFF, P.</span> <a href="https://www.ime.usp.br/~pf/algoritmos/" target="_blank" rel="noopener">Projeto de Algoritmos (em C)</a>. IME-USP, site. <span class="ref-note">Página sobre listas encadeadas.</span></li><li><span class="ref-who">HALIM, S. et al.</span> <a href="https://visualgo.net/pt" target="_blank" rel="noopener">VisuAlgo</a>. National University of Singapore. <span class="ref-note">Animação de lista ligada, simples e dupla.</span></li></ul>
           <p class="note"><a href="../referencias/">Bibliografia completa da disciplina</a></p>
       </div>
@@ -79,6 +81,7 @@
   </footer>
   <script src="../js/core.js"></script>
   <script src="../js/referencias.js"></script>
+  <script src="../js/questoes.js"></script>
   <script src="../js/u1-analise.js"></script>
   <script src="../js/u2-listas.js"></script>
   <script src="../js/u3-pilhas-filas.js"></script>

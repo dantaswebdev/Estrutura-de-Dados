@@ -29,7 +29,7 @@
 <body data-page="analise" data-root="../">
   <header class="top">
     <a class="brand" href="../"><svg class="logo" viewBox="0 0 40 24" aria-hidden="true"><rect x="1" y="5" width="14" height="14" rx="2"/><rect x="25" y="5" width="14" height="14" rx="2"/><path d="M15 12h8m-3-3 3 3-3 3"/></svg>Estruturas de Dados</a>
-    <nav class="nav" aria-label="Unidades"><a href="../">Início</a><a href="../analise/" class="on" aria-current="page">Análise</a><a href="../listas/">Listas</a><a href="../pilhas-filas/">Pilhas e filas</a><a href="../arvores/">Árvores</a><a href="../grafos/">Grafos</a><a href="../hash/">Hash</a><a href="../referencias/">Referências</a></nav>
+    <nav class="nav" aria-label="Unidades"><a href="../">Início</a><a href="../analise/" class="on" aria-current="page">Análise</a><a href="../listas/">Listas</a><a href="../pilhas-filas/">Pilhas e filas</a><a href="../arvores/">Árvores</a><a href="../grafos/">Grafos</a><a href="../hash/">Hash</a><a href="../questionarios/">Questionários</a><a href="../referencias/">Referências</a></nav>
   </header>
   <main id="main">
     <nav class="crumbs" aria-label="Você está em"><a href="../">Início</a> <span aria-hidden="true">/</span> Unidade I</nav>
@@ -52,6 +52,8 @@
         <h2>O que dá para visualizar</h2>
         <dl class="modes-list"><dt><a href="#busca-linear">Busca linear</a></dt><dd>Olha posição por posição, da esquerda para a direita. No pior caso (elemento no fim ou ausente) faz n comparações.</dd><dt><a href="#busca-binaria">Busca binária</a></dt><dd>Só funciona em vetor ordenado. Compara com o meio e descarta metade a cada passo: 1.048.576 elementos em no máximo 21 comparações.</dd><dt><a href="#insertion-sort">Insertion sort</a></dt><dd>Como ordenar cartas na mão: pega o próximo elemento (a "chave") e desloca os maiores para a direita até achar o lugar dele.</dd><dt><a href="#merge-sort">Merge sort</a></dt><dd>Divide o vetor ao meio até sobrarem pedaços de 1 elemento e depois intercala os pedaços já ordenados, usando um vetor auxiliar. Sempre O(n log n), mesmo no pior caso.</dd></dl>
         <h2>Para treinar</h2><ol class="ex"><li>Por que <code>meio = ini + (fim - ini) / 2</code> em vez de <code>(ini + fim) / 2</code>?</li><li>Qual o melhor caso do insertion sort? Rode "Ordenar" num vetor já ordenado e conte as comparações.</li><li>Mostre que n log n é O(n²) mas não é Θ(n²).</li></ol>
+        <h2>Teste seus conhecimentos</h2><p class="quiz-cta">8 questões de única escolha, múltipla escolha e certo ou errado, com pontuação e explicação de cada resposta.</p>
+          <p><a class="btn primary as-link" href="../questionarios/#analise">Fazer o questionário de Análise de Algoritmos</a></p>
         <h2>Para estudar mais</h2><ul class="refs"><li><span class="ref-who">CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C.</span> <b>Algoritmos: Teoria e Prática</b>. 3. ed. Rio de Janeiro: Elsevier, 2012 (há 4. ed. pela GEN LTC, 2024). <span class="ref-note">Cap. 2 (insertion sort, merge sort e análise) e Cap. 3 (notação assintótica).</span></li><li><span class="ref-who">ZIVIANI, N.</span> <b>Projeto de Algoritmos com Implementações em Pascal e C</b>. 3. ed. São Paulo: Cengage Learning, 2010. <span class="ref-note">Cap. 1, sobre análise de algoritmos e o comportamento assintótico.</span></li><li><span class="ref-who">FEOFILOFF, P.</span> <a href="https://www.ime.usp.br/~pf/algoritmos/" target="_blank" rel="noopener">Projeto de Algoritmos (em C)</a>. IME-USP, site. <span class="ref-note">Páginas sobre análise de algoritmos, busca binária e mergesort.</span></li><li><span class="ref-who">ROWELL, E.</span> <a href="https://www.bigocheatsheet.com/" target="_blank" rel="noopener">Big-O Cheat Sheet</a>. site. <span class="ref-note">Para revisar a tabela de complexidades.</span></li></ul>
           <p class="note"><a href="../referencias/">Bibliografia completa da disciplina</a></p>
       </div>
@@ -73,6 +75,7 @@
   </footer>
   <script src="../js/core.js"></script>
   <script src="../js/referencias.js"></script>
+  <script src="../js/questoes.js"></script>
   <script src="../js/u1-analise.js"></script>
   <script src="../js/u2-listas.js"></script>
   <script src="../js/u3-pilhas-filas.js"></script>

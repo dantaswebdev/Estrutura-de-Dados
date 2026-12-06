@@ -357,6 +357,7 @@ const ext = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${
 function navHTML(root, active) {
   return `<a href="${root}"${active === '' ? ' class="on" aria-current="page"' : ''}>Início</a>` +
     UNITS.map(u => `<a href="${root}${u.id}/"${active === u.id ? ' class="on" aria-current="page"' : ''}>${u.short || u.title}</a>`).join('') +
+    `<a href="${root}questionarios/"${active === 'questionarios' ? ' class="on" aria-current="page"' : ''}>Questionários</a>` +
     `<a href="${root}referencias/"${active === 'referencias' ? ' class="on" aria-current="page"' : ''}>Referências</a>`;
 }
 
@@ -387,6 +388,11 @@ function homeHTML(root) {
         </li>`).join('')}
       </ol>
     </section>
+    <section class="quiz-home">
+      <h2>Teste o que aprendeu</h2>
+      <p>Questionários de cada unidade, com questões de única escolha, múltipla escolha e certo ou errado. No fim aparecem a pontuação e a explicação de cada resposta.</p>
+      <p><a class="btn primary as-link" href="${root}questionarios/">Fazer o simulado geral</a> <a class="btn as-link" href="${root}questionarios/#arvores">Só árvores</a></p>
+    </section>
     <section class="panel growth">
       <h2>Por que a complexidade importa</h2>
       <p>Arraste o controle e compare quantos passos cada ordem de crescimento faz quando a entrada aumenta. A escala vai até n², então O(2ⁿ) sai do gráfico logo no começo.</p>
@@ -414,6 +420,8 @@ function unitHTML(u, m, root) {
         <h2>O que dá para visualizar</h2>
         <dl class="modes-list">${u.modes.map(x => `<dt><a href="#${slug(x.name)}">${esc(x.name)}</a></dt><dd>${x.intro || ''}</dd>`).join('')}</dl>
         ${u.exercises ? `<h2>Para treinar</h2><ol class="ex">${u.exercises.map(e => `<li>${e}</li>`).join('')}</ol>` : ''}
+        ${typeof QUESTOES !== 'undefined' && QUESTOES[u.id] ? `<h2>Teste seus conhecimentos</h2><p class="quiz-cta">${QUESTOES[u.id].length} questões de única escolha, múltipla escolha e certo ou errado, com pontuação e explicação de cada resposta.</p>
+          <p><a class="btn primary as-link" href="${root}questionarios/#${u.id}">Fazer o questionário de ${u.title}</a></p>` : ''}
         ${u.refs ? `<h2>Para estudar mais</h2><ul class="refs">${u.refs.map(([k, n]) => refItem(k, n)).join('')}</ul>
           <p class="note"><a href="${root}referencias/">Bibliografia completa da disciplina</a></p>` : ''}
       </div>
@@ -443,6 +451,128 @@ function refsPageHTML(root) {
       ${group('Outros livros recomendados', 'Não estão no programa, mas cobrem o mesmo conteúdo e são fáceis de achar em bibliotecas.', by('extra'))}
       ${group('Material gratuito na internet', 'Para revisar, ver outras animações e treinar.', by('online'))}
     </div>`;
+}
+
+
+/* ---------- Questionários ----------
+ * quizHTML() é puro (o gerador usa para o HTML estático); mountQuiz() liga a correção. */
+const QKIND = { unica: 'Uma resposta', multipla: 'Marque todas as corretas', vf: 'Certo ou errado' };
+const qOpts = q => (q.t === 'vf' ? ['Certo', 'Errado'] : q.o);
+const qRight = q => (q.t === 'vf' ? [q.c ? 0 : 1] : q.t === 'unica' ? [q.c] : q.c);
+const unitName = id => { const u = UNITS.find(x => x.id === id); return u ? u.title : id; };
+
+function quizSets() {
+  const Q = typeof QUESTOES !== 'undefined' ? QUESTOES : {};
+  return UNITS.filter(u => Q[u.id]).map(u => ({ key: u.id, title: u.title, qs: Q[u.id].map(q => ({ ...q, u: u.id })) }));
+}
+// simulado: 2 questões de cada unidade. Sem aleatoriedade, pega as duas primeiras (para o HTML estático).
+function simulado(random) {
+  return quizSets().flatMap(s => {
+    const idx = s.qs.map((_, i) => i);
+    if (random) for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    return idx.slice(0, 2).sort((a, b) => a - b).map(i => s.qs[i]);
+  });
+}
+
+function quizHTML(qs, key, showUnit) {
+  return `<form class="quiz" data-set="${key}" novalidate>
+    <ol class="qs">${qs.map((q, i) => `
+      <li class="q" data-i="${i}"><fieldset>
+        <legend><span class="q-kind">${QKIND[q.t]}${showUnit ? ` · ${unitName(q.u)}` : ''}</span><span class="q-text">${q.q}</span></legend>
+        <div class="opts${q.t === 'vf' ? ' vf' : ''}">${qOpts(q).map((o, j) => `
+          <label class="opt"><input type="${q.t === 'multipla' ? 'checkbox' : 'radio'}" name="${key}-${i}" value="${j}"><span>${o}</span></label>`).join('')}
+        </div>
+        <div class="q-fb" hidden></div>
+      </fieldset></li>`).join('')}
+    </ol>
+    <div class="quiz-bar"><button type="submit" class="btn primary">Corrigir</button><span class="quiz-count">0 de ${qs.length} respondidas</span></div>
+    <section class="quiz-result" hidden aria-live="polite"></section>
+  </form>`;
+}
+
+function quizPageHTML(root, key) {
+  const sets = quizSets();
+  const cur = sets.find(s => s.key === key);
+  const qs = cur ? cur.qs : simulado(false);
+  return `
+    <nav class="crumbs" aria-label="Você está em"><a href="${root}">Início</a> <span aria-hidden="true">/</span> Questionários</nav>
+    <header class="unit-head"><div><h1>Questionários</h1>
+      <p class="lead">Questões de única escolha, múltipla escolha e certo ou errado sobre cada unidade. Responda, corrija e veja a pontuação e a explicação de cada resposta.</p></div></header>
+    <section class="bench quiz-bench" aria-label="Questionário">
+      <nav class="tabs" aria-label="Escolha o questionário">
+        <a href="#simulado" class="tab${cur ? '' : ' on'}"${cur ? '' : ' aria-current="true"'}>Simulado geral</a>${sets.map(s => `<a href="#${s.key}" class="tab${s === cur ? ' on' : ''}"${s === cur ? ' aria-current="true"' : ''}>${s.title}</a>`).join('')}
+      </nav>
+      <p class="mode-intro">${cur ? `${qs.length} questões sobre ${cur.title.toLowerCase()}. <a href="${root}${cur.key}/">Rever a unidade</a>` : `${qs.length} questões sorteadas, duas de cada unidade. Cada vez que você refaz, o sorteio muda.`}</p>
+      <div class="quiz-wrap">${quizHTML(qs, cur ? cur.key : 'simulado', !cur)}</div>
+    </section>`;
+}
+
+function mountQuiz(wrap, qs, key, root, again) {
+  const form = $('form', wrap), count = $('.quiz-count', form), res = $('.quiz-result', form);
+  const items = [...form.querySelectorAll('.q')];
+  const picked = i => [...items[i].querySelectorAll('input:checked')].map(x => +x.value);
+  const answered = () => items.filter((_, i) => picked(i).length).length;
+  form.addEventListener('change', () => { count.textContent = `${answered()} de ${qs.length} respondidas`; });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const blank = qs.length - answered();
+    let score = 0;
+    const perUnit = {};
+    items.forEach((li, i) => {
+      const q = qs[i], want = qRight(q), got = picked(i);
+      const ok = got.length === want.length && want.every(w => got.includes(w));
+      if (ok) score++;
+      const pu = (perUnit[q.u] = perUnit[q.u] || [0, 0]); pu[1]++; if (ok) pu[0]++;
+      li.classList.add(ok ? 'right' : 'wrong');
+      li.querySelectorAll('.opt').forEach((lab, j) => {
+        const inp = lab.querySelector('input'); inp.disabled = true;
+        if (want.includes(j)) lab.classList.add('is-correct');
+        else if (got.includes(j)) lab.classList.add('is-wrong');
+      });
+      let head = ok ? 'Você acertou.' : got.length ? 'Você errou.' : 'Sem resposta.';
+      if (!ok && q.t === 'multipla' && got.length) {
+        const hit = got.filter(g => want.includes(g)).length, miss = got.length - hit;
+        head = `Quase: você marcou ${hit} de ${want.length} corretas${miss ? ` e ${miss} errada${miss > 1 ? 's' : ''}` : ''}. Aqui só vale o conjunto exato.`;
+      }
+      const fb = $('.q-fb', li);
+      fb.innerHTML = `<b>${head}</b> ${q.e}`;
+      fb.hidden = false;
+    });
+    const pct = Math.round(100 * score / qs.length);
+    const store = 'ed-quiz-' + key;
+    let best = null;
+    try { best = +localStorage.getItem(store) || null; if (!best || pct > best) localStorage.setItem(store, pct); } catch (_) { /* sem localStorage */ }
+    const msg = pct === 100 ? 'Gabaritou.' : pct >= 70 ? 'Bom resultado. Leia a explicação das que errou.' : pct >= 40 ? 'Dá para melhorar: reveja as explicações e rode as animações das que errou.' : 'Vale rever a teoria e as animações antes de tentar de novo.';
+    const units = Object.keys(perUnit);
+    res.innerHTML = `
+      <div class="score"><span class="score-n">${score}<small>/${qs.length}</small></span><div><p class="score-pct">${pct}% de acerto</p><p>${msg}</p>
+        ${blank ? `<p class="note">${blank} questão${blank > 1 ? 'ões' : ''} sem resposta contou como erro.</p>` : ''}
+        ${best != null ? `<p class="note">Seu melhor resultado antes: ${best}%.</p>` : ''}</div></div>
+      ${units.length > 1 ? `<table class="mini by-unit"><tr><th>Unidade</th><th>Acertos</th></tr>${units.map(u => `<tr><td><a href="${root}${u}/">${unitName(u)}</a></td><td>${perUnit[u][0]} de ${perUnit[u][1]}</td></tr>`).join('')}</table>` : ''}
+      <div class="quiz-actions"><button type="button" class="btn primary" data-q="again">Refazer${key === 'simulado' ? ' com novo sorteio' : ''}</button>${score < qs.length ? '<button type="button" class="btn" data-q="wrong">Mostrar só as que errei</button>' : ''}</div>`;
+    res.hidden = false;
+    $('.quiz-bar', form).hidden = true;
+    res.querySelector('[data-q=again]').addEventListener('click', again);
+    const w = res.querySelector('[data-q=wrong]');
+    if (w) w.addEventListener('click', () => { const on = form.classList.toggle('only-wrong'); w.textContent = on ? 'Mostrar todas' : 'Mostrar só as que errei'; });
+    form.prepend(res);
+    res.scrollIntoView({ behavior: REDUCED() ? 'auto' : 'smooth', block: 'start' });
+  });
+}
+
+function renderQuiz(main, root) {
+  const key = decodeURIComponent(location.hash.slice(1));
+  main.innerHTML = quizPageHTML(root, key);
+  const cur = quizSets().find(s => s.key === key);
+  const draw = () => {
+    const qs = cur ? cur.qs : simulado(true);
+    const wrap = $('.quiz-wrap', main);
+    wrap.innerHTML = quizHTML(qs, cur ? cur.key : 'simulado', !cur);
+    mountQuiz(wrap, qs, cur ? cur.key : 'simulado', root, () => { draw(); fixLocalLinks(main); $('.quiz-bench', main).scrollIntoView({ block: 'start' }); });
+  };
+  draw();
+  if (!renderQuiz.base) renderQuiz.base = document.title;
+  document.title = cur ? `Questionário de ${cur.title} | Estruturas de Dados` : renderQuiz.base;
 }
 
 const REDUCED = () => typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -498,6 +628,9 @@ function boot() {
   if (u) {
     renderUnit(main, u, root);
     window.addEventListener('hashchange', () => { renderUnit(main, u, root); fixLocalLinks(document); });
+  } else if (page === 'questionarios') {
+    renderQuiz(main, root);
+    window.addEventListener('hashchange', () => { renderQuiz(main, root); fixLocalLinks(document); });
   } else if (page === '') renderHome(main, root);
   fixLocalLinks(document);
 }
