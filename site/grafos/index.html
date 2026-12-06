@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grafos: BFS, DFS, Dijkstra e ordenação topológica</title>
+  <meta name="description" content="Matriz e lista de adjacência, buscas em largura e profundidade, menor caminho com Dijkstra e ordenação topológica. Animações passo a passo de Matriz ×…">
+  <link rel="canonical" href="https://dantaswebdev.github.io/Estrutura-de-Dados/grafos/">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#18221f">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Visualizador de Estruturas de Dados">
+  <meta property="og:title" content="Grafos: BFS, DFS, Dijkstra e ordenação topológica">
+  <meta property="og:description" content="Matriz e lista de adjacência, buscas em largura e profundidade, menor caminho com Dijkstra e ordenação topológica. Animações passo a passo de Matriz ×…">
+  <meta property="og:url" content="https://dantaswebdev.github.io/Estrutura-de-Dados/grafos/">
+  <meta property="og:image" content="https://dantaswebdev.github.io/Estrutura-de-Dados/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Árvore binária de busca desenhada passo a passo ao lado do código em C">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗂️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Kalam:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Grafos (Unidade V)","description":"Matriz e lista de adjacência, buscas em largura e profundidade, menor caminho com Dijkstra e ordenação topológica. Animações passo a passo de Matriz ×…","url":"https://dantaswebdev.github.io/Estrutura-de-Dados/grafos/","inLanguage":"pt-BR","learningResourceType":"Simulação interativa","educationalLevel":"Ensino superior","isAccessibleForFree":true,"teaches":["Matriz × lista","Busca em largura (BFS)","Busca em profundidade (DFS)","Dijkstra (menor caminho)","Ordenação topológica"],"isPartOf":{"@id":"https://dantaswebdev.github.io/Estrutura-de-Dados/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://dantaswebdev.github.io/Estrutura-de-Dados/"},{"@type":"ListItem","position":2,"name":"Grafos","item":"https://dantaswebdev.github.io/Estrutura-de-Dados/grafos/"}]}]}</script>
+</head>
+<body data-page="grafos" data-root="../">
+  <header class="top">
+    <a class="brand" href="../"><svg class="logo" viewBox="0 0 40 24" aria-hidden="true"><rect x="1" y="5" width="14" height="14" rx="2"/><rect x="25" y="5" width="14" height="14" rx="2"/><path d="M15 12h8m-3-3 3 3-3 3"/></svg>Estruturas de Dados</a>
+    <nav class="nav" aria-label="Unidades"><a href="../">Início</a><a href="../analise/">Análise</a><a href="../listas/">Listas</a><a href="../pilhas-filas/">Pilhas e filas</a><a href="../arvores/">Árvores</a><a href="../grafos/" class="on" aria-current="page">Grafos</a><a href="../hash/">Hash</a><a href="../referencias/">Referências</a></nav>
+  </header>
+  <main id="main">
+    <nav class="crumbs" aria-label="Você está em"><a href="../">Início</a> <span aria-hidden="true">/</span> Unidade V</nav>
+    <header class="unit-head">
+      <span class="unit-num" aria-hidden="true">V</span>
+      <div><h1>Grafos</h1><p class="lead">Matriz e lista de adjacência, buscas em largura e profundidade, menor caminho com Dijkstra e ordenação topológica.</p></div>
+    </header>
+    <section class="bench" aria-label="Visualização">
+      <nav class="tabs" aria-label="O que visualizar"><a href="#matriz-lista" class="tab on" aria-current="true">Matriz × lista</a><a href="#busca-em-largura-bfs" class="tab">Busca em largura (BFS)</a><a href="#busca-em-profundidade-dfs" class="tab">Busca em profundidade (DFS)</a><a href="#dijkstra-menor-caminho" class="tab">Dijkstra (menor caminho)</a><a href="#ordenacao-topologica" class="tab">Ordenação topológica</a></nav>
+      <p class="mode-intro">O mesmo grafo guardado de dois jeitos. A matriz responde "existe a aresta u–v?" num acesso só, mas para listar os vizinhos precisa varrer a linha inteira. A lista faz o contrário.</p>
+      <div class="mode"><noscript><p>As animações precisam de JavaScript. A teoria e as referências abaixo funcionam sem ele.</p></noscript></div>
+    </section>
+    <div class="below">
+      <div class="read">
+        <h2>Como funciona</h2>
+        <div class="theory">
+      <div><h3>Conceitos</h3><p>G = (V, E): vértices e arestas. Pode ser <b>direcionado</b> ou não, <b>ponderado</b> ou não. Grau, caminho, ciclo, grafo conexo, componente conexa, DAG.</p></div>
+      <div><h3>Matriz × lista</h3><p><b>Matriz</b> de adjacência: O(V²) de memória, testa aresta em O(1). <b>Lista</b> de adjacência: O(V + E), melhor para grafos esparsos, o caso comum. O repo usa lista. Compare as duas no primeiro modo.</p></div>
+      <div><h3>Fila ou pilha?</h3><p>A mesma busca vira <b>BFS</b> com fila (camadas, menor nº de arestas) e <b>DFS</b> com pilha ou recursão (vai fundo). É a ligação direta com a Unidade III.</p></div></div>
+        <h2>O que dá para visualizar</h2>
+        <dl class="modes-list"><dt><a href="#matriz-lista">Matriz × lista</a></dt><dd>O mesmo grafo guardado de dois jeitos. A matriz responde "existe a aresta u–v?" num acesso só, mas para listar os vizinhos precisa varrer a linha inteira. A lista faz o contrário.</dd><dt><a href="#busca-em-largura-bfs">Busca em largura (BFS)</a></dt><dd>Explora por camadas usando uma fila: primeiro todos a 1 aresta da origem, depois os a 2, e assim por diante. Por isso dist[] sai com o menor número de arestas.</dd><dt><a href="#busca-em-profundidade-dfs">Busca em profundidade (DFS)</a></dt><dd>Vai o mais fundo possível antes de voltar. A recursão faz o papel de uma pilha: quando um vértice não tem mais vizinhos novos, a chamada retorna e a busca recua.</dd><dt><a href="#dijkstra-menor-caminho">Dijkstra (menor caminho)</a></dt><dd>Com pesos ≥ 0: a cada rodada fecha o vértice aberto com menor distância e "relaxa" as arestas dele, ou seja, tenta melhorar a distância dos vizinhos passando por ele.</dd><dt><a href="#ordenacao-topologica">Ordenação topológica</a></dt><dd>Num grafo dirigido sem ciclos (DAG), põe os vértices numa ordem em que toda aresta u→v tem u antes de v. Pense em pré-requisitos: não dá para cursar Grafos antes de Estrutura de Dados.</dd></dl>
+        <h2>Para treinar</h2><ol class="ex"><li>Rode a BFS e a DFS a partir do mesmo vértice. Por que as árvores (arestas azuis) são diferentes?</li><li>Remova a aresta 4–5 e a 2–5 e rode a BFS de 0. Quais vértices continuam alcançáveis?</li><li>No Dijkstra de 0, por que o vértice 3 é fechado antes do 1?</li><li>Na ordenação topológica, crie a aresta 6→2. Que ciclo apareceu e por que a fila trava?</li></ol>
+        <h2>Para estudar mais</h2><ul class="refs"><li><span class="ref-who">CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C.</span> <b>Algoritmos: Teoria e Prática</b>. 3. ed. Rio de Janeiro: Elsevier, 2012 (há 4. ed. pela GEN LTC, 2024). <span class="ref-note">Cap. 22 (representações, BFS, DFS e ordenação topológica) e Seção 24.3 (Dijkstra).</span></li><li><span class="ref-who">SEDGEWICK, R.; WAYNE, K.</span> <a href="https://algs4.cs.princeton.edu/" target="_blank" rel="noopener">Algorithms</a>. 4. ed. Boston: Addison-Wesley, 2011. <span class="ref-note">Cap. 4 (grafos não direcionados, dirigidos e caminhos mínimos).</span></li><li><span class="ref-who">ZIVIANI, N.</span> <b>Projeto de Algoritmos com Implementações em Pascal e C</b>. 3. ed. São Paulo: Cengage Learning, 2010. <span class="ref-note">Capítulo de algoritmos em grafos.</span></li><li><span class="ref-who">HALIM, S. et al.</span> <a href="https://visualgo.net/pt" target="_blank" rel="noopener">VisuAlgo</a>. National University of Singapore. <span class="ref-note">Animações de percurso em grafos e de caminhos mínimos.</span></li></ul>
+          <p class="note"><a href="../referencias/">Bibliografia completa da disciplina</a></p>
+      </div>
+      <aside class="ref">
+        <section><h2>Complexidade <span class="h-sub">Matriz × lista</span></h2><div class="scroll"><table class="cx"><thead><tr><th>Operação</th><th>Melhor</th><th>Médio</th><th>Pior</th></tr></thead><tbody><tr><td>memória (matriz)</td><td><code>O(V²)</code></td><td><code>O(V²)</code></td><td><code>O(V²)</code></td></tr><tr><td>memória (lista)</td><td><code>O(V + E)</code></td><td><code>O(V + E)</code></td><td><code>O(V + E)</code></td></tr><tr><td>existe u–v? (matriz)</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr><tr><td>existe u–v? (lista)</td><td><code>O(1)</code></td><td><code>O(grau)</code></td><td><code>O(grau)</code></td></tr><tr><td>vizinhos de u (matriz)</td><td><code>O(V)</code></td><td><code>O(V)</code></td><td><code>O(V)</code></td></tr><tr><td>vizinhos de u (lista)</td><td><code>O(grau)</code></td><td><code>O(grau)</code></td><td><code>O(grau)</code></td></tr></tbody></table></div>
+          <p class="note">Num grafo esparso (E perto de V) a matriz é quase toda zero. Por isso o repo usa lista; a matriz compensa em grafos densos ou pequenos.</p></section>
+        <section><h2>Crescimento</h2><div class="unit-bigo"></div></section>
+        <section><h2>Código e teoria no repositório</h2><ul class="links"><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/05-grafos/README.md" target="_blank" rel="noopener">Teoria da unidade (README)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/05-grafos/grafo.c" target="_blank" rel="noopener">grafo.c: BFS, DFS, componentes, topológica, Dijkstra</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/05-grafos/grafo.h" target="_blank" rel="noopener">grafo.h</a></li></ul></section>
+      </aside>
+    </div>
+    <nav class="pager" aria-label="Outras unidades">
+      <a href="../arvores/"><small>Unidade anterior</small>Árvores</a>
+      <a class="nx" href="../hash/"><small>Próxima unidade</small>Tabelas Hash</a>
+    </nav>
+  </main>
+  <footer class="foot">
+    Feito para a disciplina de Estrutura de Dados do Centro de Informática da UFPB.
+    O código de todas as estruturas está <a href="https://github.com/dantaswebdev/Estrutura-de-Dados" target="_blank" rel="noopener">no GitHub</a>.
+  </footer>
+  <script src="../js/core.js"></script>
+  <script src="../js/referencias.js"></script>
+  <script src="../js/u1-analise.js"></script>
+  <script src="../js/u2-listas.js"></script>
+  <script src="../js/u3-pilhas-filas.js"></script>
+  <script src="../js/u4-arvores.js"></script>
+  <script src="../js/u5-grafos.js"></script>
+  <script src="../js/u6-hash.js"></script>
+</body>
+</html>

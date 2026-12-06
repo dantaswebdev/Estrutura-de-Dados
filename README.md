@@ -56,7 +56,7 @@ flowchart LR
 | V · Grafos | BFS, DFS, Dijkstra |
 | VI · Tabelas Hash | encadeamento separado, endereçamento aberto com lápides, rehash |
 
-É HTML + JavaScript puro, sem build: dá para abrir `site/index.html` direto no navegador. O deploy é automático pelo workflow [`pages.yml`](.github/workflows/pages.yml) a cada push na `master` que mexa em `site/`.
+É HTML + JavaScript puro, sem dependências: dá para abrir `site/index.html` direto no navegador. Cada unidade tem uma página própria (`site/listas/`, `site/grafos/`...) para ser indexada pelo Google. Essas páginas, o `404.html` e o `sitemap.xml` são gerados por `node site/tools/gerar.mjs`: rode de novo sempre que mudar o conteúdo de `site/js/`, senão o CI acusa. O deploy é automático pelo workflow [`pages.yml`](.github/workflows/pages.yml) a cada push na `master` que mexa em `site/`.
 
 ## 🚀 Como usar
 
@@ -162,6 +162,20 @@ Veja em [`exercicios/`](exercicios) as correções aplicadas em 2026 e uma lista
 - SZWARCFITER, J. L.; MARKENZON, L. *Estruturas de Dados e Seus Algoritmos*. 2. ed. LTC, 1994.
 - VILLAS, M. V. et al. *Estruturas de Dados: Conceitos e Técnicas de Implementação*. Campus, 1993.
 - TREMBLAY, J.; SORENSON, P. G. *An Introduction to Data Structures with Applications*. McGraw-Hill, 1987.
+
+</details>
+
+<details>
+<summary><b>Leituras extras e material gratuito</b></summary>
+
+Não estão no programa, mas ajudam. A [página de referências do visualizador](https://dantaswebdev.github.io/Estrutura-de-Dados/referencias/) indica o capítulo certo de cada livro por unidade.
+
+- ZIVIANI, N. *Projeto de Algoritmos: com implementações em Pascal e C*. 3. ed. Cengage Learning, 2010.
+- FEOFILOFF, P. *Algoritmos em Linguagem C*. Elsevier, 2009.
+- SEDGEWICK, R.; WAYNE, K. *Algorithms*. 4. ed. Addison-Wesley, 2011.
+- FEOFILOFF, P. *Projeto de Algoritmos* (notas de aula, IME-USP): https://www.ime.usp.br/~pf/algoritmos/
+- VisuAlgo: https://visualgo.net/pt
+- Data Structure Visualizations (USFCA): https://www.cs.usfca.edu/~galles/visualization/Algorithms.html
 
 </details>
 

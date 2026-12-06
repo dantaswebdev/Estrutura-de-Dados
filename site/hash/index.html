@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabela hash: encadeamento e endereçamento aberto</title>
+  <meta name="description" content="Função hash pelo método da divisão, colisões por encadeamento ou endereçamento aberto, lápides e rehash. Animações passo a passo de Encadeamento separado,…">
+  <link rel="canonical" href="https://dantaswebdev.github.io/Estrutura-de-Dados/hash/">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#18221f">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Visualizador de Estruturas de Dados">
+  <meta property="og:title" content="Tabela hash: encadeamento e endereçamento aberto">
+  <meta property="og:description" content="Função hash pelo método da divisão, colisões por encadeamento ou endereçamento aberto, lápides e rehash. Animações passo a passo de Encadeamento separado,…">
+  <meta property="og:url" content="https://dantaswebdev.github.io/Estrutura-de-Dados/hash/">
+  <meta property="og:image" content="https://dantaswebdev.github.io/Estrutura-de-Dados/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Árvore binária de busca desenhada passo a passo ao lado do código em C">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗂️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Kalam:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Tabelas Hash (Unidade VI)","description":"Função hash pelo método da divisão, colisões por encadeamento ou endereçamento aberto, lápides e rehash. Animações passo a passo de Encadeamento separado,…","url":"https://dantaswebdev.github.io/Estrutura-de-Dados/hash/","inLanguage":"pt-BR","learningResourceType":"Simulação interativa","educationalLevel":"Ensino superior","isAccessibleForFree":true,"teaches":["Encadeamento separado","Endereçamento aberto"],"isPartOf":{"@id":"https://dantaswebdev.github.io/Estrutura-de-Dados/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://dantaswebdev.github.io/Estrutura-de-Dados/"},{"@type":"ListItem","position":2,"name":"Tabelas Hash","item":"https://dantaswebdev.github.io/Estrutura-de-Dados/hash/"}]}]}</script>
+</head>
+<body data-page="hash" data-root="../">
+  <header class="top">
+    <a class="brand" href="../"><svg class="logo" viewBox="0 0 40 24" aria-hidden="true"><rect x="1" y="5" width="14" height="14" rx="2"/><rect x="25" y="5" width="14" height="14" rx="2"/><path d="M15 12h8m-3-3 3 3-3 3"/></svg>Estruturas de Dados</a>
+    <nav class="nav" aria-label="Unidades"><a href="../">Início</a><a href="../analise/">Análise</a><a href="../listas/">Listas</a><a href="../pilhas-filas/">Pilhas e filas</a><a href="../arvores/">Árvores</a><a href="../grafos/">Grafos</a><a href="../hash/" class="on" aria-current="page">Hash</a><a href="../referencias/">Referências</a></nav>
+  </header>
+  <main id="main">
+    <nav class="crumbs" aria-label="Você está em"><a href="../">Início</a> <span aria-hidden="true">/</span> Unidade VI</nav>
+    <header class="unit-head">
+      <span class="unit-num" aria-hidden="true">VI</span>
+      <div><h1>Tabelas Hash</h1><p class="lead">Função hash pelo método da divisão, colisões por encadeamento ou endereçamento aberto, lápides e rehash.</p></div>
+    </header>
+    <section class="bench" aria-label="Visualização">
+      <nav class="tabs" aria-label="O que visualizar"><a href="#encadeamento-separado" class="tab on" aria-current="true">Encadeamento separado</a><a href="#enderecamento-aberto" class="tab">Endereçamento aberto</a></nav>
+      <p class="mode-intro">Cada posição do vetor guarda uma lista. Chaves que colidem (mesmo h(k)) vão para a mesma lista. Aqui h(k) = k mod m e a nova chave entra no início da lista.</p>
+      <div class="mode"><noscript><p>As animações precisam de JavaScript. A teoria e as referências abaixo funcionam sem ele.</p></noscript></div>
+    </section>
+    <div class="below">
+      <div class="read">
+        <h2>Como funciona</h2>
+        <div class="theory">
+      <div><h3>A ideia</h3><p>Transformar a chave num índice com uma <b>função hash</b> <code>h(k)</code> e acessar o vetor direto: <b>O(1) em média</b>. Método da divisão: <code>h(k) = k mod m</code>, com <b>m primo</b> para espalhar melhor.</p></div>
+      <div><h3>Colisões são inevitáveis</h3><p>Há mais chaves possíveis que posições (casa dos pombos). Tratamentos: <b>encadeamento separado</b> (uma lista por posição) ou <b>endereçamento aberto</b> (procura outra posição no próprio vetor).</p></div>
+      <div><h3>Fator de carga e rehash</h3><p><code>α = n / m</code>. Quando passa do limite, aloca uma tabela maior (próximo primo ≥ 2m) e reinsere tudo. Custa O(n), mas é raro: <b>O(1) amortizado</b>.</p></div></div>
+        <h2>O que dá para visualizar</h2>
+        <dl class="modes-list"><dt><a href="#encadeamento-separado">Encadeamento separado</a></dt><dd>Cada posição do vetor guarda uma lista. Chaves que colidem (mesmo h(k)) vão para a mesma lista. Aqui h(k) = k mod m e a nova chave entra no início da lista.</dd><dt><a href="#enderecamento-aberto">Endereçamento aberto</a></dt><dd>Tudo fica no próprio vetor. Se h(k) está ocupada, tenta a próxima (sondagem linear). Ao remover, a posição vira uma lápide (†), senão a busca de outras chaves pararia no buraco.</dd></dl>
+        <h2>Para treinar</h2><ol class="ex"><li>No endereçamento aberto, remova 12 e depois busque 23. Por que a busca não para na posição 2?</li><li>Insira chaves até forçar um rehash em cada modo. Qual o m novo?</li><li>Por que m = 10 seria uma má escolha para chaves que terminam quase sempre em 0?</li></ol>
+        <h2>Para estudar mais</h2><ul class="refs"><li><span class="ref-who">CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C.</span> <b>Algoritmos: Teoria e Prática</b>. 3. ed. Rio de Janeiro: Elsevier, 2012 (há 4. ed. pela GEN LTC, 2024). <span class="ref-note">Cap. 11 (tabelas hash, encadeamento e endereçamento aberto).</span></li><li><span class="ref-who">ZIVIANI, N.</span> <b>Projeto de Algoritmos com Implementações em Pascal e C</b>. 3. ed. São Paulo: Cengage Learning, 2010. <span class="ref-note">Seção de transformação de chave (hashing).</span></li><li><span class="ref-who">SEDGEWICK, R.; WAYNE, K.</span> <a href="https://algs4.cs.princeton.edu/" target="_blank" rel="noopener">Algorithms</a>. 4. ed. Boston: Addison-Wesley, 2011. <span class="ref-note">Seção 3.4 (hash tables).</span></li><li><span class="ref-who">GALLES, D.</span> <a href="https://www.cs.usfca.edu/~galles/visualization/Algorithms.html" target="_blank" rel="noopener">Data Structure Visualizations</a>. University of San Francisco. <span class="ref-note">Animações de hashing com encadeamento e sondagem linear.</span></li></ul>
+          <p class="note"><a href="../referencias/">Bibliografia completa da disciplina</a></p>
+      </div>
+      <aside class="ref">
+        <section><h2>Complexidade <span class="h-sub">Encadeamento separado</span></h2><div class="scroll"><table class="cx"><thead><tr><th>Operação</th><th>Melhor</th><th>Médio</th><th>Pior</th></tr></thead><tbody><tr><td>inserir / buscar / remover</td><td><code>O(1)</code></td><td><code>O(1 + α)</code></td><td><code>O(n)</code></td></tr><tr><td>rehash</td><td><code>O(n)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr></tbody></table></div>
+          <p class="note">α = n/m é o tamanho médio das listas. O pior caso O(n) é quando todas as chaves caem na mesma posição. O rehash custa O(n), mas é raro: O(1) amortizado por inserção.</p></section>
+        <section><h2>Crescimento</h2><div class="unit-bigo"></div></section>
+        <section><h2>Código e teoria no repositório</h2><ul class="links"><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/06-tabelas-hash/README.md" target="_blank" rel="noopener">Teoria da unidade (README)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/06-tabelas-hash/hash.c" target="_blank" rel="noopener">hash.c: encadeamento, endereçamento aberto e rehash</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/06-tabelas-hash/hash.h" target="_blank" rel="noopener">hash.h</a></li></ul></section>
+      </aside>
+    </div>
+    <nav class="pager" aria-label="Outras unidades">
+      <a href="../grafos/"><small>Unidade anterior</small>Grafos</a>
+      <a class="nx" href="../referencias/"><small>Para fechar</small>Referências</a>
+    </nav>
+  </main>
+  <footer class="foot">
+    Feito para a disciplina de Estrutura de Dados do Centro de Informática da UFPB.
+    O código de todas as estruturas está <a href="https://github.com/dantaswebdev/Estrutura-de-Dados" target="_blank" rel="noopener">no GitHub</a>.
+  </footer>
+  <script src="../js/core.js"></script>
+  <script src="../js/referencias.js"></script>
+  <script src="../js/u1-analise.js"></script>
+  <script src="../js/u2-listas.js"></script>
+  <script src="../js/u3-pilhas-filas.js"></script>
+  <script src="../js/u4-arvores.js"></script>
+  <script src="../js/u5-grafos.js"></script>
+  <script src="../js/u6-hash.js"></script>
+</body>
+</html>

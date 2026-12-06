@@ -344,23 +344,46 @@ function complexityTable(rows) {
     rows.map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(c => `<td><code>${esc(c)}</code></td>`).join('')}</tr>`).join('') + '</tbody></table></div>';
 }
 
-function renderHome(main) {
-  main.innerHTML = `
+/* ---------- Páginas ----------
+ * Cada unidade tem uma URL própria (unidade/) para ser indexada; a aba
+ * escolhida vai no #, como #busca-em-largura-bfs. As funções *HTML() são
+ * puras: o gerador (tools/gerar.mjs) usa as mesmas para escrever o HTML
+ * estático que o Google lê, e o navegador as usa de novo ao carregar. */
+const SITE = 'https://dantaswebdev.github.io/Estrutura-de-Dados/';
+const slug = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const repoHref = p => (p.startsWith('http') ? p : REPO + p);
+const ext = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
+
+function navHTML(root, active) {
+  return `<a href="${root}"${active === '' ? ' class="on" aria-current="page"' : ''}>Início</a>` +
+    UNITS.map(u => `<a href="${root}${u.id}/"${active === u.id ? ' class="on" aria-current="page"' : ''}>${u.short || u.title}</a>`).join('') +
+    `<a href="${root}referencias/"${active === 'referencias' ? ' class="on" aria-current="page"' : ''}>Referências</a>`;
+}
+
+function refItem(key, note) {
+  const r = (typeof REFS !== 'undefined' && REFS[key]) || null;
+  if (!r) return '';
+  const title = r.url ? ext(r.url, r.title) : `<b>${r.title}</b>`;
+  return `<li><span class="ref-who">${r.who}</span> ${title}${r.ed ? `. ${r.ed}` : ''}.${note ? ` <span class="ref-note">${note}</span>` : ''}</li>`;
+}
+
+function homeHTML(root) {
+  return `
     <section class="hero">
       <div class="hero-text">
         <h1>O teste de mesa de cada estrutura de dados</h1>
-        <p>Escolha uma operação e acompanhe a estrutura mudando passo a passo, com a linha do código C que está rodando marcada. Dá para voltar, pausar e repetir quantas vezes quiser.</p>
+        <p>Visualizador interativo de estruturas de dados em C: listas, pilhas, filas, árvores, grafos e tabelas hash. Escolha uma operação e acompanhe a estrutura mudando passo a passo, com a linha do código que está rodando marcada.</p>
         <p class="hero-hint">No exemplo, o 45 entra numa árvore binária de busca.</p>
       </div>
-      <div class="hero-demo"></div>
+      <div class="hero-demo" aria-label="Demonstração: inserção numa árvore binária de busca"></div>
     </section>
     <section class="index">
       <h2>Unidades da disciplina</h2>
       <ol class="toc">${UNITS.map(u => `
         <li>
-          <a class="toc-main" href="#/${u.id}"><span class="toc-num">${u.num}</span><span class="toc-title">${u.title}</span></a>
+          <a class="toc-main" href="${root}${u.id}/"><span class="toc-num">${u.num}</span><span class="toc-title">${u.title}</span></a>
           <p class="toc-sum">${u.summary}</p>
-          <p class="toc-modes">${u.modes.map((m, j) => `<a href="#/${u.id}/${j}">${esc(m.name)}</a>`).join('')}</p>
+          <p class="toc-modes">${u.modes.map(m => `<a href="${root}${u.id}/#${slug(m.name)}">${esc(m.name)}</a>`).join('')}</p>
         </li>`).join('')}
       </ol>
     </section>
@@ -369,71 +392,116 @@ function renderHome(main) {
       <p>Arraste o controle e compare quantos passos cada ordem de crescimento faz quando a entrada aumenta. A escala vai até n², então O(2ⁿ) sai do gráfico logo no começo.</p>
       <div id="home-bigo"></div>
     </section>`;
+}
+
+function unitHTML(u, m, root) {
+  const i = UNITS.indexOf(u), prev = UNITS[i - 1], next = UNITS[i + 1], md = u.modes[m];
+  return `
+    <nav class="crumbs" aria-label="Você está em"><a href="${root}">Início</a> <span aria-hidden="true">/</span> Unidade ${u.num}</nav>
+    <header class="unit-head">
+      <span class="unit-num" aria-hidden="true">${u.num}</span>
+      <div><h1>${u.title}</h1><p class="lead">${u.summary}</p></div>
+    </header>
+    <section class="bench" aria-label="Visualização">
+      <nav class="tabs" aria-label="O que visualizar">${u.modes.map((x, j) => `<a href="#${slug(x.name)}" class="tab${j === m ? ' on' : ''}"${j === m ? ' aria-current="true"' : ''}>${esc(x.name)}</a>`).join('')}</nav>
+      <p class="mode-intro">${md.intro || ''}</p>
+      <div class="mode"><noscript><p>As animações precisam de JavaScript. A teoria e as referências abaixo funcionam sem ele.</p></noscript></div>
+    </section>
+    <div class="below">
+      <div class="read">
+        <h2>Como funciona</h2>
+        <div class="theory">${u.theory}</div>
+        <h2>O que dá para visualizar</h2>
+        <dl class="modes-list">${u.modes.map(x => `<dt><a href="#${slug(x.name)}">${esc(x.name)}</a></dt><dd>${x.intro || ''}</dd>`).join('')}</dl>
+        ${u.exercises ? `<h2>Para treinar</h2><ol class="ex">${u.exercises.map(e => `<li>${e}</li>`).join('')}</ol>` : ''}
+        ${u.refs ? `<h2>Para estudar mais</h2><ul class="refs">${u.refs.map(([k, n]) => refItem(k, n)).join('')}</ul>
+          <p class="note"><a href="${root}referencias/">Bibliografia completa da disciplina</a></p>` : ''}
+      </div>
+      <aside class="ref">
+        <section><h2>Complexidade <span class="h-sub">${esc(md.name)}</span></h2>${complexityTable(md.complexity || u.complexity || [])}
+          ${md.note ? `<p class="note">${md.note}</p>` : ''}</section>
+        <section><h2>Crescimento</h2><div class="unit-bigo"></div></section>
+        <section><h2>Código e teoria no repositório</h2><ul class="links">${u.links.map(([t, href]) => `<li>${ext(repoHref(href), t)}</li>`).join('')}</ul></section>
+      </aside>
+    </div>
+    <nav class="pager" aria-label="Outras unidades">
+      ${prev ? `<a href="${root}${prev.id}/"><small>Unidade anterior</small>${prev.title}</a>` : '<span></span>'}
+      ${next ? `<a class="nx" href="${root}${next.id}/"><small>Próxima unidade</small>${next.title}</a>` : `<a class="nx" href="${root}referencias/"><small>Para fechar</small>Referências</a>`}
+    </nav>`;
+}
+
+function refsPageHTML(root) {
+  const group = (title, intro, keys) => `<section class="refs-group"><h2>${title}</h2>${intro ? `<p class="note">${intro}</p>` : ''}<ul class="refs">${keys.map(k => refItem(k, REFS[k].about)).join('')}</ul></section>`;
+  const by = g => Object.keys(REFS).filter(k => REFS[k].group === g);
+  return `
+    <nav class="crumbs" aria-label="Você está em"><a href="${root}">Início</a> <span aria-hidden="true">/</span> Referências</nav>
+    <header class="unit-head"><div><h1>Referências</h1>
+      <p class="lead">A bibliografia do programa da disciplina, mais livros e materiais gratuitos que ajudam a estudar cada unidade. Em cada unidade, a seção "Para estudar mais" indica o capítulo certo.</p></div></header>
+    <div class="refs-page">
+      ${group('Bibliografia básica da disciplina', 'Indicada no programa oficial.', by('basica'))}
+      ${group('Bibliografia complementar da disciplina', 'Também indicada no programa oficial.', by('complementar'))}
+      ${group('Outros livros recomendados', 'Não estão no programa, mas cobrem o mesmo conteúdo e são fáceis de achar em bibliotecas.', by('extra'))}
+      ${group('Material gratuito na internet', 'Para revisar, ver outras animações e treinar.', by('online'))}
+    </div>`;
+}
+
+const REDUCED = () => typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function renderHome(main, root) {
+  main.innerHTML = homeHTML(root);
   bigOChart($('#home-bigo', main), []);
   const abb = UNITS.find(u => u.id === 'arvores');
   if (abb) {
     const demo = $('.hero-demo', main);
     demo.classList.add('compact');
     const ctl = mountMode(demo, abb.modes[0]);
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setTimeout(() => { ctl.run('Inserir', 45); if (reduce) ctl.end(); }, 500);
+    setTimeout(() => { ctl.run('Inserir', 45); if (REDUCED()) ctl.end(); }, 500);
   }
 }
 
-function renderUnit(main, u, modeIdx) {
-  const m = Math.max(0, Math.min(u.modes.length - 1, modeIdx || 0));
-  const i = UNITS.indexOf(u);
-  const prev = UNITS[i - 1], next = UNITS[i + 1];
-  const md = u.modes[m];
-  main.innerHTML = `
-    <header class="unit-head">
-      <span class="unit-num" aria-label="Unidade ${u.num}">${u.num}</span>
-      <div><h1>${u.title}</h1><p class="lead">${u.summary}</p></div>
-    </header>
-    <section class="bench" aria-label="Visualização">
-      <nav class="tabs" aria-label="O que visualizar">${u.modes.map((x, j) => `<a href="#/${u.id}/${j}" class="tab${j === m ? ' on' : ''}"${j === m ? ' aria-current="page"' : ''}>${esc(x.name)}</a>`).join('')}</nav>
-      <p class="mode-intro">${md.intro || ''}</p>
-      <div class="mode"></div>
-    </section>
-    <div class="below">
-      <div class="read">
-        <h2>Como funciona</h2>
-        <div class="theory">${u.theory}</div>
-        ${u.exercises ? `<h2>Para treinar</h2><ol class="ex">${u.exercises.map(e => `<li>${e}</li>`).join('')}</ol>` : ''}
-      </div>
-      <aside class="ref">
-        <section><h2>Complexidade <span class="h-sub">${esc(md.name)}</span></h2>${complexityTable(md.complexity || u.complexity || [])}
-          ${md.note ? `<p class="note">${md.note}</p>` : ''}</section>
-        <section><h2>Crescimento</h2><div class="unit-bigo"></div></section>
-        <section><h2>Materiais</h2><ul class="links">${u.links.map(([t, href]) =>
-          `<li><a href="${href.startsWith('http') ? href : REPO + href}" target="_blank" rel="noopener">${t}</a></li>`).join('')}</ul></section>
-      </aside>
-    </div>
-    <nav class="pager" aria-label="Outras unidades">
-      ${prev ? `<a href="#/${prev.id}"><small>Unidade anterior</small>${prev.title}</a>` : '<span></span>'}
-      ${next ? `<a class="nx" href="#/${next.id}"><small>Próxima unidade</small>${next.title}</a>` : '<span></span>'}
-    </nav>`;
-  mountMode($('.mode', main), u.modes[m]);
-  bigOChart($('.unit-bigo', main), u.modes[m].curves || u.curves || [], u.modes[m].chartN || 16);
+function modeFromHash(u) {
+  const k = decodeURIComponent(location.hash.slice(1));
+  const j = u.modes.findIndex(m => slug(m.name) === k);
+  return j < 0 ? 0 : j;
 }
 
-function route() {
-  const main = $('#main');
-  const [, id, mode] = (location.hash.replace(/^#\/?/, '/')).split('/');
-  const u = UNITS.find(x => x.id === id);
-  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.id === (u ? u.id : '')));
-  if (u) { renderUnit(main, u, parseInt(mode, 10) || 0); document.title = `${u.title} · Visualizador de ED`; }
-  else { renderHome(main); document.title = 'Visualizador de Estruturas de Dados'; }
-  if (!mode) window.scrollTo(0, 0);
+function renderUnit(main, u, root) {
+  const m = modeFromHash(u);
+  main.innerHTML = unitHTML(u, m, root);
+  mountMode($('.mode', main), u.modes[m]);
+  bigOChart($('.unit-bigo', main), u.modes[m].curves || u.curves || [], u.modes[m].chartN || 16);
+  if (!renderUnit.base) renderUnit.base = document.title;
+  document.title = m ? `${u.modes[m].name} · ${renderUnit.base}` : renderUnit.base;
+}
+
+// abrindo direto do disco (file://), "listas/" mostraria a pasta: aponta para o index.html
+function fixLocalLinks(root) {
+  if (location.protocol !== 'file:') return;
+  root.querySelectorAll('a[href]').forEach(a => {
+    const v = a.getAttribute('href');
+    if (/^(https?:|#|mailto:)/.test(v) || /\.html(#|$)/.test(v)) return;
+    a.setAttribute('href', v.replace(/\/?(#|$)/, (mm, h) => '/index.html' + h).replace(/^\/index\.html/, 'index.html'));
+  });
 }
 
 function boot() {
-  const nav = $('.nav');
-  nav.innerHTML = `<a href="#/" data-id="">Início</a>` + UNITS.map(u => `<a href="#/${u.id}" data-id="${u.id}">${u.short || u.title}</a>`).join('');
-  window.addEventListener('hashchange', route);
-  route();
+  const body = document.body, page = body.dataset.page || '', root = body.dataset.root || './';
+  // links antigos, do tempo em que tudo era #/unidade/aba: manda para a página nova
+  const old = page === '' && location.hash.match(/^#\/([\w-]+)(?:\/(\d+))?/);
+  if (old) {
+    const ou = UNITS.find(x => x.id === old[1]);
+    if (ou) { const om = ou.modes[+old[2] || 0]; location.replace(`${root}${ou.id}/${old[2] ? '#' + slug(om ? om.name : '') : ''}`); return; }
+  }
+  const main = $('#main');
+  $('.nav').innerHTML = navHTML(root, page);
+  const u = UNITS.find(x => x.id === page);
+  if (u) {
+    renderUnit(main, u, root);
+    window.addEventListener('hashchange', () => { renderUnit(main, u, root); fixLocalLinks(document); });
+  } else if (page === '') renderHome(main, root);
+  fixLocalLinks(document);
 }
-document.addEventListener('DOMContentLoaded', boot);
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('DOMContentLoaded', boot);
 
 /* utilitários compartilhados pelas unidades */
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));

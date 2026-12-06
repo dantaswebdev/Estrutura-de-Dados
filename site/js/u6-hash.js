@@ -241,6 +241,12 @@
       <div><h3>Colisões são inevitáveis</h3><p>Há mais chaves possíveis que posições (casa dos pombos). Tratamentos: <b>encadeamento separado</b> (uma lista por posição) ou <b>endereçamento aberto</b> (procura outra posição no próprio vetor).</p></div>
       <div><h3>Fator de carga e rehash</h3><p><code>α = n / m</code>. Quando passa do limite, aloca uma tabela maior (próximo primo ≥ 2m) e reinsere tudo. Custa O(n), mas é raro: <b>O(1) amortizado</b>.</p></div>`,
     modes: [enc, aberta],
+    refs: [
+      ['cormen', 'Cap. 11 (tabelas hash, encadeamento e endereçamento aberto).'],
+      ['ziviani', 'Seção de transformação de chave (hashing).'],
+      ['sedgewick', 'Seção 3.4 (hash tables).'],
+      ['usfca', 'Animações de hashing com encadeamento e sondagem linear.'],
+    ],
     exercises: [
       'No endereçamento aberto, remova 12 e depois busque 23. Por que a busca não para na posição 2?',
       'Insira chaves até forçar um rehash em cada modo. Qual o m novo?',

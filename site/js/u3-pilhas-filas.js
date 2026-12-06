@@ -41,7 +41,7 @@
     },
     curves: ['1'],
     complexity: [['empilhar (push)', 'O(1)', 'O(1)', 'O(1)'], ['desempilhar (pop)', 'O(1)', 'O(1)', 'O(1)'], ['consultar topo', 'O(1)', 'O(1)', 'O(1)']],
-    note: 'Na versão encadeada (PilhaEnc) o topo é a cabeça da lista: push e pop são inserir e remover no início.',
+    note: 'Compare com a pilha encadeada, no próximo modo: lá o topo é a cabeça da lista e não existe pilha cheia.',
     init: () => ({ st: [{ v: 10, id: uid++ }, { v: 20, id: uid++ }], out: [] }),
     ops: [
       { label: 'Empilhar', arg: 'num', def: 30, next: v => v + 10, primary: true, code: 'ps_empilha', run(s, v, r) {
@@ -141,6 +141,145 @@
       }
       out += S.text('st', 510, 200, `inicio = ${s.ini}   tamanho = ${s.n}`, 'small');
       return { svg: out, w: 640, h: 280 };
+    },
+  };
+
+
+  /* ---------- Pilha e fila encadeadas (desenho de nós da Unidade II) ---------- */
+  const ENC_MAX = 7;
+  const encFrom = vals => { const st = { nodes: {}, order: [] }; let prev = null; for (const v of vals) { const id = uid++; st.nodes[id] = { v, next: null }; if (prev != null) st.nodes[prev].next = id; st.order.push(id); prev = id; } return st; };
+  const pilhaEnc = {
+    name: 'Pilha encadeada',
+    intro: 'A mesma pilha, agora sem limite fixo: cada valor é um nó alocado com malloc e o topo é a cabeça da lista. Empilhar e desempilhar só mexem no primeiro nó.',
+    file: 'estruturas/03-pilhas-e-filas/pilha.c',
+    code: {
+      pe_empilha: [
+        'bool pe_empilha(PilhaEnc *p, int valor) {',
+        '    NoPilha *n = malloc(sizeof *n);',
+        '    if (!n) return false;',
+        '    n->valor = valor;',
+        '    n->abaixo = p->topo;',
+        '    p->topo = n;',
+        '    p->tamanho++;',
+        '    return true;',
+        '}'],
+      pe_desempilha: [
+        'bool pe_desempilha(PilhaEnc *p, int *valor) {',
+        '    if (pe_vazia(p)) return false;',
+        '    NoPilha *n = p->topo;',
+        '    if (valor) *valor = n->valor;',
+        '    p->topo = n->abaixo;',
+        '    free(n);',
+        '    p->tamanho--;',
+        '    return true;',
+        '}'],
+    },
+    curves: ['1'],
+    complexity: [['empilhar (push)', 'O(1)', 'O(1)', 'O(1)'], ['desempilhar (pop)', 'O(1)', 'O(1)', 'O(1)'], ['memória por elemento', '—', 'valor + 1 ponteiro', '—']],
+    note: 'Não existe "pilha cheia" aqui: o limite é a memória. A seta de cada nó é o campo abaixo. Na tela o limite é 7 nós só para caber.',
+    init: () => encFrom([30, 20, 10]),
+    ops: [
+      { label: 'Empilhar', arg: 'num', def: 40, next: v => v + 10, primary: true, code: 'pe_empilha', run(s, v, r) {
+        if (s.order.length >= ENC_MAX) { r.step(2, `A tela comporta ${ENC_MAX} nós. Em C o limite seria a memória.`, { result: 'bad', ptrs: [['topo', s.order[0]]] }); return; }
+        const id = uid++; s.nodes[id] = { v: '?', next: null };
+        const base = { float: { [id]: 0.5 } };
+        r.step(1, 'malloc cria um nó solto na memória.', { ...base, ptrs: [['topo', s.order[0]], ['n', id, 'ptr2']], nullPtrs: s.order.length ? [] : [['topo', 'NULL']] });
+        s.nodes[id].v = v;
+        r.step(3, `n->valor = ${v}.`, { ...base, ptrs: [['topo', s.order[0]], ['n', id, 'ptr2']], cls: { [id]: 'hl' }, nullPtrs: s.order.length ? [] : [['topo', 'NULL']] });
+        s.nodes[id].next = s.order[0] ?? null;
+        r.step(4, s.order.length ? `n->abaixo = topo: o novo nó aponta para o ${s.nodes[s.order[0]].v}.` : 'n->abaixo = topo, que é NULL: será o único nó.', { ...base, ptrs: [['topo', s.order[0]], ['n', id, 'ptr2']], cls: { [id]: 'hl' }, hot: ['e' + id], nullPtrs: s.order.length ? [] : [['topo', 'NULL']] });
+        s.order.unshift(id);
+        r.step(5, 'topo = n. A ordem das duas linhas importa: invertidas, o resto da pilha se perderia.', { ptrs: [['topo', id], ['n', id, 'ptr2']], cls: { [id]: 'ok' } });
+        r.step(7, `Empilhado em O(1): nenhum outro nó foi tocado.`, { ptrs: [['topo', id]], cls: { [id]: 'ok' }, result: 'ok' });
+      } },
+      { label: 'Desempilhar', code: 'pe_desempilha', run(s, _, r) {
+        if (!s.order.length) { r.step(1, 'topo == NULL: pilha vazia (underflow).', { result: 'bad', nullPtrs: [['topo', 'NULL']] }); return; }
+        const id = s.order[0], v = s.nodes[id].v, below = s.nodes[id].next;
+        r.step(2, 'n guarda o nó do topo para poder liberá-lo depois.', { ptrs: [['topo', id], ['n', id, 'ptr2']], cls: { [id]: 'hl' } });
+        r.step(3, `*valor = ${v}.`, { ptrs: [['topo', id], ['n', id, 'ptr2']], cls: { [id]: 'hl' } });
+        s.order.shift();
+        r.step(4, below != null ? `topo = n->abaixo: agora o topo é o ${s.nodes[below].v}.` : 'topo = n->abaixo = NULL: a pilha ficou vazia.', { float: { [id]: 0.5 }, ptrs: [['topo', below], ['n', id, 'ptr2']], cls: { [id]: 'bad' }, nullPtrs: below == null ? [['topo', 'NULL']] : [] });
+        delete s.nodes[id];
+        r.step(5, `free(n). Saiu ${v}, o último que entrou.`, { ptrs: [['topo', below]], nullPtrs: below == null ? [['topo', 'NULL']] : [], result: 'ok' });
+      } },
+    ],
+    render: f => Chain.draw(f.state, { ...f.hl, ptrs: f.hl.ptrs || [['topo', f.state.order[0]]], nullPtrs: f.hl.nullPtrs || (f.state.order.length ? [] : [['topo', 'NULL']]) }),
+  };
+
+  const filaEnc = {
+    name: 'Fila encadeada',
+    intro: 'Dois ponteiros: inicio, de onde se remove, e fim, onde se insere. Guardar o fim é o que deixa a inserção O(1) sem precisar percorrer a lista.',
+    file: 'estruturas/03-pilhas-e-filas/fila.c',
+    code: {
+      fe_insere: [
+        'bool fe_insere(FilaEnc *f, int valor) {',
+        '    NoFila *n = malloc(sizeof *n);',
+        '    if (!n) return false;',
+        '    n->valor = valor;',
+        '    n->prox = NULL;',
+        '    if (f->fim) f->fim->prox = n; else f->inicio = n;',
+        '    f->fim = n;',
+        '    f->tamanho++;',
+        '    return true;',
+        '}'],
+      fe_remove: [
+        'bool fe_remove(FilaEnc *f, int *valor) {',
+        '    if (fe_vazia(f)) return false;',
+        '    NoFila *n = f->inicio;',
+        '    if (valor) *valor = n->valor;',
+        '    f->inicio = n->prox;',
+        '    if (!f->inicio) f->fim = NULL;',
+        '    free(n);',
+        '    f->tamanho--;',
+        '    return true;',
+        '}'],
+    },
+    curves: ['1', 'n'],
+    complexity: [['inserir no fim', 'O(1)', 'O(1)', 'O(1)'], ['remover do início', 'O(1)', 'O(1)', 'O(1)'], ['inserir sem ponteiro fim', 'O(n)', 'O(n)', 'O(n)']],
+    note: 'Esvazie a fila e veja a linha 6: quando o último sai, fim também precisa virar NULL, senão ele aponta para memória liberada.',
+    init: () => encFrom([10, 20, 30]),
+    ops: [
+      { label: 'Inserir', arg: 'num', def: 40, next: v => v + 10, primary: true, code: 'fe_insere', run(s, v, r) {
+        const P = () => { const o = []; if (s.order.length) { o.push(['inicio', s.order[0]]); o.push(['fim', s.order[s.order.length - 1]]); } return o; };
+        const N = () => s.order.length ? [] : [['inicio', 'NULL'], ['fim', 'NULL']];
+        if (s.order.length >= ENC_MAX) { r.step(2, `A tela comporta ${ENC_MAX} nós. Em C o limite seria a memória.`, { result: 'bad', ptrs: P() }); return; }
+        const id = uid++; s.nodes[id] = { v, next: null };
+        const fl = { [id]: s.order.length + 0.5 };
+        r.step(3, `malloc cria o nó e n->valor = ${v}.`, { float: fl, ptrs: [...P(), ['n', id, 'ptr2']], nullPtrs: N(), cls: { [id]: 'hl' } });
+        r.step(4, 'n->prox = NULL: ele será o último.', { float: fl, ptrs: [...P(), ['n', id, 'ptr2']], nullPtrs: N(), cls: { [id]: 'hl' } });
+        const last = s.order[s.order.length - 1];
+        if (last != null) {
+          s.nodes[last].next = id;
+          r.step(5, `fim->prox = n: o ${s.nodes[last].v} passa a apontar para o novo nó.`, { float: fl, ptrs: [...P(), ['n', id, 'ptr2']], hot: ['e' + last], cls: { [id]: 'hl' } });
+          s.order.push(id);
+        } else {
+          s.order.push(id);
+          r.step(5, 'A fila estava vazia: inicio = n.', { ptrs: [['inicio', id], ['n', id, 'ptr2']], nullPtrs: [['fim', 'NULL']], cls: { [id]: 'hl' } });
+        }
+        r.step(6, 'fim = n.', { ptrs: [...P(), ['n', id, 'ptr2']], cls: { [id]: 'ok' } });
+        r.step(8, 'Inserido em O(1), sem percorrer nada.', { ptrs: P(), cls: { [id]: 'ok' }, result: 'ok' });
+      } },
+      { label: 'Remover', code: 'fe_remove', run(s, _, r) {
+        const P = () => { const o = []; if (s.order.length) { o.push(['inicio', s.order[0]]); o.push(['fim', s.order[s.order.length - 1]]); } return o; };
+        if (!s.order.length) { r.step(1, 'inicio == NULL: fila vazia.', { result: 'bad', nullPtrs: [['inicio', 'NULL'], ['fim', 'NULL']] }); return; }
+        const id = s.order[0], v = s.nodes[id].v, nx = s.nodes[id].next;
+        r.step(2, 'n = inicio.', { ptrs: [...P(), ['n', id, 'ptr2']], cls: { [id]: 'hl' } });
+        r.step(3, `*valor = ${v}.`, { ptrs: [...P(), ['n', id, 'ptr2']], cls: { [id]: 'hl' } });
+        s.order.shift();
+        const tail = s.order[s.order.length - 1];
+        if (nx != null) {
+          r.step(4, `inicio = n->prox: agora o primeiro é o ${s.nodes[nx].v}.`, { float: { [id]: 0.5 }, ptrs: [...P(), ['n', id, 'ptr2']], cls: { [id]: 'bad' } });
+        } else {
+          r.step(4, 'inicio = n->prox = NULL.', { float: { [id]: 0.5 }, ptrs: [['fim', id], ['n', id, 'ptr2']], nullPtrs: [['inicio', 'NULL']], cls: { [id]: 'bad' } });
+          r.step(5, 'A fila esvaziou: fim = NULL também, senão ficaria apontando para um nó que vai ser liberado.', { float: { [id]: 0.5 }, ptrs: [['n', id, 'ptr2']], nullPtrs: [['inicio', 'NULL'], ['fim', 'NULL']], cls: { [id]: 'bad' } });
+        }
+        delete s.nodes[id];
+        r.step(6, `free(n). Saiu ${v}, o mais antigo.`, { ptrs: P(), nullPtrs: tail == null ? [['inicio', 'NULL'], ['fim', 'NULL']] : [], result: 'ok' });
+      } },
+    ],
+    render: f => {
+      const s = f.state, def = s.order.length ? [['inicio', s.order[0]], ['fim', s.order[s.order.length - 1]]] : [];
+      return Chain.draw(s, { ...f.hl, ptrs: f.hl.ptrs || def, nullPtrs: f.hl.nullPtrs || (s.order.length ? [] : [['inicio', 'NULL'], ['fim', 'NULL']]) });
     },
   };
 
@@ -272,7 +411,14 @@
       <div><h3>Por que circular?</h3><p>Num vetor "reto", cada remoção deslocaria tudo (O(n)) ou desperdiçaria o começo. Com <code>% MAX</code> os índices dão a volta e tudo fica O(1).</p>
       <pre>fim    = (inicio + tamanho) % MAX;
 inicio = (inicio + 1) % MAX;</pre></div>`,
-    modes: [pilha, fila, balance, posfixa],
+    modes: [pilha, pilhaEnc, fila, filaEnc, balance, posfixa],
+    refs: [
+      ['tenenbaum', 'Capítulos de pilhas (com notação pós-fixa) e de filas.'],
+      ['cormen', 'Seção 10.1 (pilhas e filas em vetor).'],
+      ['celes', 'Capítulos de pilhas e filas, em vetor e com listas.'],
+      ['feofiloff', 'Páginas sobre pilhas, filas e a aplicação dos parênteses.'],
+      ['visualgo', 'Animação de pilha, fila e deque.'],
+    ],
     exercises: [
       'Teste <code>{[(])}</code> no verificador. Por que só contar parênteses não basta?',
       'Avalie <code>93-</code> e <code>39-</code>. Por que o primeiro desempilhado é o <code>b</code>?',

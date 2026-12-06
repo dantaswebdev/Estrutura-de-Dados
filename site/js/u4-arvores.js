@@ -471,6 +471,13 @@
       <div><h3>Caminhamentos</h3><p>Pré-ordem (raiz, esq, dir), em ordem (esq, raiz, dir), pós-ordem (esq, dir, raiz) e em nível (BFS com fila). Numa ABB, <b>em ordem sai ordenado</b>.</p></div>
       <div><h3>Remoção em ABB: 3 casos</h3><ul><li><b>Folha</b>: só remove.</li><li><b>1 filho</b>: o filho sobe.</li><li><b>2 filhos</b>: troca pelo sucessor (menor da direita) e remove o sucessor.</li></ul></div>`,
     modes: [abb, avl, heap],
+    refs: [
+      ['cormen', 'Cap. 6 (heaps e heapsort) e Cap. 12 (árvores binárias de busca).'],
+      ['szwarcfiter', 'Capítulos de árvores, árvores binárias de busca e árvores balanceadas (AVL).'],
+      ['goodrich', 'Capítulos de árvores, filas de prioridade e árvores AVL.'],
+      ['feofiloff', 'Páginas sobre árvores binárias, árvores de busca e heapsort.'],
+      ['usfca', 'Animações de AVL e heap para comparar com as daqui.'],
+    ],
     exercises: [
       'Remova a raiz 50 da ABB inicial. Quem toma o lugar e por quê?',
       'Na AVL vazia, insira 30, 10, 20. Qual caso de rotação acontece?',

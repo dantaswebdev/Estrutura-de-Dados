@@ -2,34 +2,96 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estruturas de Dados em C: visualizador interativo passo a passo</title>
+  <meta name="description" content="Veja listas, pilhas, filas, árvores, grafos e tabelas hash funcionando passo a passo, com a linha do código C marcada e a complexidade de cada operação.">
+  <link rel="canonical" href="https://dantaswebdev.github.io/Estrutura-de-Dados/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#18221f">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Visualizador de Estruturas de Dados</title>
-  <meta name="description" content="Visualizador interativo de estruturas de dados: listas, pilhas, filas, árvores, grafos e tabelas hash, com animações passo a passo e código C.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Visualizador de Estruturas de Dados">
+  <meta property="og:title" content="Estruturas de Dados em C: visualizador interativo passo a passo">
+  <meta property="og:description" content="Veja listas, pilhas, filas, árvores, grafos e tabelas hash funcionando passo a passo, com a linha do código C marcada e a complexidade de cada operação.">
+  <meta property="og:url" content="https://dantaswebdev.github.io/Estrutura-de-Dados/">
+  <meta property="og:image" content="https://dantaswebdev.github.io/Estrutura-de-Dados/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Árvore binária de busca desenhada passo a passo ao lado do código em C">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗂️</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Kalam:wght@400;700&display=swap">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://dantaswebdev.github.io/Estrutura-de-Dados/#site","name":"Visualizador de Estruturas de Dados","url":"https://dantaswebdev.github.io/Estrutura-de-Dados/","inLanguage":"pt-BR"},{"@type":"ItemList","name":"Unidades","itemListElement":[{"@type":"ListItem","position":1,"name":"Análise de Algoritmos","url":"https://dantaswebdev.github.io/Estrutura-de-Dados/analise/"},{"@type":"ListItem","position":2,"name":"Listas","url":"https://dantaswebdev.github.io/Estrutura-de-Dados/listas/"},{"@type":"ListItem","position":3,"name":"Pilhas e Filas","url":"https://dantaswebdev.github.io/Estrutura-de-Dados/pilhas-filas/"},{"@type":"ListItem","position":4,"name":"Árvores","url":"https://dantaswebdev.github.io/Estrutura-de-Dados/arvores/"},{"@type":"ListItem","position":5,"name":"Grafos","url":"https://dantaswebdev.github.io/Estrutura-de-Dados/grafos/"},{"@type":"ListItem","position":6,"name":"Tabelas Hash","url":"https://dantaswebdev.github.io/Estrutura-de-Dados/hash/"}]}]}</script>
 </head>
-<body>
+<body data-page="" data-root="./">
   <header class="top">
-    <a class="brand" href="#/"><svg class="logo" viewBox="0 0 40 24" aria-hidden="true"><rect x="1" y="5" width="14" height="14" rx="2"/><rect x="25" y="5" width="14" height="14" rx="2"/><path d="M15 12h8m-3-3 3 3-3 3"/></svg>Estruturas de Dados</a>
-    <nav class="nav" aria-label="Unidades"></nav>
+    <a class="brand" href="./"><svg class="logo" viewBox="0 0 40 24" aria-hidden="true"><rect x="1" y="5" width="14" height="14" rx="2"/><rect x="25" y="5" width="14" height="14" rx="2"/><path d="M15 12h8m-3-3 3 3-3 3"/></svg>Estruturas de Dados</a>
+    <nav class="nav" aria-label="Unidades"><a href="./" class="on" aria-current="page">Início</a><a href="./analise/">Análise</a><a href="./listas/">Listas</a><a href="./pilhas-filas/">Pilhas e filas</a><a href="./arvores/">Árvores</a><a href="./grafos/">Grafos</a><a href="./hash/">Hash</a><a href="./referencias/">Referências</a></nav>
   </header>
-  <main id="main"></main>
+  <main id="main">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>O teste de mesa de cada estrutura de dados</h1>
+        <p>Visualizador interativo de estruturas de dados em C: listas, pilhas, filas, árvores, grafos e tabelas hash. Escolha uma operação e acompanhe a estrutura mudando passo a passo, com a linha do código que está rodando marcada.</p>
+        <p class="hero-hint">No exemplo, o 45 entra numa árvore binária de busca.</p>
+      </div>
+      <div class="hero-demo" aria-label="Demonstração: inserção numa árvore binária de busca"></div>
+    </section>
+    <section class="index">
+      <h2>Unidades da disciplina</h2>
+      <ol class="toc">
+        <li>
+          <a class="toc-main" href="./analise/"><span class="toc-num">I</span><span class="toc-title">Análise de Algoritmos</span></a>
+          <p class="toc-sum">Notação Big-O, melhor e pior caso, e por que busca binária e merge sort ganham de busca linear e insertion sort quando n cresce.</p>
+          <p class="toc-modes"><a href="./analise/#busca-linear">Busca linear</a><a href="./analise/#busca-binaria">Busca binária</a><a href="./analise/#insertion-sort">Insertion sort</a><a href="./analise/#merge-sort">Merge sort</a></p>
+        </li>
+        <li>
+          <a class="toc-main" href="./listas/"><span class="toc-num">II</span><span class="toc-title">Listas</span></a>
+          <p class="toc-sum">Lista sequencial com vetor e listas encadeadas com alocação dinâmica: simples, dupla e circular.</p>
+          <p class="toc-modes"><a href="./listas/#sequencial-vetor">Sequencial (vetor)</a><a href="./listas/#simplesmente-encadeada">Simplesmente encadeada</a><a href="./listas/#duplamente-encadeada">Duplamente encadeada</a><a href="./listas/#circular-josephus">Circular (Josephus)</a></p>
+        </li>
+        <li>
+          <a class="toc-main" href="./pilhas-filas/"><span class="toc-num">III</span><span class="toc-title">Pilhas e Filas</span></a>
+          <p class="toc-sum">LIFO e FIFO em vetor e em nós encadeados, fila circular e duas aplicações clássicas de pilha.</p>
+          <p class="toc-modes"><a href="./pilhas-filas/#pilha-lifo">Pilha (LIFO)</a><a href="./pilhas-filas/#pilha-encadeada">Pilha encadeada</a><a href="./pilhas-filas/#fila-circular-fifo">Fila circular (FIFO)</a><a href="./pilhas-filas/#fila-encadeada">Fila encadeada</a><a href="./pilhas-filas/#parenteses-balanceados">Parênteses balanceados</a><a href="./pilhas-filas/#notacao-pos-fixa">Notação pós-fixa</a></p>
+        </li>
+        <li>
+          <a class="toc-main" href="./arvores/"><span class="toc-num">IV</span><span class="toc-title">Árvores</span></a>
+          <p class="toc-sum">ABB com inserção, busca, remoção e os quatro caminhamentos; AVL com rotações; heap e fila de prioridade.</p>
+          <p class="toc-modes"><a href="./arvores/#arvore-binaria-de-busca">Árvore binária de busca</a><a href="./arvores/#avl-balanceada">AVL (balanceada)</a><a href="./arvores/#heap-fila-de-prioridade">Heap (fila de prioridade)</a></p>
+        </li>
+        <li>
+          <a class="toc-main" href="./grafos/"><span class="toc-num">V</span><span class="toc-title">Grafos</span></a>
+          <p class="toc-sum">Matriz e lista de adjacência, buscas em largura e profundidade, menor caminho com Dijkstra e ordenação topológica.</p>
+          <p class="toc-modes"><a href="./grafos/#matriz-lista">Matriz × lista</a><a href="./grafos/#busca-em-largura-bfs">Busca em largura (BFS)</a><a href="./grafos/#busca-em-profundidade-dfs">Busca em profundidade (DFS)</a><a href="./grafos/#dijkstra-menor-caminho">Dijkstra (menor caminho)</a><a href="./grafos/#ordenacao-topologica">Ordenação topológica</a></p>
+        </li>
+        <li>
+          <a class="toc-main" href="./hash/"><span class="toc-num">VI</span><span class="toc-title">Tabelas Hash</span></a>
+          <p class="toc-sum">Função hash pelo método da divisão, colisões por encadeamento ou endereçamento aberto, lápides e rehash.</p>
+          <p class="toc-modes"><a href="./hash/#encadeamento-separado">Encadeamento separado</a><a href="./hash/#enderecamento-aberto">Endereçamento aberto</a></p>
+        </li>
+      </ol>
+    </section>
+    <section class="panel growth">
+      <h2>Por que a complexidade importa</h2>
+      <p>Arraste o controle e compare quantos passos cada ordem de crescimento faz quando a entrada aumenta. A escala vai até n², então O(2ⁿ) sai do gráfico logo no começo.</p>
+      <div id="home-bigo"></div>
+    </section>
+  </main>
   <footer class="foot">
     Feito para a disciplina de Estrutura de Dados do Centro de Informática da UFPB.
     O código de todas as estruturas está <a href="https://github.com/dantaswebdev/Estrutura-de-Dados" target="_blank" rel="noopener">no GitHub</a>.
   </footer>
-  <noscript><p class="panel">Este visualizador precisa de JavaScript.</p></noscript>
-  <script src="js/core.js"></script>
-  <script src="js/u1-analise.js"></script>
-  <script src="js/u2-listas.js"></script>
-  <script src="js/u3-pilhas-filas.js"></script>
-  <script src="js/u4-arvores.js"></script>
-  <script src="js/u5-grafos.js"></script>
-  <script src="js/u6-hash.js"></script>
+  <script src="./js/core.js"></script>
+  <script src="./js/referencias.js"></script>
+  <script src="./js/u1-analise.js"></script>
+  <script src="./js/u2-listas.js"></script>
+  <script src="./js/u3-pilhas-filas.js"></script>
+  <script src="./js/u4-arvores.js"></script>
+  <script src="./js/u5-grafos.js"></script>
+  <script src="./js/u6-hash.js"></script>
 </body>
 </html>
