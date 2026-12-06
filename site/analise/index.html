@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Análise de algoritmos: Big-O, busca binária e ordenação</title>
+  <meta name="description" content="Notação Big-O, melhor e pior caso, e por que busca binária e merge sort ganham de busca linear e insertion sort quando n cresce. Animações passo a passo…">
+  <link rel="canonical" href="https://dantaswebdev.github.io/Estrutura-de-Dados/analise/">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#18221f">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Visualizador de Estruturas de Dados">
+  <meta property="og:title" content="Análise de algoritmos: Big-O, busca binária e ordenação">
+  <meta property="og:description" content="Notação Big-O, melhor e pior caso, e por que busca binária e merge sort ganham de busca linear e insertion sort quando n cresce. Animações passo a passo…">
+  <meta property="og:url" content="https://dantaswebdev.github.io/Estrutura-de-Dados/analise/">
+  <meta property="og:image" content="https://dantaswebdev.github.io/Estrutura-de-Dados/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Árvore binária de busca desenhada passo a passo ao lado do código em C">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗂️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Kalam:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Análise de Algoritmos (Unidade I)","description":"Notação Big-O, melhor e pior caso, e por que busca binária e merge sort ganham de busca linear e insertion sort quando n cresce. Animações passo a passo…","url":"https://dantaswebdev.github.io/Estrutura-de-Dados/analise/","inLanguage":"pt-BR","learningResourceType":"Simulação interativa","educationalLevel":"Ensino superior","isAccessibleForFree":true,"teaches":["Busca linear","Busca binária","Insertion sort","Merge sort"],"isPartOf":{"@id":"https://dantaswebdev.github.io/Estrutura-de-Dados/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://dantaswebdev.github.io/Estrutura-de-Dados/"},{"@type":"ListItem","position":2,"name":"Análise de Algoritmos","item":"https://dantaswebdev.github.io/Estrutura-de-Dados/analise/"}]}]}</script>
+</head>
+<body data-page="analise" data-root="../">
+  <header class="top">
+    <a class="brand" href="../"><svg class="logo" viewBox="0 0 40 24" aria-hidden="true"><rect x="1" y="5" width="14" height="14" rx="2"/><rect x="25" y="5" width="14" height="14" rx="2"/><path d="M15 12h8m-3-3 3 3-3 3"/></svg>Estruturas de Dados</a>
+    <nav class="nav" aria-label="Unidades"><a href="../">Início</a><a href="../analise/" class="on" aria-current="page">Análise</a><a href="../listas/">Listas</a><a href="../pilhas-filas/">Pilhas e filas</a><a href="../arvores/">Árvores</a><a href="../grafos/">Grafos</a><a href="../hash/">Hash</a><a href="../referencias/">Referências</a></nav>
+  </header>
+  <main id="main">
+    <nav class="crumbs" aria-label="Você está em"><a href="../">Início</a> <span aria-hidden="true">/</span> Unidade I</nav>
+    <header class="unit-head">
+      <span class="unit-num" aria-hidden="true">I</span>
+      <div><h1>Análise de Algoritmos</h1><p class="lead">Notação Big-O, melhor e pior caso, e por que busca binária e merge sort ganham de busca linear e insertion sort quando n cresce.</p></div>
+    </header>
+    <section class="bench" aria-label="Visualização">
+      <nav class="tabs" aria-label="O que visualizar"><a href="#busca-linear" class="tab on" aria-current="true">Busca linear</a><a href="#busca-binaria" class="tab">Busca binária</a><a href="#insertion-sort" class="tab">Insertion sort</a><a href="#merge-sort" class="tab">Merge sort</a></nav>
+      <p class="mode-intro">Olha posição por posição, da esquerda para a direita. No pior caso (elemento no fim ou ausente) faz n comparações.</p>
+      <div class="mode"><noscript><p>As animações precisam de JavaScript. A teoria e as referências abaixo funcionam sem ele.</p></noscript></div>
+    </section>
+    <div class="below">
+      <div class="read">
+        <h2>Como funciona</h2>
+        <div class="theory">
+      <div><h3>Tipo Abstrato de Dados</h3><p>O <b>TAD</b> define <i>o que</i> a estrutura faz (operações); a representação define <i>como</i>. Por isso cada pasta do repo tem um <code>.h</code> (interface) e um <code>.c</code> (implementação).</p></div>
+      <div><h3>Notação Big-O</h3><p>Conta operações em função de <i>n</i> e descarta constantes e termos menores: <code>3n² + 5n + 2</code> é <b>O(n²)</b>. Interessa o comportamento quando n cresce.</p></div>
+      <div><h3>Melhor, médio e pior caso</h3><p>A mesma busca linear faz 1 comparação se o elemento está no início e n se está no fim. Em prova, o que mais cai é o <b>pior caso</b>.</p></div></div>
+        <h2>O que dá para visualizar</h2>
+        <dl class="modes-list"><dt><a href="#busca-linear">Busca linear</a></dt><dd>Olha posição por posição, da esquerda para a direita. No pior caso (elemento no fim ou ausente) faz n comparações.</dd><dt><a href="#busca-binaria">Busca binária</a></dt><dd>Só funciona em vetor ordenado. Compara com o meio e descarta metade a cada passo: 1.048.576 elementos em no máximo 21 comparações.</dd><dt><a href="#insertion-sort">Insertion sort</a></dt><dd>Como ordenar cartas na mão: pega o próximo elemento (a "chave") e desloca os maiores para a direita até achar o lugar dele.</dd><dt><a href="#merge-sort">Merge sort</a></dt><dd>Divide o vetor ao meio até sobrarem pedaços de 1 elemento e depois intercala os pedaços já ordenados, usando um vetor auxiliar. Sempre O(n log n), mesmo no pior caso.</dd></dl>
+        <h2>Para treinar</h2><ol class="ex"><li>Por que <code>meio = ini + (fim - ini) / 2</code> em vez de <code>(ini + fim) / 2</code>?</li><li>Qual o melhor caso do insertion sort? Rode "Ordenar" num vetor já ordenado e conte as comparações.</li><li>Mostre que n log n é O(n²) mas não é Θ(n²).</li></ol>
+        <h2>Para estudar mais</h2><ul class="refs"><li><span class="ref-who">CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C.</span> <b>Algoritmos: Teoria e Prática</b>. 3. ed. Rio de Janeiro: Elsevier, 2012 (há 4. ed. pela GEN LTC, 2024). <span class="ref-note">Cap. 2 (insertion sort, merge sort e análise) e Cap. 3 (notação assintótica).</span></li><li><span class="ref-who">ZIVIANI, N.</span> <b>Projeto de Algoritmos com Implementações em Pascal e C</b>. 3. ed. São Paulo: Cengage Learning, 2010. <span class="ref-note">Cap. 1, sobre análise de algoritmos e o comportamento assintótico.</span></li><li><span class="ref-who">FEOFILOFF, P.</span> <a href="https://www.ime.usp.br/~pf/algoritmos/" target="_blank" rel="noopener">Projeto de Algoritmos (em C)</a>. IME-USP, site. <span class="ref-note">Páginas sobre análise de algoritmos, busca binária e mergesort.</span></li><li><span class="ref-who">ROWELL, E.</span> <a href="https://www.bigocheatsheet.com/" target="_blank" rel="noopener">Big-O Cheat Sheet</a>. site. <span class="ref-note">Para revisar a tabela de complexidades.</span></li></ul>
+          <p class="note"><a href="../referencias/">Bibliografia completa da disciplina</a></p>
+      </div>
+      <aside class="ref">
+        <section><h2>Complexidade <span class="h-sub">Busca linear</span></h2><div class="scroll"><table class="cx"><thead><tr><th>Operação</th><th>Melhor</th><th>Médio</th><th>Pior</th></tr></thead><tbody><tr><td>busca</td><td><code>O(1)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr></tbody></table></div>
+          <p class="note">Funciona em qualquer vetor, ordenado ou não.</p></section>
+        <section><h2>Crescimento</h2><div class="unit-bigo"></div></section>
+        <section><h2>Código e teoria no repositório</h2><ul class="links"><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/01-analise-de-algoritmos/README.md" target="_blank" rel="noopener">Teoria da unidade (README)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/01-analise-de-algoritmos/busca.c" target="_blank" rel="noopener">busca.c: linear, binária, insertion e merge sort</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/docs/guia-de-complexidade.md" target="_blank" rel="noopener">Guia rápido de complexidade</a></li></ul></section>
+      </aside>
+    </div>
+    <nav class="pager" aria-label="Outras unidades">
+      <span></span>
+      <a class="nx" href="../listas/"><small>Próxima unidade</small>Listas</a>
+    </nav>
+  </main>
+  <footer class="foot">
+    Feito para a disciplina de Estrutura de Dados do Centro de Informática da UFPB.
+    O código de todas as estruturas está <a href="https://github.com/dantaswebdev/Estrutura-de-Dados" target="_blank" rel="noopener">no GitHub</a>.
+  </footer>
+  <script src="../js/core.js"></script>
+  <script src="../js/referencias.js"></script>
+  <script src="../js/u1-analise.js"></script>
+  <script src="../js/u2-listas.js"></script>
+  <script src="../js/u3-pilhas-filas.js"></script>
+  <script src="../js/u4-arvores.js"></script>
+  <script src="../js/u5-grafos.js"></script>
+  <script src="../js/u6-hash.js"></script>
+</body>
+</html>

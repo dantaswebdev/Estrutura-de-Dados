@@ -325,3 +325,23 @@ code, .code pre, .ln, .theory pre, svg.viz text, .op input, .mini, .bigo text { 
   .cx td, .cx th { padding: .4rem .35rem; }
   .ref section, .bench { padding-left: .8rem; padding-right: .8rem; }
 }
+
+/* Trilha, lista de modos e referências */
+.crumbs { font-size: .9rem; color: var(--muted); margin: 1rem 0 -.2rem; }
+.crumbs a { color: var(--muted); }
+.crumbs a:hover { color: var(--pen); }
+.read h2 { margin-top: 2rem; }
+.read h2:first-child { margin-top: 0; }
+.modes-list { margin: 0; max-width: 68ch; }
+.modes-list dt { font-weight: 700; margin-top: .7rem; }
+.modes-list dd { margin: .15rem 0 0; color: var(--muted); }
+.refs { list-style: none; padding: 0; margin: 0; max-width: 72ch; }
+.refs li { padding: .6rem 0 .6rem 1rem; border-left: 2px solid var(--grid-strong); margin-bottom: .45rem; line-height: 1.5; }
+.ref-who { font-size: .86rem; color: var(--muted); letter-spacing: .01em; }
+.ref-note { display: block; color: var(--muted); font-size: .93rem; margin-top: .15rem; }
+.refs-page { display: grid; gap: 2rem; margin-bottom: 1rem; }
+.refs-group h2 { font-size: 1.25rem; margin: 0 0 .3rem; }
+.refs-group .note { margin: 0 0 .9rem; }
+svg.viz .zero rect { fill: transparent; stroke: var(--grid-strong); }
+svg.viz .zero .lbl { fill: var(--muted); font-weight: 400; }
+svg.viz .cyc circle { fill: var(--red-soft); stroke: var(--red); stroke-width: 2.4; }

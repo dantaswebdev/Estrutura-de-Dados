@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pilhas e filas em C: vetor, encadeada e fila circular</title>
+  <meta name="description" content="LIFO e FIFO em vetor e em nós encadeados, fila circular e duas aplicações clássicas de pilha. Animações passo a passo de Pilha (LIFO), Pilha encadeada,…">
+  <link rel="canonical" href="https://dantaswebdev.github.io/Estrutura-de-Dados/pilhas-filas/">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#18221f">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Visualizador de Estruturas de Dados">
+  <meta property="og:title" content="Pilhas e filas em C: vetor, encadeada e fila circular">
+  <meta property="og:description" content="LIFO e FIFO em vetor e em nós encadeados, fila circular e duas aplicações clássicas de pilha. Animações passo a passo de Pilha (LIFO), Pilha encadeada,…">
+  <meta property="og:url" content="https://dantaswebdev.github.io/Estrutura-de-Dados/pilhas-filas/">
+  <meta property="og:image" content="https://dantaswebdev.github.io/Estrutura-de-Dados/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Árvore binária de busca desenhada passo a passo ao lado do código em C">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗂️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Kalam:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Pilhas e Filas (Unidade III)","description":"LIFO e FIFO em vetor e em nós encadeados, fila circular e duas aplicações clássicas de pilha. Animações passo a passo de Pilha (LIFO), Pilha encadeada,…","url":"https://dantaswebdev.github.io/Estrutura-de-Dados/pilhas-filas/","inLanguage":"pt-BR","learningResourceType":"Simulação interativa","educationalLevel":"Ensino superior","isAccessibleForFree":true,"teaches":["Pilha (LIFO)","Pilha encadeada","Fila circular (FIFO)","Fila encadeada","Parênteses balanceados","Notação pós-fixa"],"isPartOf":{"@id":"https://dantaswebdev.github.io/Estrutura-de-Dados/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://dantaswebdev.github.io/Estrutura-de-Dados/"},{"@type":"ListItem","position":2,"name":"Pilhas e Filas","item":"https://dantaswebdev.github.io/Estrutura-de-Dados/pilhas-filas/"}]}]}</script>
+</head>
+<body data-page="pilhas-filas" data-root="../">
+  <header class="top">
+    <a class="brand" href="../"><svg class="logo" viewBox="0 0 40 24" aria-hidden="true"><rect x="1" y="5" width="14" height="14" rx="2"/><rect x="25" y="5" width="14" height="14" rx="2"/><path d="M15 12h8m-3-3 3 3-3 3"/></svg>Estruturas de Dados</a>
+    <nav class="nav" aria-label="Unidades"><a href="../">Início</a><a href="../analise/">Análise</a><a href="../listas/">Listas</a><a href="../pilhas-filas/" class="on" aria-current="page">Pilhas e filas</a><a href="../arvores/">Árvores</a><a href="../grafos/">Grafos</a><a href="../hash/">Hash</a><a href="../referencias/">Referências</a></nav>
+  </header>
+  <main id="main">
+    <nav class="crumbs" aria-label="Você está em"><a href="../">Início</a> <span aria-hidden="true">/</span> Unidade III</nav>
+    <header class="unit-head">
+      <span class="unit-num" aria-hidden="true">III</span>
+      <div><h1>Pilhas e Filas</h1><p class="lead">LIFO e FIFO em vetor e em nós encadeados, fila circular e duas aplicações clássicas de pilha.</p></div>
+    </header>
+    <section class="bench" aria-label="Visualização">
+      <nav class="tabs" aria-label="O que visualizar"><a href="#pilha-lifo" class="tab on" aria-current="true">Pilha (LIFO)</a><a href="#pilha-encadeada" class="tab">Pilha encadeada</a><a href="#fila-circular-fifo" class="tab">Fila circular (FIFO)</a><a href="#fila-encadeada" class="tab">Fila encadeada</a><a href="#parenteses-balanceados" class="tab">Parênteses balanceados</a><a href="#notacao-pos-fixa" class="tab">Notação pós-fixa</a></nav>
+      <p class="mode-intro">Último a entrar, primeiro a sair. Só o topo é acessível. Aqui a versão sequencial, com vetor de tamanho fixo e o índice do topo.</p>
+      <div class="mode"><noscript><p>As animações precisam de JavaScript. A teoria e as referências abaixo funcionam sem ele.</p></noscript></div>
+    </section>
+    <div class="below">
+      <div class="read">
+        <h2>Como funciona</h2>
+        <div class="theory">
+      <div><h3>Pilha: LIFO</h3><p>Só se mexe no topo: <code>push</code>, <code>pop</code>, <code>top</code>. Aparece em desfazer (Ctrl+Z), na pilha de chamadas de função e na avaliação de expressões.</p></div>
+      <div><h3>Fila: FIFO</h3><p>Entra no fim, sai do início. Aparece em fila de impressão, escalonamento de processos e na busca em largura (BFS) em grafos.</p></div>
+      <div><h3>Por que circular?</h3><p>Num vetor "reto", cada remoção deslocaria tudo (O(n)) ou desperdiçaria o começo. Com <code>% MAX</code> os índices dão a volta e tudo fica O(1).</p>
+      <pre>fim    = (inicio + tamanho) % MAX;
+inicio = (inicio + 1) % MAX;</pre></div></div>
+        <h2>O que dá para visualizar</h2>
+        <dl class="modes-list"><dt><a href="#pilha-lifo">Pilha (LIFO)</a></dt><dd>Último a entrar, primeiro a sair. Só o topo é acessível. Aqui a versão sequencial, com vetor de tamanho fixo e o índice do topo.</dd><dt><a href="#pilha-encadeada">Pilha encadeada</a></dt><dd>A mesma pilha, agora sem limite fixo: cada valor é um nó alocado com malloc e o topo é a cabeça da lista. Empilhar e desempilhar só mexem no primeiro nó.</dd><dt><a href="#fila-circular-fifo">Fila circular (FIFO)</a></dt><dd>Primeiro a entrar, primeiro a sair. Com vetor, os índices andam em módulo: quando chegam ao fim voltam para o 0, então nada precisa ser deslocado.</dd><dt><a href="#fila-encadeada">Fila encadeada</a></dt><dd>Dois ponteiros: inicio, de onde se remove, e fim, onde se insere. Guardar o fim é o que deixa a inserção O(1) sem precisar percorrer a lista.</dd><dt><a href="#parenteses-balanceados">Parênteses balanceados</a></dt><dd>Aplicação clássica: abre → empilha; fecha → desempilha e confere se é o par certo. No final a pilha tem que estar vazia.</dd><dt><a href="#notacao-pos-fixa">Notação pós-fixa</a></dt><dd>Em "23*4+" os operadores vêm depois dos operandos, sem parênteses. Número → empilha; operador → desempilha dois, calcula e empilha o resultado.</dd></dl>
+        <h2>Para treinar</h2><ol class="ex"><li>Teste <code>{[(])}</code> no verificador. Por que só contar parênteses não basta?</li><li>Avalie <code>93-</code> e <code>39-</code>. Por que o primeiro desempilhado é o <code>b</code>?</li><li>Como implementar uma fila usando duas pilhas? Qual o custo amortizado?</li></ol>
+        <h2>Para estudar mais</h2><ul class="refs"><li><span class="ref-who">TENENBAUM, A. M.; LANGSAM, Y.; AUGENSTEIN, M. J.</span> <b>Estruturas de Dados Usando C</b>. São Paulo: Makron Books, 1995. <span class="ref-note">Capítulos de pilhas (com notação pós-fixa) e de filas.</span></li><li><span class="ref-who">CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C.</span> <b>Algoritmos: Teoria e Prática</b>. 3. ed. Rio de Janeiro: Elsevier, 2012 (há 4. ed. pela GEN LTC, 2024). <span class="ref-note">Seção 10.1 (pilhas e filas em vetor).</span></li><li><span class="ref-who">CELES, W.; CERQUEIRA, R.; RANGEL, J. L.</span> <b>Introdução a Estruturas de Dados: com técnicas de programação em C</b>. 2. ed. Rio de Janeiro: Elsevier, 2016. <span class="ref-note">Capítulos de pilhas e filas, em vetor e com listas.</span></li><li><span class="ref-who">FEOFILOFF, P.</span> <a href="https://www.ime.usp.br/~pf/algoritmos/" target="_blank" rel="noopener">Projeto de Algoritmos (em C)</a>. IME-USP, site. <span class="ref-note">Páginas sobre pilhas, filas e a aplicação dos parênteses.</span></li><li><span class="ref-who">HALIM, S. et al.</span> <a href="https://visualgo.net/pt" target="_blank" rel="noopener">VisuAlgo</a>. National University of Singapore. <span class="ref-note">Animação de pilha, fila e deque.</span></li></ul>
+          <p class="note"><a href="../referencias/">Bibliografia completa da disciplina</a></p>
+      </div>
+      <aside class="ref">
+        <section><h2>Complexidade <span class="h-sub">Pilha (LIFO)</span></h2><div class="scroll"><table class="cx"><thead><tr><th>Operação</th><th>Melhor</th><th>Médio</th><th>Pior</th></tr></thead><tbody><tr><td>empilhar (push)</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr><tr><td>desempilhar (pop)</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr><tr><td>consultar topo</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr></tbody></table></div>
+          <p class="note">Compare com a pilha encadeada, no próximo modo: lá o topo é a cabeça da lista e não existe pilha cheia.</p></section>
+        <section><h2>Crescimento</h2><div class="unit-bigo"></div></section>
+        <section><h2>Código e teoria no repositório</h2><ul class="links"><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/03-pilhas-e-filas/README.md" target="_blank" rel="noopener">Teoria da unidade (README)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/03-pilhas-e-filas/pilha.c" target="_blank" rel="noopener">pilha.c (com parênteses, pós-fixa e shunting-yard)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/03-pilhas-e-filas/fila.c" target="_blank" rel="noopener">fila.c (fila circular, encadeada e deque)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/exercicios/spoj/onp/onp.c" target="_blank" rel="noopener">SPOJ ONP resolvido</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/material-do-professor/java/pilhas" target="_blank" rel="noopener">Código do professor (Java)</a></li></ul></section>
+      </aside>
+    </div>
+    <nav class="pager" aria-label="Outras unidades">
+      <a href="../listas/"><small>Unidade anterior</small>Listas</a>
+      <a class="nx" href="../arvores/"><small>Próxima unidade</small>Árvores</a>
+    </nav>
+  </main>
+  <footer class="foot">
+    Feito para a disciplina de Estrutura de Dados do Centro de Informática da UFPB.
+    O código de todas as estruturas está <a href="https://github.com/dantaswebdev/Estrutura-de-Dados" target="_blank" rel="noopener">no GitHub</a>.
+  </footer>
+  <script src="../js/core.js"></script>
+  <script src="../js/referencias.js"></script>
+  <script src="../js/u1-analise.js"></script>
+  <script src="../js/u2-listas.js"></script>
+  <script src="../js/u3-pilhas-filas.js"></script>
+  <script src="../js/u4-arvores.js"></script>
+  <script src="../js/u5-grafos.js"></script>
+  <script src="../js/u6-hash.js"></script>
+</body>
+</html>

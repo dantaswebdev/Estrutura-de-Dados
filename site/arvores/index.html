@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Árvores em C: ABB, AVL e heap passo a passo</title>
+  <meta name="description" content="ABB com inserção, busca, remoção e os quatro caminhamentos; AVL com rotações; heap e fila de prioridade. Animações passo a passo de Árvore binária de…">
+  <link rel="canonical" href="https://dantaswebdev.github.io/Estrutura-de-Dados/arvores/">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#18221f">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Visualizador de Estruturas de Dados">
+  <meta property="og:title" content="Árvores em C: ABB, AVL e heap passo a passo">
+  <meta property="og:description" content="ABB com inserção, busca, remoção e os quatro caminhamentos; AVL com rotações; heap e fila de prioridade. Animações passo a passo de Árvore binária de…">
+  <meta property="og:url" content="https://dantaswebdev.github.io/Estrutura-de-Dados/arvores/">
+  <meta property="og:image" content="https://dantaswebdev.github.io/Estrutura-de-Dados/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Árvore binária de busca desenhada passo a passo ao lado do código em C">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗂️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Kalam:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Árvores (Unidade IV)","description":"ABB com inserção, busca, remoção e os quatro caminhamentos; AVL com rotações; heap e fila de prioridade. Animações passo a passo de Árvore binária de…","url":"https://dantaswebdev.github.io/Estrutura-de-Dados/arvores/","inLanguage":"pt-BR","learningResourceType":"Simulação interativa","educationalLevel":"Ensino superior","isAccessibleForFree":true,"teaches":["Árvore binária de busca","AVL (balanceada)","Heap (fila de prioridade)"],"isPartOf":{"@id":"https://dantaswebdev.github.io/Estrutura-de-Dados/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://dantaswebdev.github.io/Estrutura-de-Dados/"},{"@type":"ListItem","position":2,"name":"Árvores","item":"https://dantaswebdev.github.io/Estrutura-de-Dados/arvores/"}]}]}</script>
+</head>
+<body data-page="arvores" data-root="../">
+  <header class="top">
+    <a class="brand" href="../"><svg class="logo" viewBox="0 0 40 24" aria-hidden="true"><rect x="1" y="5" width="14" height="14" rx="2"/><rect x="25" y="5" width="14" height="14" rx="2"/><path d="M15 12h8m-3-3 3 3-3 3"/></svg>Estruturas de Dados</a>
+    <nav class="nav" aria-label="Unidades"><a href="../">Início</a><a href="../analise/">Análise</a><a href="../listas/">Listas</a><a href="../pilhas-filas/">Pilhas e filas</a><a href="../arvores/" class="on" aria-current="page">Árvores</a><a href="../grafos/">Grafos</a><a href="../hash/">Hash</a><a href="../referencias/">Referências</a></nav>
+  </header>
+  <main id="main">
+    <nav class="crumbs" aria-label="Você está em"><a href="../">Início</a> <span aria-hidden="true">/</span> Unidade IV</nav>
+    <header class="unit-head">
+      <span class="unit-num" aria-hidden="true">IV</span>
+      <div><h1>Árvores</h1><p class="lead">ABB com inserção, busca, remoção e os quatro caminhamentos; AVL com rotações; heap e fila de prioridade.</p></div>
+    </header>
+    <section class="bench" aria-label="Visualização">
+      <nav class="tabs" aria-label="O que visualizar"><a href="#arvore-binaria-de-busca" class="tab on" aria-current="true">Árvore binária de busca</a><a href="#avl-balanceada" class="tab">AVL (balanceada)</a><a href="#heap-fila-de-prioridade" class="tab">Heap (fila de prioridade)</a></nav>
+      <p class="mode-intro">Em todo nó: menores à esquerda, maiores à direita. Cada comparação desce um nível, então o custo é a altura h: log n se estiver equilibrada, n se degenerar.</p>
+      <div class="mode"><noscript><p>As animações precisam de JavaScript. A teoria e as referências abaixo funcionam sem ele.</p></noscript></div>
+    </section>
+    <div class="below">
+      <div class="read">
+        <h2>Como funciona</h2>
+        <div class="theory">
+      <div><h3>Nomenclatura</h3><ul><li><b>Raiz</b>: o nó sem pai. <b>Folha</b>: nó sem filhos.</li><li><b>Altura</b>: maior caminho raiz → folha (vazia = −1).</li><li>Árvore binária cheia de altura h tem 2<sup>h+1</sup> − 1 nós, então a altura mínima é ≈ log₂ n.</li></ul></div>
+      <div><h3>Caminhamentos</h3><p>Pré-ordem (raiz, esq, dir), em ordem (esq, raiz, dir), pós-ordem (esq, dir, raiz) e em nível (BFS com fila). Numa ABB, <b>em ordem sai ordenado</b>.</p></div>
+      <div><h3>Remoção em ABB: 3 casos</h3><ul><li><b>Folha</b>: só remove.</li><li><b>1 filho</b>: o filho sobe.</li><li><b>2 filhos</b>: troca pelo sucessor (menor da direita) e remove o sucessor.</li></ul></div></div>
+        <h2>O que dá para visualizar</h2>
+        <dl class="modes-list"><dt><a href="#arvore-binaria-de-busca">Árvore binária de busca</a></dt><dd>Em todo nó: menores à esquerda, maiores à direita. Cada comparação desce um nível, então o custo é a altura h: log n se estiver equilibrada, n se degenerar.</dd><dt><a href="#avl-balanceada">AVL (balanceada)</a></dt><dd>Uma ABB que se mantém equilibrada: em todo nó o fator de balanceamento fb = altura(esq) − altura(dir) fica em −1, 0 ou 1. Quando sai disso, uma rotação conserta. O número abaixo de cada nó é o fb.</dd><dt><a href="#heap-fila-de-prioridade">Heap (fila de prioridade)</a></dt><dd>Árvore binária completa guardada num vetor: filhos de i em 2i+1 e 2i+2, pai em (i−1)/2. No heap de máximo todo pai ≥ filhos, então o maior está sempre em v[0].</dd></dl>
+        <h2>Para treinar</h2><ol class="ex"><li>Remova a raiz 50 da ABB inicial. Quem toma o lugar e por quê?</li><li>Na AVL vazia, insira 30, 10, 20. Qual caso de rotação acontece?</li><li>Em que posição do vetor fica o pai de v[9] num heap? E os filhos de v[3]?</li></ol>
+        <h2>Para estudar mais</h2><ul class="refs"><li><span class="ref-who">CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C.</span> <b>Algoritmos: Teoria e Prática</b>. 3. ed. Rio de Janeiro: Elsevier, 2012 (há 4. ed. pela GEN LTC, 2024). <span class="ref-note">Cap. 6 (heaps e heapsort) e Cap. 12 (árvores binárias de busca).</span></li><li><span class="ref-who">SZWARCFITER, J. L.; MARKENZON, L.</span> <b>Estruturas de Dados e Seus Algoritmos</b>. 2. ed. Rio de Janeiro: LTC, 1994. <span class="ref-note">Capítulos de árvores, árvores binárias de busca e árvores balanceadas (AVL).</span></li><li><span class="ref-who">GOODRICH, M. T.; TAMASSIA, R.</span> <b>Estruturas de Dados e Algoritmos em Java</b>. 4. ed. Porto Alegre: Bookman, 2007. <span class="ref-note">Capítulos de árvores, filas de prioridade e árvores AVL.</span></li><li><span class="ref-who">FEOFILOFF, P.</span> <a href="https://www.ime.usp.br/~pf/algoritmos/" target="_blank" rel="noopener">Projeto de Algoritmos (em C)</a>. IME-USP, site. <span class="ref-note">Páginas sobre árvores binárias, árvores de busca e heapsort.</span></li><li><span class="ref-who">GALLES, D.</span> <a href="https://www.cs.usfca.edu/~galles/visualization/Algorithms.html" target="_blank" rel="noopener">Data Structure Visualizations</a>. University of San Francisco. <span class="ref-note">Animações de AVL e heap para comparar com as daqui.</span></li></ul>
+          <p class="note"><a href="../referencias/">Bibliografia completa da disciplina</a></p>
+      </div>
+      <aside class="ref">
+        <section><h2>Complexidade <span class="h-sub">Árvore binária de busca</span></h2><div class="scroll"><table class="cx"><thead><tr><th>Operação</th><th>Melhor</th><th>Médio</th><th>Pior</th></tr></thead><tbody><tr><td>buscar / inserir / remover</td><td><code>O(1)</code></td><td><code>O(log n)</code></td><td><code>O(n)</code></td></tr><tr><td>caminhamentos</td><td><code>O(n)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr><tr><td>mínimo / máximo</td><td><code>O(1)</code></td><td><code>O(log n)</code></td><td><code>O(n)</code></td></tr></tbody></table></div>
+          <p class="note">O pior caso O(n) acontece ao inserir em ordem (1, 2, 3, …): a árvore vira uma lista. Teste o botão "Degenerar".</p></section>
+        <section><h2>Crescimento</h2><div class="unit-bigo"></div></section>
+        <section><h2>Código e teoria no repositório</h2><ul class="links"><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/04-arvores/README.md" target="_blank" rel="noopener">Teoria da unidade (README)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/04-arvores/abb.c" target="_blank" rel="noopener">abb.c</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/04-arvores/avl.c" target="_blank" rel="noopener">avl.c</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/04-arvores/heap.c" target="_blank" rel="noopener">heap.c (com heapsort)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/material-do-professor/c/arvore-binaria-de-pesquisa" target="_blank" rel="noopener">Código do professor: ABP em C</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/material-do-professor/java/arvbin" target="_blank" rel="noopener">Código do professor: árvore binária em Java</a></li></ul></section>
+      </aside>
+    </div>
+    <nav class="pager" aria-label="Outras unidades">
+      <a href="../pilhas-filas/"><small>Unidade anterior</small>Pilhas e Filas</a>
+      <a class="nx" href="../grafos/"><small>Próxima unidade</small>Grafos</a>
+    </nav>
+  </main>
+  <footer class="foot">
+    Feito para a disciplina de Estrutura de Dados do Centro de Informática da UFPB.
+    O código de todas as estruturas está <a href="https://github.com/dantaswebdev/Estrutura-de-Dados" target="_blank" rel="noopener">no GitHub</a>.
+  </footer>
+  <script src="../js/core.js"></script>
+  <script src="../js/referencias.js"></script>
+  <script src="../js/u1-analise.js"></script>
+  <script src="../js/u2-listas.js"></script>
+  <script src="../js/u3-pilhas-filas.js"></script>
+  <script src="../js/u4-arvores.js"></script>
+  <script src="../js/u5-grafos.js"></script>
+  <script src="../js/u6-hash.js"></script>
+</body>
+</html>

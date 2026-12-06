@@ -403,14 +403,105 @@ const Chain = (() => {
     },
   };
 
+  /* ---------- Circular: problema de Josephus ---------- */
+  const JR = 105, JC = [300, 150];
+  const jpos = (i, n) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [JC[0] + JR * Math.cos(a), JC[1] + JR * Math.sin(a)]; };
+  const josInit = (n) => {
+    const st = { n, nodes: {}, ultimo: n, tam: n };
+    for (let i = 1; i <= n; i++) st.nodes[i] = { v: i, next: i === n ? 1 : i + 1 };
+    return st;
+  };
+  const circ = {
+    name: 'Circular (Josephus)',
+    intro: 'O último nó aponta de volta para o primeiro, então dá para andar em círculo para sempre. Guardando só o ponteiro para o último, início e fim ficam a um passo. Aqui, o clássico de Josephus: n pessoas em roda, a cada k passos uma sai.',
+    file: 'estruturas/02-listas/lista_circular.c',
+    code: {
+      josephus: [
+        'int josephus(int n, int k) {',
+        '    ListaCircular l;',
+        '    lc_cria(&l);',
+        '    for (int i = 1; i <= n; i++) lc_insere_fim(&l, i);',
+        '    NoLC *ant = l.ultimo;',
+        '    while (l.tamanho > 1) {',
+        '        for (int i = 1; i < k; i++) ant = ant->prox;',
+        '        NoLC *morto = ant->prox;',
+        '        ant->prox = morto->prox;',
+        '        if (morto == l.ultimo) l.ultimo = ant;',
+        '        free(morto);',
+        '        l.tamanho--;',
+        '    }',
+        '    int sobrevivente = l.ultimo->valor;',
+        '    lc_destroi(&l);',
+        '    return sobrevivente;',
+        '}'],
+    },
+    curves: ['1', 'n', 'n²'],
+    complexity: [['inserir no início ou no fim (com ponteiro para o último)', 'O(1)', 'O(1)', 'O(1)'], ['Josephus com lista circular', 'O(n·k)', 'O(n·k)', 'O(n·k)']],
+    note: 'Com o ponteiro só para o último nó, o primeiro é ultimo->prox: as duas pontas custam O(1).',
+    init: () => josInit(7),
+    ops: [
+      { label: 'Rodar Josephus', args: [{ ph: 'n pessoas', def: 7 }, { ph: 'k passos', def: 3 }], primary: true, code: 'josephus', run(s, [n, k], r) {
+        if (n < 2 || n > 12 || k < 1 || k > 20) { r.step(-1, 'Use n entre 2 e 12 e k entre 1 e 20.', { result: 'bad' }); return; }
+        Object.assign(s, josInit(n));
+        const mortos = [];
+        let ant = s.ultimo;
+        r.step(4, `${n} pessoas em roda. ant começa no último (${ant}), então o próximo é o 1.`, { ant });
+        while (s.tam > 1) {
+          for (let i = 1; i < k; i++) { ant = s.nodes[ant].next; r.step(6, `Conta ${i + 1}: ant anda para ${ant}.`, { ant, mortos }); }
+          const morto = s.nodes[ant].next;
+          r.step(7, `O próximo depois de ant é o ${morto}: ele sai.`, { ant, morto, mortos });
+          s.nodes[ant].next = s.nodes[morto].next;
+          r.step(8, `${ant} passa a apontar para ${s.nodes[ant].next}, pulando o ${morto}.`, { ant, morto, hot: ['e' + ant], mortos });
+          if (morto === s.ultimo) s.ultimo = ant;
+          delete s.nodes[morto]; s.tam--; mortos.push(morto);
+          r.step(10, `free(${morto}). Restam ${s.tam}.`, { ant, mortos });
+        }
+        r.step(13, `Sobrou o ${s.ultimo}. Ordem de saída: ${mortos.join(', ')}.`, { win: s.ultimo, mortos, result: 'ok' });
+      } },
+    ],
+    render(f) {
+      const s = f.state, hl = f.hl;
+      let edges = '', nodes = '';
+      for (const [id, nd] of Object.entries(s.nodes)) {
+        const [x, y] = jpos(+id - 1, s.n), [tx, ty] = jpos(nd.next - 1, s.n);
+        if (+id !== nd.next) {
+          const [a, b, c, d] = shorten(x, y, tx, ty, 21, 23);
+          edges += S.arrow('e' + id, a, b, c, d, (hl.hot || []).includes('e' + id) ? 'hl' : '');
+        }
+        const cls = hl.win === +id ? 'ok' : hl.morto === +id ? 'bad' : hl.ant === +id ? 'hl' : '';
+        nodes += S.circle('n' + id, x, y, 19, id, cls);
+      }
+      let tags = '';
+      if (hl.ant && s.nodes[hl.ant]) { const [x, y] = jpos(hl.ant - 1, s.n); tags += S.tag('t-ant', JC[0] + (x - JC[0]) * 1.38, JC[1] + (y - JC[1]) * 1.38 + 4, 'ant', 'ptr'); }
+      if (s.nodes[s.ultimo]) { const [x, y] = jpos(s.ultimo - 1, s.n); tags += S.tag('t-ult', JC[0] + (x - JC[0]) * 0.62, JC[1] + (y - JC[1]) * 0.62 + 4, 'último', 'ptr2'); }
+      const side = hl.mortos && hl.mortos.length ? S.text('saida', 470, 40, 'saíram: ' + hl.mortos.join(' '), 'small') : '';
+      return { svg: S.layer('e', edges) + S.layer('n', nodes) + S.layer('t', tags) + side, w: 600, h: 300 };
+    },
+    side: f => `<span class="kv">pessoas na roda: <b>${f.state.tam}</b></span>` + (f.hl.mortos ? `<span class="kv">saíram: <b>${f.hl.mortos.join(', ') || '—'}</b></span>` : ''),
+  };
+
   registerUnit({
     id: 'listas', num: 'II', icon: '🔗', short: 'Listas', title: 'Listas',
-    summary: 'Lista sequencial com vetor e listas encadeadas com alocação dinâmica: simples e dupla.',
+    summary: 'Lista sequencial com vetor e listas encadeadas com alocação dinâmica: simples, dupla e circular.',
     theory: `
       <div><h3>Sequencial × encadeada</h3><p>No vetor os elementos ficam lado a lado: acesso direto, mas tamanho fixo e deslocamentos. Na encadeada cada nó é alocado com <code>malloc</code> e aponta para o próximo: cresce à vontade, mas só se chega a um nó andando a partir da cabeça.</p></div>
       <div><h3>Ponteiros: a ordem importa</h3><p>Ao inserir no meio, primeiro <code>novo->prox = p->prox</code>, depois <code>p->prox = novo</code>. Na ordem inversa o resto da lista se perde (e vaza memória).</p></div>
-      <div><h3>Outras variações</h3><ul><li><b>Dupla</b>: ponteiro para trás também; remoção O(1) dado o nó.</li><li><b>Circular</b>: o último aponta para o primeiro; guardando só <code>ultimo</code> você tem início e fim em O(1). Usada no problema de Josephus.</li></ul></div>`,
-    modes: [seq, lse, lde],
+      <div><h3>Outras variações</h3><ul><li><b>Dupla</b>: ponteiro para trás também; remoção O(1) dado o nó.</li><li><b>Circular</b>: o último aponta para o primeiro; guardando só <code>ultimo</code> você tem início e fim em O(1). Usada no problema de Josephus.</li></ul></div>
+      <div><h3>Listas generalizadas</h3><p>Também estão no programa: listas cujos elementos podem ser <b>átomos</b> ou <b>outras listas</b>, como <code>(a, (b, c), d)</code>. Cada nó tem uma marca dizendo se guarda um valor ou um ponteiro para uma sublista. É a estrutura por trás das listas do Lisp e de árvores genéricas.</p>
+      <pre>typedef struct NoG {
+    int tipo;              /* ATOMO ou SUBLISTA */
+    union { int atomo; struct NoG *sub; } info;
+    struct NoG *prox;
+} NoG;</pre></div>`,
+    modes: [seq, lse, lde, circ],
+    refs: [
+      ['celes', 'Capítulos de listas encadeadas e outras listas (circular, dupla).'],
+      ['tenenbaum', 'Capítulo de listas, com listas circulares e duplamente ligadas.'],
+      ['cormen', 'Seção 10.2 (listas ligadas e sentinelas).'],
+      ['szwarcfiter', 'Capítulo de listas lineares, incluindo listas generalizadas.'],
+      ['feofiloff', 'Página sobre listas encadeadas.'],
+      ['visualgo', 'Animação de lista ligada, simples e dupla.'],
+    ],
     exercises: [
       'Insira na posição 1 da lista sequencial e conte os deslocamentos. Compare com a encadeada.',
       'Na encadeada, troque mentalmente a ordem das linhas 11 e 12 do <code>le_insere</code>. O que acontece com a lista?',
