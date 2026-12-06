@@ -8,11 +8,11 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
 const DIR = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SCRIPTS = ['core.js', 'referencias.js', 'u1-analise.js', 'u2-listas.js', 'u3-pilhas-filas.js', 'u4-arvores.js', 'u5-grafos.js', 'u6-hash.js'];
+const SCRIPTS = ['core.js', 'referencias.js', 'questoes.js', 'u1-analise.js', 'u2-listas.js', 'u3-pilhas-filas.js', 'u4-arvores.js', 'u5-grafos.js', 'u6-hash.js'];
 
 const ctx = vm.createContext({ console, structuredClone });
 for (const f of SCRIPTS) vm.runInContext(readFileSync(join(DIR, 'js', f), 'utf8'), ctx, { filename: f });
-const { UNITS, REFS, SITE, homeHTML, unitHTML, refsPageHTML, navHTML, slug } = vm.runInContext('({ UNITS, REFS, SITE, homeHTML, unitHTML, refsPageHTML, navHTML, slug })', ctx);
+const { UNITS, REFS, QUESTOES, SITE, homeHTML, unitHTML, refsPageHTML, quizPageHTML, navHTML, slug } = vm.runInContext('({ UNITS, REFS, QUESTOES, SITE, homeHTML, unitHTML, refsPageHTML, quizPageHTML, navHTML, slug })', ctx);
 
 const NAME = 'Visualizador de Estruturas de Dados';
 // títulos curtos (até ~60 caracteres) com os termos que as pessoas buscam
@@ -113,6 +113,19 @@ for (const u of UNITS) {
     ] },
   }));
 }
+
+const nQ = Object.values(QUESTOES).reduce((a, l) => a + l.length, 0);
+write('questionarios/', page({
+  path: 'questionarios/', root: '../', id: 'questionarios',
+  title: 'Questões de Estrutura de Dados com gabarito comentado',
+  desc: `${nQ} questões de Estrutura de Dados (Big-O, listas, pilhas, filas, árvores, grafos e hash): múltipla escolha e certo ou errado, com pontuação e explicação.`,
+  body: quizPageHTML('../', ''),
+  ld: { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Quiz', name: 'Questionários de Estrutura de Dados', url: `${SITE}questionarios/`, inLanguage: 'pt-BR', educationalLevel: 'Ensino superior',
+      isAccessibleForFree: true, about: UNITS.map(u => ({ '@type': 'Thing', name: u.title })), isPartOf: { '@id': SITE + '#site' } },
+    crumbs(['Início', SITE], ['Questionários', `${SITE}questionarios/`]),
+  ] },
+}));
 
 write('referencias/', page({
   path: 'referencias/', root: '../', id: 'referencias',

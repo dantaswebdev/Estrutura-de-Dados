@@ -29,7 +29,7 @@
 <body data-page="arvores" data-root="../">
   <header class="top">
     <a class="brand" href="../"><svg class="logo" viewBox="0 0 40 24" aria-hidden="true"><rect x="1" y="5" width="14" height="14" rx="2"/><rect x="25" y="5" width="14" height="14" rx="2"/><path d="M15 12h8m-3-3 3 3-3 3"/></svg>Estruturas de Dados</a>
-    <nav class="nav" aria-label="Unidades"><a href="../">Início</a><a href="../analise/">Análise</a><a href="../listas/">Listas</a><a href="../pilhas-filas/">Pilhas e filas</a><a href="../arvores/" class="on" aria-current="page">Árvores</a><a href="../grafos/">Grafos</a><a href="../hash/">Hash</a><a href="../referencias/">Referências</a></nav>
+    <nav class="nav" aria-label="Unidades"><a href="../">Início</a><a href="../analise/">Análise</a><a href="../listas/">Listas</a><a href="../pilhas-filas/">Pilhas e filas</a><a href="../arvores/" class="on" aria-current="page">Árvores</a><a href="../grafos/">Grafos</a><a href="../hash/">Hash</a><a href="../questionarios/">Questionários</a><a href="../referencias/">Referências</a></nav>
   </header>
   <main id="main">
     <nav class="crumbs" aria-label="Você está em"><a href="../">Início</a> <span aria-hidden="true">/</span> Unidade IV</nav>
@@ -52,6 +52,8 @@
         <h2>O que dá para visualizar</h2>
         <dl class="modes-list"><dt><a href="#arvore-binaria-de-busca">Árvore binária de busca</a></dt><dd>Em todo nó: menores à esquerda, maiores à direita. Cada comparação desce um nível, então o custo é a altura h: log n se estiver equilibrada, n se degenerar.</dd><dt><a href="#avl-balanceada">AVL (balanceada)</a></dt><dd>Uma ABB que se mantém equilibrada: em todo nó o fator de balanceamento fb = altura(esq) − altura(dir) fica em −1, 0 ou 1. Quando sai disso, uma rotação conserta. O número abaixo de cada nó é o fb.</dd><dt><a href="#heap-fila-de-prioridade">Heap (fila de prioridade)</a></dt><dd>Árvore binária completa guardada num vetor: filhos de i em 2i+1 e 2i+2, pai em (i−1)/2. No heap de máximo todo pai ≥ filhos, então o maior está sempre em v[0].</dd></dl>
         <h2>Para treinar</h2><ol class="ex"><li>Remova a raiz 50 da ABB inicial. Quem toma o lugar e por quê?</li><li>Na AVL vazia, insira 30, 10, 20. Qual caso de rotação acontece?</li><li>Em que posição do vetor fica o pai de v[9] num heap? E os filhos de v[3]?</li></ol>
+        <h2>Teste seus conhecimentos</h2><p class="quiz-cta">8 questões de única escolha, múltipla escolha e certo ou errado, com pontuação e explicação de cada resposta.</p>
+          <p><a class="btn primary as-link" href="../questionarios/#arvores">Fazer o questionário de Árvores</a></p>
         <h2>Para estudar mais</h2><ul class="refs"><li><span class="ref-who">CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C.</span> <b>Algoritmos: Teoria e Prática</b>. 3. ed. Rio de Janeiro: Elsevier, 2012 (há 4. ed. pela GEN LTC, 2024). <span class="ref-note">Cap. 6 (heaps e heapsort) e Cap. 12 (árvores binárias de busca).</span></li><li><span class="ref-who">SZWARCFITER, J. L.; MARKENZON, L.</span> <b>Estruturas de Dados e Seus Algoritmos</b>. 2. ed. Rio de Janeiro: LTC, 1994. <span class="ref-note">Capítulos de árvores, árvores binárias de busca e árvores balanceadas (AVL).</span></li><li><span class="ref-who">GOODRICH, M. T.; TAMASSIA, R.</span> <b>Estruturas de Dados e Algoritmos em Java</b>. 4. ed. Porto Alegre: Bookman, 2007. <span class="ref-note">Capítulos de árvores, filas de prioridade e árvores AVL.</span></li><li><span class="ref-who">FEOFILOFF, P.</span> <a href="https://www.ime.usp.br/~pf/algoritmos/" target="_blank" rel="noopener">Projeto de Algoritmos (em C)</a>. IME-USP, site. <span class="ref-note">Páginas sobre árvores binárias, árvores de busca e heapsort.</span></li><li><span class="ref-who">GALLES, D.</span> <a href="https://www.cs.usfca.edu/~galles/visualization/Algorithms.html" target="_blank" rel="noopener">Data Structure Visualizations</a>. University of San Francisco. <span class="ref-note">Animações de AVL e heap para comparar com as daqui.</span></li></ul>
           <p class="note"><a href="../referencias/">Bibliografia completa da disciplina</a></p>
       </div>
@@ -73,6 +75,7 @@
   </footer>
   <script src="../js/core.js"></script>
   <script src="../js/referencias.js"></script>
+  <script src="../js/questoes.js"></script>
   <script src="../js/u1-analise.js"></script>
   <script src="../js/u2-listas.js"></script>
   <script src="../js/u3-pilhas-filas.js"></script>

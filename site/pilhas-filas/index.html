@@ -29,7 +29,7 @@
 <body data-page="pilhas-filas" data-root="../">
   <header class="top">
     <a class="brand" href="../"><svg class="logo" viewBox="0 0 40 24" aria-hidden="true"><rect x="1" y="5" width="14" height="14" rx="2"/><rect x="25" y="5" width="14" height="14" rx="2"/><path d="M15 12h8m-3-3 3 3-3 3"/></svg>Estruturas de Dados</a>
-    <nav class="nav" aria-label="Unidades"><a href="../">Início</a><a href="../analise/">Análise</a><a href="../listas/">Listas</a><a href="../pilhas-filas/" class="on" aria-current="page">Pilhas e filas</a><a href="../arvores/">Árvores</a><a href="../grafos/">Grafos</a><a href="../hash/">Hash</a><a href="../referencias/">Referências</a></nav>
+    <nav class="nav" aria-label="Unidades"><a href="../">Início</a><a href="../analise/">Análise</a><a href="../listas/">Listas</a><a href="../pilhas-filas/" class="on" aria-current="page">Pilhas e filas</a><a href="../arvores/">Árvores</a><a href="../grafos/">Grafos</a><a href="../hash/">Hash</a><a href="../questionarios/">Questionários</a><a href="../referencias/">Referências</a></nav>
   </header>
   <main id="main">
     <nav class="crumbs" aria-label="Você está em"><a href="../">Início</a> <span aria-hidden="true">/</span> Unidade III</nav>
@@ -54,6 +54,8 @@ inicio = (inicio + 1) % MAX;</pre></div></div>
         <h2>O que dá para visualizar</h2>
         <dl class="modes-list"><dt><a href="#pilha-lifo">Pilha (LIFO)</a></dt><dd>Último a entrar, primeiro a sair. Só o topo é acessível. Aqui a versão sequencial, com vetor de tamanho fixo e o índice do topo.</dd><dt><a href="#pilha-encadeada">Pilha encadeada</a></dt><dd>A mesma pilha, agora sem limite fixo: cada valor é um nó alocado com malloc e o topo é a cabeça da lista. Empilhar e desempilhar só mexem no primeiro nó.</dd><dt><a href="#fila-circular-fifo">Fila circular (FIFO)</a></dt><dd>Primeiro a entrar, primeiro a sair. Com vetor, os índices andam em módulo: quando chegam ao fim voltam para o 0, então nada precisa ser deslocado.</dd><dt><a href="#fila-encadeada">Fila encadeada</a></dt><dd>Dois ponteiros: inicio, de onde se remove, e fim, onde se insere. Guardar o fim é o que deixa a inserção O(1) sem precisar percorrer a lista.</dd><dt><a href="#parenteses-balanceados">Parênteses balanceados</a></dt><dd>Aplicação clássica: abre → empilha; fecha → desempilha e confere se é o par certo. No final a pilha tem que estar vazia.</dd><dt><a href="#notacao-pos-fixa">Notação pós-fixa</a></dt><dd>Em "23*4+" os operadores vêm depois dos operandos, sem parênteses. Número → empilha; operador → desempilha dois, calcula e empilha o resultado.</dd></dl>
         <h2>Para treinar</h2><ol class="ex"><li>Teste <code>{[(])}</code> no verificador. Por que só contar parênteses não basta?</li><li>Avalie <code>93-</code> e <code>39-</code>. Por que o primeiro desempilhado é o <code>b</code>?</li><li>Como implementar uma fila usando duas pilhas? Qual o custo amortizado?</li></ol>
+        <h2>Teste seus conhecimentos</h2><p class="quiz-cta">8 questões de única escolha, múltipla escolha e certo ou errado, com pontuação e explicação de cada resposta.</p>
+          <p><a class="btn primary as-link" href="../questionarios/#pilhas-filas">Fazer o questionário de Pilhas e Filas</a></p>
         <h2>Para estudar mais</h2><ul class="refs"><li><span class="ref-who">TENENBAUM, A. M.; LANGSAM, Y.; AUGENSTEIN, M. J.</span> <b>Estruturas de Dados Usando C</b>. São Paulo: Makron Books, 1995. <span class="ref-note">Capítulos de pilhas (com notação pós-fixa) e de filas.</span></li><li><span class="ref-who">CORMEN, T. H.; LEISERSON, C. E.; RIVEST, R. L.; STEIN, C.</span> <b>Algoritmos: Teoria e Prática</b>. 3. ed. Rio de Janeiro: Elsevier, 2012 (há 4. ed. pela GEN LTC, 2024). <span class="ref-note">Seção 10.1 (pilhas e filas em vetor).</span></li><li><span class="ref-who">CELES, W.; CERQUEIRA, R.; RANGEL, J. L.</span> <b>Introdução a Estruturas de Dados: com técnicas de programação em C</b>. 2. ed. Rio de Janeiro: Elsevier, 2016. <span class="ref-note">Capítulos de pilhas e filas, em vetor e com listas.</span></li><li><span class="ref-who">FEOFILOFF, P.</span> <a href="https://www.ime.usp.br/~pf/algoritmos/" target="_blank" rel="noopener">Projeto de Algoritmos (em C)</a>. IME-USP, site. <span class="ref-note">Páginas sobre pilhas, filas e a aplicação dos parênteses.</span></li><li><span class="ref-who">HALIM, S. et al.</span> <a href="https://visualgo.net/pt" target="_blank" rel="noopener">VisuAlgo</a>. National University of Singapore. <span class="ref-note">Animação de pilha, fila e deque.</span></li></ul>
           <p class="note"><a href="../referencias/">Bibliografia completa da disciplina</a></p>
       </div>
@@ -75,6 +77,7 @@ inicio = (inicio + 1) % MAX;</pre></div></div>
   </footer>
   <script src="../js/core.js"></script>
   <script src="../js/referencias.js"></script>
+  <script src="../js/questoes.js"></script>
   <script src="../js/u1-analise.js"></script>
   <script src="../js/u2-listas.js"></script>
   <script src="../js/u3-pilhas-filas.js"></script>

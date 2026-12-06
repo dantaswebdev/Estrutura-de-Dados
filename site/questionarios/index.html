@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Questões de Estrutura de Dados com gabarito comentado</title>
+  <meta name="description" content="48 questões de Estrutura de Dados (Big-O, listas, pilhas, filas, árvores, grafos e hash): múltipla escolha e certo ou errado, com pontuação e explicação.">
+  <link rel="canonical" href="https://estruturas.matheusdantas.com/questionarios/">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#18221f">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Visualizador de Estruturas de Dados">
+  <meta property="og:title" content="Questões de Estrutura de Dados com gabarito comentado">
+  <meta property="og:description" content="48 questões de Estrutura de Dados (Big-O, listas, pilhas, filas, árvores, grafos e hash): múltipla escolha e certo ou errado, com pontuação e explicação.">
+  <meta property="og:url" content="https://estruturas.matheusdantas.com/questionarios/">
+  <meta property="og:image" content="https://estruturas.matheusdantas.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Árvore binária de busca desenhada passo a passo ao lado do código em C">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗂️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Kalam:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Quiz","name":"Questionários de Estrutura de Dados","url":"https://estruturas.matheusdantas.com/questionarios/","inLanguage":"pt-BR","educationalLevel":"Ensino superior","isAccessibleForFree":true,"about":[{"@type":"Thing","name":"Análise de Algoritmos"},{"@type":"Thing","name":"Listas"},{"@type":"Thing","name":"Pilhas e Filas"},{"@type":"Thing","name":"Árvores"},{"@type":"Thing","name":"Grafos"},{"@type":"Thing","name":"Tabelas Hash"}],"isPartOf":{"@id":"https://estruturas.matheusdantas.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://estruturas.matheusdantas.com/"},{"@type":"ListItem","position":2,"name":"Questionários","item":"https://estruturas.matheusdantas.com/questionarios/"}]}]}</script>
+</head>
+<body data-page="questionarios" data-root="../">
+  <header class="top">
+    <a class="brand" href="../"><svg class="logo" viewBox="0 0 40 24" aria-hidden="true"><rect x="1" y="5" width="14" height="14" rx="2"/><rect x="25" y="5" width="14" height="14" rx="2"/><path d="M15 12h8m-3-3 3 3-3 3"/></svg>Estruturas de Dados</a>
+    <nav class="nav" aria-label="Unidades"><a href="../">Início</a><a href="../analise/">Análise</a><a href="../listas/">Listas</a><a href="../pilhas-filas/">Pilhas e filas</a><a href="../arvores/">Árvores</a><a href="../grafos/">Grafos</a><a href="../hash/">Hash</a><a href="../questionarios/" class="on" aria-current="page">Questionários</a><a href="../referencias/">Referências</a></nav>
+  </header>
+  <main id="main">
+    <nav class="crumbs" aria-label="Você está em"><a href="../">Início</a> <span aria-hidden="true">/</span> Questionários</nav>
+    <header class="unit-head"><div><h1>Questionários</h1>
+      <p class="lead">Questões de única escolha, múltipla escolha e certo ou errado sobre cada unidade. Responda, corrija e veja a pontuação e a explicação de cada resposta.</p></div></header>
+    <section class="bench quiz-bench" aria-label="Questionário">
+      <nav class="tabs" aria-label="Escolha o questionário">
+        <a href="#simulado" class="tab on" aria-current="true">Simulado geral</a><a href="#analise" class="tab">Análise de Algoritmos</a><a href="#listas" class="tab">Listas</a><a href="#pilhas-filas" class="tab">Pilhas e Filas</a><a href="#arvores" class="tab">Árvores</a><a href="#grafos" class="tab">Grafos</a><a href="#hash" class="tab">Tabelas Hash</a>
+      </nav>
+      <p class="mode-intro">12 questões sorteadas, duas de cada unidade. Cada vez que você refaz, o sorteio muda.</p>
+      <div class="quiz-wrap"><form class="quiz" data-set="simulado" novalidate>
+    <ol class="qs">
+      <li class="q" data-i="0"><fieldset>
+        <legend><span class="q-kind">Uma resposta · Análise de Algoritmos</span><span class="q-text">Num vetor ordenado com 1024 elementos, quantos elementos a busca binária examina no pior caso?</span></legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="simulado-0" value="0"><span>10</span></label>
+          <label class="opt"><input type="radio" name="simulado-0" value="1"><span>11</span></label>
+          <label class="opt"><input type="radio" name="simulado-0" value="2"><span>512</span></label>
+          <label class="opt"><input type="radio" name="simulado-0" value="3"><span>1024</span></label>
+        </div>
+        <div class="q-fb" hidden></div>
+      </fieldset></li>
+      <li class="q" data-i="1"><fieldset>
+        <legend><span class="q-kind">Certo ou errado · Análise de Algoritmos</span><span class="q-text">Se f(n) = 3n² + 100n, então f(n) é O(n³).</span></legend>
+        <div class="opts vf">
+          <label class="opt"><input type="radio" name="simulado-1" value="0"><span>Certo</span></label>
+          <label class="opt"><input type="radio" name="simulado-1" value="1"><span>Errado</span></label>
+        </div>
+        <div class="q-fb" hidden></div>
+      </fieldset></li>
+      <li class="q" data-i="2"><fieldset>
+        <legend><span class="q-kind">Uma resposta · Listas</span><span class="q-text">Qual o custo de inserir no <b>início</b> de uma lista simplesmente encadeada?</span></legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="simulado-2" value="0"><span>O(1)</span></label>
+          <label class="opt"><input type="radio" name="simulado-2" value="1"><span>O(log n)</span></label>
+          <label class="opt"><input type="radio" name="simulado-2" value="2"><span>O(n)</span></label>
+          <label class="opt"><input type="radio" name="simulado-2" value="3"><span>O(n²)</span></label>
+        </div>
+        <div class="q-fb" hidden></div>
+      </fieldset></li>
+      <li class="q" data-i="3"><fieldset>
+        <legend><span class="q-kind">Uma resposta · Listas</span><span class="q-text">Numa lista simplesmente encadeada com ponteiros para início e fim, qual o custo de remover o <b>último</b> nó?</span></legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="simulado-3" value="0"><span>O(1), porque temos o ponteiro fim</span></label>
+          <label class="opt"><input type="radio" name="simulado-3" value="1"><span>O(n), porque é preciso achar o penúltimo</span></label>
+          <label class="opt"><input type="radio" name="simulado-3" value="2"><span>O(log n)</span></label>
+          <label class="opt"><input type="radio" name="simulado-3" value="3"><span>Depende do valor guardado</span></label>
+        </div>
+        <div class="q-fb" hidden></div>
+      </fieldset></li>
+      <li class="q" data-i="4"><fieldset>
+        <legend><span class="q-kind">Uma resposta · Pilhas e Filas</span><span class="q-text">Numa pilha vazia: empilha 1, empilha 2, empilha 3, desempilha, empilha 4, desempilha, desempilha. Qual valor sai no último desempilhar?</span></legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="simulado-4" value="0"><span>1</span></label>
+          <label class="opt"><input type="radio" name="simulado-4" value="1"><span>2</span></label>
+          <label class="opt"><input type="radio" name="simulado-4" value="2"><span>3</span></label>
+          <label class="opt"><input type="radio" name="simulado-4" value="3"><span>4</span></label>
+        </div>
+        <div class="q-fb" hidden></div>
+      </fieldset></li>
+      <li class="q" data-i="5"><fieldset>
+        <legend><span class="q-kind">Certo ou errado · Pilhas e Filas</span><span class="q-text">Numa fila, o primeiro elemento a entrar é o primeiro a sair.</span></legend>
+        <div class="opts vf">
+          <label class="opt"><input type="radio" name="simulado-5" value="0"><span>Certo</span></label>
+          <label class="opt"><input type="radio" name="simulado-5" value="1"><span>Errado</span></label>
+        </div>
+        <div class="q-fb" hidden></div>
+      </fieldset></li>
+      <li class="q" data-i="6"><fieldset>
+        <legend><span class="q-kind">Uma resposta · Árvores</span><span class="q-text">Que sequência o percurso <b>em ordem</b> de uma árvore binária de busca produz?</span></legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="simulado-6" value="0"><span>Os valores em ordem crescente</span></label>
+          <label class="opt"><input type="radio" name="simulado-6" value="1"><span>Os valores nível por nível</span></label>
+          <label class="opt"><input type="radio" name="simulado-6" value="2"><span>A raiz primeiro e depois as folhas</span></label>
+          <label class="opt"><input type="radio" name="simulado-6" value="3"><span>Os valores na ordem em que foram inseridos</span></label>
+        </div>
+        <div class="q-fb" hidden></div>
+      </fieldset></li>
+      <li class="q" data-i="7"><fieldset>
+        <legend><span class="q-kind">Uma resposta · Árvores</span><span class="q-text">Inserindo 10, 20, 30 e 40, nessa ordem, numa ABB vazia, que forma a árvore toma?</span></legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="simulado-7" value="0"><span>Uma árvore balanceada com o 20 na raiz</span></label>
+          <label class="opt"><input type="radio" name="simulado-7" value="1"><span>Uma "lista" em que cada nó só tem filho à direita</span></label>
+          <label class="opt"><input type="radio" name="simulado-7" value="2"><span>Uma "lista" em que cada nó só tem filho à esquerda</span></label>
+          <label class="opt"><input type="radio" name="simulado-7" value="3"><span>Uma árvore completa</span></label>
+        </div>
+        <div class="q-fb" hidden></div>
+      </fieldset></li>
+      <li class="q" data-i="8"><fieldset>
+        <legend><span class="q-kind">Uma resposta · Grafos</span><span class="q-text">Que estrutura auxiliar a busca em largura (BFS) usa?</span></legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="simulado-8" value="0"><span>Pilha</span></label>
+          <label class="opt"><input type="radio" name="simulado-8" value="1"><span>Fila</span></label>
+          <label class="opt"><input type="radio" name="simulado-8" value="2"><span>Heap</span></label>
+          <label class="opt"><input type="radio" name="simulado-8" value="3"><span>Tabela hash</span></label>
+        </div>
+        <div class="q-fb" hidden></div>
+      </fieldset></li>
+      <li class="q" data-i="9"><fieldset>
+        <legend><span class="q-kind">Certo ou errado · Grafos</span><span class="q-text">O algoritmo de Dijkstra funciona corretamente com arestas de peso negativo.</span></legend>
+        <div class="opts vf">
+          <label class="opt"><input type="radio" name="simulado-9" value="0"><span>Certo</span></label>
+          <label class="opt"><input type="radio" name="simulado-9" value="1"><span>Errado</span></label>
+        </div>
+        <div class="q-fb" hidden></div>
+      </fieldset></li>
+      <li class="q" data-i="10"><fieldset>
+        <legend><span class="q-kind">Uma resposta · Tabelas Hash</span><span class="q-text">Como se calcula o fator de carga α de uma tabela hash com n chaves e m posições?</span></legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="simulado-10" value="0"><span>α = m / n</span></label>
+          <label class="opt"><input type="radio" name="simulado-10" value="1"><span>α = n / m</span></label>
+          <label class="opt"><input type="radio" name="simulado-10" value="2"><span>α = n × m</span></label>
+          <label class="opt"><input type="radio" name="simulado-10" value="3"><span>α = n − m</span></label>
+        </div>
+        <div class="q-fb" hidden></div>
+      </fieldset></li>
+      <li class="q" data-i="11"><fieldset>
+        <legend><span class="q-kind">Certo ou errado · Tabelas Hash</span><span class="q-text">No endereçamento aberto, se a remoção marcar a posição como LIVRE, buscas posteriores podem falhar.</span></legend>
+        <div class="opts vf">
+          <label class="opt"><input type="radio" name="simulado-11" value="0"><span>Certo</span></label>
+          <label class="opt"><input type="radio" name="simulado-11" value="1"><span>Errado</span></label>
+        </div>
+        <div class="q-fb" hidden></div>
+      </fieldset></li>
+    </ol>
+    <div class="quiz-bar"><button type="submit" class="btn primary">Corrigir</button><span class="quiz-count">0 de 12 respondidas</span></div>
+    <section class="quiz-result" hidden aria-live="polite"></section>
+  </form></div>
+    </section>
+  </main>
+  <footer class="foot">
+    Feito para a disciplina de Estrutura de Dados do Centro de Informática da UFPB.
+    O código de todas as estruturas está <a href="https://github.com/dantaswebdev/Estrutura-de-Dados" target="_blank" rel="noopener">no GitHub</a>.
+  </footer>
+  <script src="../js/core.js"></script>
+  <script src="../js/referencias.js"></script>
+  <script src="../js/questoes.js"></script>
+  <script src="../js/u1-analise.js"></script>
+  <script src="../js/u2-listas.js"></script>
+  <script src="../js/u3-pilhas-filas.js"></script>
+  <script src="../js/u4-arvores.js"></script>
+  <script src="../js/u5-grafos.js"></script>
+  <script src="../js/u6-hash.js"></script>
+</body>
+</html>
