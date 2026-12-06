@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://estruturas.matheusdantas.com/sitemap.xml

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://dantaswebdev.github.io/Estrutura-de-Dados/</loc></url>
-  <url><loc>https://dantaswebdev.github.io/Estrutura-de-Dados/analise/</loc></url>
-  <url><loc>https://dantaswebdev.github.io/Estrutura-de-Dados/listas/</loc></url>
-  <url><loc>https://dantaswebdev.github.io/Estrutura-de-Dados/pilhas-filas/</loc></url>
-  <url><loc>https://dantaswebdev.github.io/Estrutura-de-Dados/arvores/</loc></url>
-  <url><loc>https://dantaswebdev.github.io/Estrutura-de-Dados/grafos/</loc></url>
-  <url><loc>https://dantaswebdev.github.io/Estrutura-de-Dados/hash/</loc></url>
-  <url><loc>https://dantaswebdev.github.io/Estrutura-de-Dados/referencias/</loc></url>
+  <url><loc>https://estruturas.matheusdantas.com/</loc></url>
+  <url><loc>https://estruturas.matheusdantas.com/analise/</loc></url>
+  <url><loc>https://estruturas.matheusdantas.com/listas/</loc></url>
+  <url><loc>https://estruturas.matheusdantas.com/pilhas-filas/</loc></url>
+  <url><loc>https://estruturas.matheusdantas.com/arvores/</loc></url>
+  <url><loc>https://estruturas.matheusdantas.com/grafos/</loc></url>
+  <url><loc>https://estruturas.matheusdantas.com/hash/</loc></url>
+  <url><loc>https://estruturas.matheusdantas.com/referencias/</loc></url>
 </urlset>

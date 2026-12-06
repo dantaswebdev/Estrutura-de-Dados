@@ -1,4 +1,4 @@
-// Gera as páginas estáticas do site (uma por unidade) e o sitemap.
+// Gera as páginas estáticas do site (uma por unidade), o sitemap e o robots.txt.
 // Uso: node site/tools/gerar.mjs   (sem dependências; rode de novo ao mudar o conteúdo)
 // O texto de cada página sai das mesmas funções que o navegador usa (js/core.js),
 // então o HTML que o Google lê é o mesmo que a pessoa vê.
@@ -128,9 +128,9 @@ write('referencias/', page({
 
 // 404 com caminhos absolutos: o GitHub Pages serve este arquivo em qualquer URL que não exista
 writeFileSync(join(DIR, '404.html'), page({
-  path: '404.html', root: '/Estrutura-de-Dados/', id: '404',
+  path: '404.html', root: '/', id: '404',
   title: 'Página não encontrada | Estruturas de Dados', desc: 'Esta página não existe.',
-  body: `<section class="panel"><h1>Página não encontrada</h1><p>Esse endereço não existe. Escolha uma unidade no menu ou <a href="/Estrutura-de-Dados/">volte ao início</a>.</p></section>`,
+  body: `<section class="panel"><h1>Página não encontrada</h1><p>Esse endereço não existe. Escolha uma unidade no menu ou <a href="/">volte ao início</a>.</p></section>`,
   ld: { '@context': 'https://schema.org', ...website },
 }).replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n  <meta name="viewport"').replace(/\n  <link rel="canonical"[^\n]*/, ''));
 
@@ -140,6 +140,6 @@ writeFileSync(join(DIR, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 ${out.map(p => `  <url><loc>${SITE}${p}</loc>${today ? `<lastmod>${today}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
 `);
-// Sem robots.txt: num site de projeto (usuario.github.io/Repo/) o Google só lê o robots.txt da raiz do domínio.
-// O sitemap é enviado no Google Search Console.
-console.log(`gerou ${out.length} páginas, 404.html e sitemap.xml`);
+// Com domínio próprio o site fica na raiz, então o robots.txt vale e aponta o sitemap.
+writeFileSync(join(DIR, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
+console.log(`gerou ${out.length} páginas, 404.html, sitemap.xml e robots.txt`);

@@ -45,7 +45,7 @@ flowchart LR
 
 ## 🎬 Visualizador online
 
-**[dantaswebdev.github.io/Estrutura-de-Dados](https://dantaswebdev.github.io/Estrutura-de-Dados/)**: cada unidade com teoria resumida, animações passo a passo que você controla (▶, ◀, setas do teclado), o código C com a linha em execução destacada e um gráfico de Big-O.
+**[estruturas.matheusdantas.com](https://estruturas.matheusdantas.com/)**: cada unidade com teoria resumida, animações passo a passo que você controla (▶, ◀, setas do teclado), o código C com a linha em execução destacada e um gráfico de Big-O.
 
 | Unidade | Animações |
 |---|---|
@@ -168,7 +168,7 @@ Veja em [`exercicios/`](exercicios) as correções aplicadas em 2026 e uma lista
 <details>
 <summary><b>Leituras extras e material gratuito</b></summary>
 
-Não estão no programa, mas ajudam. A [página de referências do visualizador](https://dantaswebdev.github.io/Estrutura-de-Dados/referencias/) indica o capítulo certo de cada livro por unidade.
+Não estão no programa, mas ajudam. A [página de referências do visualizador](https://estruturas.matheusdantas.com/referencias/) indica o capítulo certo de cada livro por unidade.
 
 - ZIVIANI, N. *Projeto de Algoritmos: com implementações em Pascal e C*. 3. ed. Cengage Learning, 2010.
 - FEOFILOFF, P. *Algoritmos em Linguagem C*. Elsevier, 2009.

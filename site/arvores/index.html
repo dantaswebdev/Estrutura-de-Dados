@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Árvores em C: ABB, AVL e heap passo a passo</title>
   <meta name="description" content="ABB com inserção, busca, remoção e os quatro caminhamentos; AVL com rotações; heap e fila de prioridade. Animações passo a passo de Árvore binária de…">
-  <link rel="canonical" href="https://dantaswebdev.github.io/Estrutura-de-Dados/arvores/">
+  <link rel="canonical" href="https://estruturas.matheusdantas.com/arvores/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#18221f">
   <meta property="og:type" content="website">
@@ -13,8 +13,8 @@
   <meta property="og:site_name" content="Visualizador de Estruturas de Dados">
   <meta property="og:title" content="Árvores em C: ABB, AVL e heap passo a passo">
   <meta property="og:description" content="ABB com inserção, busca, remoção e os quatro caminhamentos; AVL com rotações; heap e fila de prioridade. Animações passo a passo de Árvore binária de…">
-  <meta property="og:url" content="https://dantaswebdev.github.io/Estrutura-de-Dados/arvores/">
-  <meta property="og:image" content="https://dantaswebdev.github.io/Estrutura-de-Dados/og.png">
+  <meta property="og:url" content="https://estruturas.matheusdantas.com/arvores/">
+  <meta property="og:image" content="https://estruturas.matheusdantas.com/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Árvore binária de busca desenhada passo a passo ao lado do código em C">
@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Kalam:wght@400;700&display=swap">
   <link rel="stylesheet" href="../css/style.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Árvores (Unidade IV)","description":"ABB com inserção, busca, remoção e os quatro caminhamentos; AVL com rotações; heap e fila de prioridade. Animações passo a passo de Árvore binária de…","url":"https://dantaswebdev.github.io/Estrutura-de-Dados/arvores/","inLanguage":"pt-BR","learningResourceType":"Simulação interativa","educationalLevel":"Ensino superior","isAccessibleForFree":true,"teaches":["Árvore binária de busca","AVL (balanceada)","Heap (fila de prioridade)"],"isPartOf":{"@id":"https://dantaswebdev.github.io/Estrutura-de-Dados/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://dantaswebdev.github.io/Estrutura-de-Dados/"},{"@type":"ListItem","position":2,"name":"Árvores","item":"https://dantaswebdev.github.io/Estrutura-de-Dados/arvores/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Árvores (Unidade IV)","description":"ABB com inserção, busca, remoção e os quatro caminhamentos; AVL com rotações; heap e fila de prioridade. Animações passo a passo de Árvore binária de…","url":"https://estruturas.matheusdantas.com/arvores/","inLanguage":"pt-BR","learningResourceType":"Simulação interativa","educationalLevel":"Ensino superior","isAccessibleForFree":true,"teaches":["Árvore binária de busca","AVL (balanceada)","Heap (fila de prioridade)"],"isPartOf":{"@id":"https://estruturas.matheusdantas.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://estruturas.matheusdantas.com/"},{"@type":"ListItem","position":2,"name":"Árvores","item":"https://estruturas.matheusdantas.com/arvores/"}]}]}</script>
 </head>
 <body data-page="arvores" data-root="../">
   <header class="top">
@@ -59,7 +59,7 @@
         <section><h2>Complexidade <span class="h-sub">Árvore binária de busca</span></h2><div class="scroll"><table class="cx"><thead><tr><th>Operação</th><th>Melhor</th><th>Médio</th><th>Pior</th></tr></thead><tbody><tr><td>buscar / inserir / remover</td><td><code>O(1)</code></td><td><code>O(log n)</code></td><td><code>O(n)</code></td></tr><tr><td>caminhamentos</td><td><code>O(n)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr><tr><td>mínimo / máximo</td><td><code>O(1)</code></td><td><code>O(log n)</code></td><td><code>O(n)</code></td></tr></tbody></table></div>
           <p class="note">O pior caso O(n) acontece ao inserir em ordem (1, 2, 3, …): a árvore vira uma lista. Teste o botão "Degenerar".</p></section>
         <section><h2>Crescimento</h2><div class="unit-bigo"></div></section>
-        <section><h2>Código e teoria no repositório</h2><ul class="links"><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/04-arvores/README.md" target="_blank" rel="noopener">Teoria da unidade (README)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/04-arvores/abb.c" target="_blank" rel="noopener">abb.c</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/04-arvores/avl.c" target="_blank" rel="noopener">avl.c</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/estruturas/04-arvores/heap.c" target="_blank" rel="noopener">heap.c (com heapsort)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/material-do-professor/c/arvore-binaria-de-pesquisa" target="_blank" rel="noopener">Código do professor: ABP em C</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/main/material-do-professor/java/arvbin" target="_blank" rel="noopener">Código do professor: árvore binária em Java</a></li></ul></section>
+        <section><h2>Código e teoria no repositório</h2><ul class="links"><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/master/estruturas/04-arvores/README.md" target="_blank" rel="noopener">Teoria da unidade (README)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/master/estruturas/04-arvores/abb.c" target="_blank" rel="noopener">abb.c</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/master/estruturas/04-arvores/avl.c" target="_blank" rel="noopener">avl.c</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/master/estruturas/04-arvores/heap.c" target="_blank" rel="noopener">heap.c (com heapsort)</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/master/material-do-professor/c/arvore-binaria-de-pesquisa" target="_blank" rel="noopener">Código do professor: ABP em C</a></li><li><a href="https://github.com/dantaswebdev/Estrutura-de-Dados/blob/master/material-do-professor/java/arvbin" target="_blank" rel="noopener">Código do professor: árvore binária em Java</a></li></ul></section>
       </aside>
     </div>
     <nav class="pager" aria-label="Outras unidades">
