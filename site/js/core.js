@@ -240,11 +240,17 @@ function mountMode(root, mode) {
     const r = mode.render(f);
     const vb = patchSVG(svg, S.layer('defs', defs) + r.svg, animate ? Math.min(380, delay() * 0.7) : 0);
     svg.setAttribute('viewBox', `0 0 ${r.w || 600} ${r.h || 260}`);
+    // abaixo disso os rótulos ficam ilegíveis: o quadro rola de lado em vez de encolher
+    svg.style.minWidth = Math.round((r.w || 600) * 0.72) + 'px';
     if (f.code && mode.code[f.code]) {
       $('.code-title', root).textContent = f.code;
       pre.innerHTML = mode.code[f.code].map((l, n) => `<span class="ln${n === f.line ? ' on' : ''}">${esc(l) || ' '}</span>`).join('');
+      // rola só a listagem, nunca a página (no celular o scrollIntoView puxava a tela)
       const on = $('.ln.on', pre);
-      if (on) on.scrollIntoView({ block: 'nearest' });
+      if (on) {
+        const top = on.offsetTop - pre.offsetTop, h = pre.clientHeight;
+        if (top < pre.scrollTop || top + on.offsetHeight > pre.scrollTop + h) pre.scrollTop = Math.max(0, top - h / 3);
+      }
     } else if (!f.code) {
       $('.code-title', root).textContent = 'código C';
       pre.innerHTML = '<span class="ln muted">// o código da operação aparece aqui,</span><span class="ln muted">// com a linha em execução destacada</span>';
@@ -334,8 +340,8 @@ function mountMode(root, mode) {
 
 /* ---------- Páginas ---------- */
 function complexityTable(rows) {
-  return `<table class="cx"><thead><tr><th>Operação</th><th>Melhor</th><th>Médio</th><th>Pior</th></tr></thead><tbody>` +
-    rows.map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(c => `<td><code>${esc(c)}</code></td>`).join('')}</tr>`).join('') + '</tbody></table>';
+  return `<div class="scroll"><table class="cx"><thead><tr><th>Operação</th><th>Melhor</th><th>Médio</th><th>Pior</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(c => `<td><code>${esc(c)}</code></td>`).join('')}</tr>`).join('') + '</tbody></table></div>';
 }
 
 function renderHome(main) {

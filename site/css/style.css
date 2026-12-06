@@ -172,6 +172,7 @@ table { border-collapse: collapse; width: 100%; font-size: .95rem; }
 th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--rule); }
 th { color: var(--muted); font-weight: 700; font-size: .88rem; }
 .cx td:not(:first-child), .cx th:not(:first-child) { white-space: nowrap; }
+.cx td:first-child { min-width: 8.5rem; }
 .cx code { background: none; padding: 0; font-size: .85rem; }
 .note { color: var(--muted); font-size: .93rem; margin: .8rem 0 0; }
 .mini { font-family: var(--mono); font-size: .82rem; width: auto; margin-top: .3rem; }
@@ -297,3 +298,30 @@ code, .code pre, .ln, .theory pre, svg.viz text, .op input, .mini, .bigo text { 
 .op .fld:first-child input { border-radius: 8px 0 0 8px; }
 .op .fld + .btn { border-radius: 0 8px 8px 0; }
 .ws-main .stage svg { max-height: 380px; }
+
+/* ===== celular ===== */
+.stage { overflow-x: auto; overscroll-behavior-x: contain; }
+.scroll { overflow-x: auto; }
+@media (max-width: 700px) {
+  .top { position: static; flex-wrap: nowrap; flex-direction: column; align-items: stretch; gap: .3rem; padding: .6rem 16px .3rem; }
+  .nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px .2rem; }
+  .nav::-webkit-scrollbar, .tabs::-webkit-scrollbar { display: none; }
+  .nav a { flex: none; padding: .45rem .7rem; }
+  .bench .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 1rem; }
+  .tab { flex: none; padding: .7rem 0; }
+  .unit-head { margin-top: .2rem; }
+  .unit-num { font-size: 2.6rem; }
+  .ops { gap: .6rem .5rem; }
+  .op input { width: 4.6rem; }
+  .op input[type=text] { width: 8.5rem; }
+  .btn.ghost { order: 9; }
+  .ws-main .player { gap: .3rem; }
+  .player button { width: 42px; height: 42px; }
+  .count { margin-left: .3rem; }
+  .ws-side .code pre { max-height: 220px; }
+  .stage, .code { min-height: 0; }
+  .mode-intro { font-size: .95rem; }
+  .cx { font-size: .85rem; }
+  .cx td, .cx th { padding: .4rem .35rem; }
+  .ref section, .bench { padding-left: .8rem; padding-right: .8rem; }
+}
