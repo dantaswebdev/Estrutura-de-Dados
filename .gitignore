@@ -1,0 +1,23 @@
+# Binários e objetos
+build/
+*.o
+*.obj
+*.exe
+*.out
+*.class
+a.out
+
+# IDEs (Code::Blocks, VS Code etc.)
+*.cbp
+*.depend
+*.layout
+*.cbTemp
+bin/
+obj/
+.vscode/
+.idea/
+
+# Sistema
+.DS_Store
+__MACOSX/
+Thumbs.db
